@@ -4,8 +4,10 @@
   justify-content: flex-end;
   align-items: center;
   gap: 12px;
-  margin-bottom: 20px;
+  max-width: 720px;
+  margin: 0 auto 20px;
   font-size: 14px;
+  animation: subir 0.4s var(--curva) both;
 }
 
 .barra-sesion a {
@@ -23,6 +25,9 @@
 
 .barra-sesion .quien {
   color: var(--texto-suave);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .btn-salir {
@@ -34,15 +39,21 @@
   font-size: 14px;
   font-family: inherit;
   cursor: pointer;
+  transition: border-color var(--transicion), color var(--transicion),
+    background-color var(--transicion);
 }
 
 .btn-salir:hover {
-  border-color: var(--texto-tenue);
+  border-color: var(--error);
+  color: var(--error);
+  background: var(--error-fondo);
 }
 
 .cabecera {
   text-align: center;
   margin-bottom: 32px;
+  animation: subir var(--lenta) var(--curva) both;
+  animation-delay: 0.06s;
 }
 
 .cabecera h1 {
@@ -64,10 +75,14 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 16px;
+  max-width: 720px;
+  margin: 0 auto;
 }
 
 .tarjeta-tema {
-  background: var(--superficie);
+  background: var(--cristal);
+  backdrop-filter: var(--desenfoque);
+  -webkit-backdrop-filter: var(--desenfoque);
   border: 1px solid var(--borde);
   border-radius: var(--radio-grande);
   padding: 26px 20px;
@@ -77,23 +92,43 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  position: relative;
+  overflow: hidden;
+  animation: brotar 0.5s var(--muelle) both;
   transition: transform var(--transicion), box-shadow var(--transicion),
     border-color var(--transicion);
 }
 
+/* línea de luz arriba, como en el resto de tarjetas */
+.tarjeta-tema::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--velo), transparent);
+}
+
+/* las cuatro tarjetas entran en cascada */
+.tarjeta-tema:nth-child(1) { animation-delay: 0.12s; }
+.tarjeta-tema:nth-child(2) { animation-delay: 0.19s; }
+.tarjeta-tema:nth-child(3) { animation-delay: 0.26s; }
+.tarjeta-tema:nth-child(4) { animation-delay: 0.33s; }
+
 .tarjeta-tema:hover {
-  transform: translateY(-3px);
+  transform: translateY(-5px);
   box-shadow: var(--sombra-alta);
   border-color: var(--borde-fuerte);
 }
 
 .icono {
   font-size: 34px;
-  transition: transform var(--transicion);
+  transition: transform 0.35s var(--muelle);
 }
 
 .tarjeta-tema:hover .icono {
-  transform: scale(1.12);
+  transform: scale(1.18) rotate(-7deg);
 }
 
 .tarjeta-tema h2 {
@@ -106,7 +141,7 @@
   flex: 1;
 }
 
-/* fila con los dos accesos (IA / Examen) */
+/* fila con los dos accesos (propias / oficiales) */
 .accesos {
   display: flex;
   gap: 8px;
@@ -127,28 +162,40 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: background-color var(--transicion);
+  transition: background-color var(--transicion), transform var(--transicion),
+    box-shadow var(--transicion);
 }
 
-/* IA en azul, Examen en dorado */
+.accesos button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.accesos button:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+/* propias en azul, oficiales en dorado */
 .btn-ia {
   background: var(--azul-boton);
 }
-.btn-ia:hover {
+.btn-ia:hover:not(:disabled) {
   background: var(--azul-oscuro);
+  box-shadow: 0 6px 16px rgba(29, 58, 110, 0.28);
 }
 .btn-examen {
   background: var(--dorado);
   color: var(--texto-sobre-dorado);
 }
-.btn-examen:hover {
+.btn-examen:hover:not(:disabled) {
   background: var(--dorado-oscuro);
+  box-shadow: 0 6px 16px rgba(201, 143, 45, 0.3);
 }
 
 /* contador pequeño dentro del botón. El fondo se tiñe con el color del
    texto, así vale igual sobre el azul (texto blanco) que sobre el dorado. */
 .accesos .mini {
   font-size: 12px;
+  font-variant-numeric: tabular-nums;
   background: color-mix(in srgb, currentColor 22%, transparent);
   border-radius: 999px;
   padding: 1px 7px;
@@ -161,6 +208,7 @@
 
 .stats {
   font-size: 13px;
+  font-variant-numeric: tabular-nums;
   color: var(--azul);
   background: var(--superficie-marca);
   border-radius: 8px;
@@ -175,6 +223,9 @@ button:disabled {
 
 .zona-simulacro {
   margin-top: 32px;
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -190,6 +241,37 @@ button:disabled {
   gap: 16px;
   flex-wrap: wrap;
   box-shadow: var(--sombra-alta);
+  position: relative;
+  overflow: hidden;
+  animation: subir 0.5s var(--curva) both;
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.tarjeta-simulacro:nth-child(1) { animation-delay: 0.4s; }
+.tarjeta-simulacro:nth-child(2) { animation-delay: 0.48s; }
+
+.tarjeta-simulacro:hover {
+  transform: translateY(-3px);
+}
+
+/* Brillo suave girando por detrás. Da sensación de que la tarjeta está viva
+   sin distraer del texto. */
+.tarjeta-simulacro::after {
+  content: '';
+  position: absolute;
+  top: -60%;
+  right: -20%;
+  width: 55%;
+  height: 220%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.16), transparent);
+  pointer-events: none;
+  animation: vagar 9s ease-in-out infinite alternate;
+}
+
+@keyframes vagar {
+  to {
+    transform: translate(-30%, 12%) scale(1.25);
+  }
 }
 
 /* el simulacro real lo diferenciamos con el dorado */
@@ -199,11 +281,16 @@ button:disabled {
   color: var(--texto-sobre-dorado);
 }
 
+/* sobre el dorado el brillo blanco se pierde, va oscuro */
+.tarjeta-simulacro.examen::after {
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.1), transparent);
+}
+
 .tarjeta-simulacro.examen button {
   background: var(--azul-boton);
   color: var(--texto-sobre-color);
 }
-.tarjeta-simulacro.examen button:hover {
+.tarjeta-simulacro.examen button:hover:not(:disabled) {
   background: var(--azul-oscuro);
 }
 
@@ -211,11 +298,23 @@ button:disabled {
 .disponibles {
   margin-top: 4px;
   font-size: 13px;
+  font-variant-numeric: tabular-nums;
   opacity: 0.9;
 }
 
 .tarjeta-simulacro .icono {
   font-size: 40px;
+  position: relative;
+}
+
+.tarjeta-simulacro:hover .icono {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.tarjeta-simulacro > div {
+  flex: 1;
+  min-width: 0;
+  position: relative;
 }
 
 .tarjeta-simulacro h2 {
@@ -235,11 +334,12 @@ button:disabled {
   padding: 6px 12px;
   border-radius: 8px;
   font-size: 13px;
-  margin-left: auto;
+  position: relative;
 }
 
 .tarjeta-simulacro button {
-  padding: 12px 24px;
+  margin-left: auto;
+  padding: 12px 26px;
   background: var(--dorado);
   color: var(--texto-sobre-dorado);
   border: none;
@@ -248,11 +348,19 @@ button:disabled {
   font-family: inherit;
   cursor: pointer;
   font-weight: 600;
-  transition: background-color var(--transicion);
+  position: relative;
+  transition: background-color var(--transicion), transform var(--transicion),
+    box-shadow var(--transicion);
 }
 
-.tarjeta-simulacro button:hover {
+.tarjeta-simulacro button:hover:not(:disabled) {
   background: var(--dorado-oscuro);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.tarjeta-simulacro button:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
 }
 
 @media (max-width: 560px) {
@@ -268,5 +376,9 @@ button:disabled {
   }
   .tarjeta-simulacro .stats {
     margin-left: 0;
+  }
+  /* el email largo se come la barra en móvil */
+  .barra-sesion .quien {
+    max-width: 45vw;
   }
 }

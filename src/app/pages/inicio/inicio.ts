@@ -31,8 +31,8 @@ export class Inicio {
   }
 
   temas: Tema[] = [
-    { id: 'convenio', nombre: 'Convenio Colectivo', descripcion: 'XI Convenio de la FNMT-RCM', icono: '📜' },
-    { id: 'prl', nombre: 'Prevención de Riesgos', descripcion: 'Manual de PRL de la FNMT', icono: '🦺' },
+    { id: 'convenio', nombre: 'Convenio Colectivo', descripcion: 'XI Convenio Colectivo', icono: '📜' },
+    { id: 'prl', nombre: 'Prevención de Riesgos', descripcion: 'Manual de prevención de riesgos', icono: '🦺' },
     { id: 'lengua', nombre: 'Lengua', descripcion: 'Gramática, ortografía y comprensión', icono: '✍️' },
     { id: 'mates', nombre: 'Matemáticas', descripcion: 'Cálculo, problemas y razonamiento', icono: '🔢' },
   ];

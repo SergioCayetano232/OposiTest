@@ -1,5 +1,17 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 92px);
+}
+
+/* empuja el pie al fondo: la pregunta queda centrada y no arriba del todo */
+.pie-app {
+  margin-top: auto;
+}
+
 .volver {
   display: inline-block;
+  transition: color var(--transicion), transform var(--transicion);
   color: var(--texto-suave);
   text-decoration: none;
   font-size: 14px;
@@ -8,6 +20,7 @@
 
 .volver:hover {
   color: var(--azul);
+  transform: translateX(-3px);
 }
 
 .fila-progreso {
@@ -24,6 +37,7 @@
 
 .reloj {
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--azul);
 }
 
@@ -45,30 +59,48 @@
 }
 
 .relleno {
+  min-width: 10px;
   height: 100%;
-  background: var(--azul-boton);
+  background: linear-gradient(90deg, var(--azul-boton), var(--azul-claro));
   border-radius: 99px;
-  transition: width 0.25s;
+  position: relative;
+  overflow: hidden;
+  transition: width 0.4s var(--curva);
+}
+
+.relleno::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: recorrer 2.2s ease-in-out infinite;
+}
+
+@keyframes recorrer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
 }
 
 .pregunta {
-  background: var(--superficie);
+  background: var(--cristal);
+  backdrop-filter: var(--desenfoque);
+  -webkit-backdrop-filter: var(--desenfoque);
   border: 1px solid var(--borde);
   border-radius: 16px;
   padding: 24px;
   box-shadow: var(--sombra);
-  animation: aparecer 0.18s ease-out;
+  position: relative;
+  animation: subir 0.3s var(--curva) both;
 }
 
-@keyframes aparecer {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.pregunta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--velo), transparent);
 }
 
 .pregunta h2 {
@@ -86,7 +118,7 @@
 .opcion {
   text-align: left;
   padding: 13px 15px;
-  background: var(--superficie-suave);
+  background: var(--cristal-suave);
   border: 1px solid var(--borde);
   border-radius: 10px;
   font-size: 15px;
@@ -94,17 +126,32 @@
   /* los botones no heredan el color del texto, hay que decirselo */
   color: var(--texto);
   cursor: pointer;
-  transition: border-color 0.12s, background-color 0.12s;
+  animation: brotar 0.32s var(--curva) both;
+  transition: border-color var(--transicion), background-color var(--transicion),
+    transform var(--transicion), box-shadow var(--transicion);
 }
+
+/* las tres opciones entran seguidas, muy rapido para no frenar el test */
+.opcion:nth-child(1) { animation-delay: 0.04s; }
+.opcion:nth-child(2) { animation-delay: 0.09s; }
+.opcion:nth-child(3) { animation-delay: 0.14s; }
 
 .opcion:hover {
   border-color: var(--azul);
+  transform: translateX(4px);
+  box-shadow: var(--sombra);
 }
 
 .opcion.elegida {
   background: var(--superficie-marca);
   border-color: var(--azul);
   font-weight: 600;
+  box-shadow: 0 0 0 3px var(--halo-foco);
+  animation: marcar 0.3s var(--muelle);
+}
+
+@keyframes marcar {
+  50% { transform: scale(1.015); }
 }
 
 .letra {
@@ -116,6 +163,7 @@
 .navegacion {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
   margin-top: 20px;
 }
 
@@ -128,10 +176,18 @@
   cursor: pointer;
   background: var(--azul-boton);
   color: var(--texto-sobre-color);
+  transition: background-color var(--transicion), transform var(--transicion),
+    box-shadow var(--transicion);
 }
 
-.navegacion button:hover {
+.navegacion button:hover:not(:disabled) {
   background: var(--azul-oscuro);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(29, 58, 110, 0.25);
+}
+
+.navegacion button:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
 }
 
 .navegacion .secundario {
@@ -140,33 +196,57 @@
   border: 1px solid var(--borde-fuerte);
 }
 
-.navegacion .secundario:hover {
+.navegacion .secundario:hover:not(:disabled) {
   background: var(--superficie-suave);
+  box-shadow: var(--sombra);
 }
 
 .navegacion button:disabled {
-  background: var(--borde-fuerte);
-  color: var(--texto-inactivo);
-  border: none;
+  background: transparent;
+  color: var(--texto-tenue);
+  border: 1px solid var(--borde);
   cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.7;
 }
 
 .terminar {
   background: var(--dorado) !important;
   color: var(--texto-sobre-dorado) !important;
+  /* late despacio, para que se vea que es el que cierra el test */
+  animation: latido-suave 2.4s ease-in-out infinite;
 }
 
-.terminar:hover {
+.terminar:hover:not(:disabled) {
   background: var(--dorado-oscuro) !important;
 }
 
+@keyframes latido-suave {
+  50% { box-shadow: 0 0 0 6px rgba(201, 143, 45, 0.16); }
+}
+
 .resultados {
-  background: var(--superficie);
+  background: var(--cristal);
+  backdrop-filter: var(--desenfoque);
+  -webkit-backdrop-filter: var(--desenfoque);
   border: 1px solid var(--borde);
   border-radius: 16px;
   padding: 32px 24px;
   text-align: center;
-  box-shadow: var(--sombra);
+  box-shadow: var(--sombra-alta);
+  position: relative;
+  overflow: hidden;
+  animation: subir var(--lenta) var(--curva) both;
+}
+
+.resultados::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--velo), transparent);
 }
 
 .resultados h2 {
@@ -179,9 +259,19 @@
 .nota {
   font-size: 64px;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   color: var(--azul);
   line-height: 1.1;
   margin-top: 8px;
+  animation: entrar-nota 0.7s var(--muelle) both;
+  animation-delay: 0.18s;
+}
+
+@keyframes entrar-nota {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
 }
 
 .sobre {
@@ -195,7 +285,15 @@
   justify-content: center;
   gap: 22px;
   margin-bottom: 16px;
+  font-variant-numeric: tabular-nums;
 }
+
+.desglose li {
+  animation: brotar 0.45s var(--muelle) both;
+}
+.desglose li:nth-child(1) { animation-delay: 0.34s; }
+.desglose li:nth-child(2) { animation-delay: 0.42s; }
+.desglose li:nth-child(3) { animation-delay: 0.5s; }
 
 .desglose .ok { color: var(--exito); }
 .desglose .ko { color: var(--error); }
@@ -203,8 +301,11 @@
 
 .formula {
   font-size: 14px;
+  font-variant-numeric: tabular-nums;
   color: var(--texto-suave);
   margin-bottom: 24px;
+  animation: subir 0.4s var(--curva) both;
+  animation-delay: 0.56s;
 }
 
 .acciones {
@@ -212,6 +313,8 @@
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  animation: subir 0.4s var(--curva) both;
+  animation-delay: 0.62s;
 }
 
 .acciones button {
@@ -225,13 +328,25 @@
   cursor: pointer;
 }
 
+.acciones button {
+  transition: background-color var(--transicion), transform var(--transicion),
+    box-shadow var(--transicion);
+}
+
 .acciones button:hover {
   background: var(--azul-oscuro);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(29, 58, 110, 0.28);
 }
 
 .enlace-inicio {
   color: var(--texto-suave);
   font-size: 14px;
+  transition: color var(--transicion);
+}
+
+.enlace-inicio:hover {
+  color: var(--azul);
 }
 
 .repaso {
@@ -246,11 +361,20 @@
 }
 
 .fallo {
-  background: var(--superficie);
+  background: var(--cristal);
+  backdrop-filter: var(--desenfoque);
+  -webkit-backdrop-filter: var(--desenfoque);
   border: 1px solid var(--borde);
   border-radius: 14px;
   padding: 18px;
   margin-bottom: 14px;
+  animation: subir 0.4s var(--curva) both;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.fallo:hover {
+  border-color: var(--borde-fuerte);
+  box-shadow: var(--sombra);
 }
 
 .fallo .enunciado {
@@ -270,7 +394,7 @@
   padding: 9px 12px;
   border-radius: 8px;
   font-size: 14px;
-  background: var(--superficie-suave);
+  background: var(--cristal-suave);
   border: 1px solid var(--borde);
   color: var(--texto);
 }
@@ -323,7 +447,6 @@
 
   .navegacion button {
     flex: 1;
-    margin: 0 4px;
   }
 
   .desglose {
@@ -346,12 +469,26 @@
   transition: background-color 0.15s;
 }
 
+.ver-texto {
+  transition: background-color var(--transicion), transform var(--transicion);
+}
+
 .ver-texto:hover {
   background: var(--borde);
+  transform: translateY(-1px);
 }
 
 /* Panel con el texto de la Constitución, con scroll propio */
+@keyframes desplegar {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+    max-height: 0;
+  }
+}
+
 .texto-constitucion {
+  animation: desplegar 0.35s var(--curva) both;
   margin: 0 0 16px;
   padding: 16px;
   max-height: 320px;
@@ -367,3 +504,11 @@
   white-space: pre-wrap;
   word-break: break-word;
 }
+
+/* Las falladas entran en cascada. Solo las primeras: a partir de la sexta
+   ya se ha bajado con el scroll y no se ve la entrada. */
+.fallo:nth-child(1) { animation-delay: 0.05s; }
+.fallo:nth-child(2) { animation-delay: 0.11s; }
+.fallo:nth-child(3) { animation-delay: 0.17s; }
+.fallo:nth-child(4) { animation-delay: 0.23s; }
+.fallo:nth-child(5) { animation-delay: 0.29s; }

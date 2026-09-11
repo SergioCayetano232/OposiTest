@@ -7,7 +7,7 @@
 
 <header class="cabecera">
   <h1>Oposi<span>Test</span></h1>
-  <p>Prepara tu examen de Auxiliar de Producción de la FNMT</p>
+  <p>Prepara tu examen de Auxiliar de Producción</p>
 </header>
 
 <section class="temas">
@@ -25,7 +25,7 @@
           [disabled]="numPorFuente(tema.id, 'ia') === 0"
         >
           Propias
-          <span class="mini">{{ numPorFuente(tema.id, 'ia') }}</span>
+          <span class="mini cifra">{{ numPorFuente(tema.id, 'ia') }}</span>
         </button>
         <button
           class="btn-examen"
@@ -33,7 +33,7 @@
           [disabled]="numPorFuente(tema.id, 'examen') === 0"
         >
           Oficiales
-          <span class="mini">{{ numPorFuente(tema.id, 'examen') }}</span>
+          <span class="mini cifra">{{ numPorFuente(tema.id, 'examen') }}</span>
         </button>
       </div>
     </article>
@@ -72,3 +72,7 @@
     <button routerLink="/test/examen" [disabled]="numExamen() === 0">Empezar</button>
   </article>
 </section>
+
+<footer class="pie-app">
+  <p>OposiTest · Proyecto personal</p>
+</footer>

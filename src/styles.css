@@ -20,6 +20,19 @@
   --superficie-suave: #f6f8fb;
   --superficie-marca: #eef2f9;
 
+  /* Las tarjetas van semitransparentes para que se vean las manchas de color
+     del fondo por detras. El velo es el brillo del borde de arriba. */
+  --cristal: rgba(255, 255, 255, 0.72);
+  --cristal-suave: rgba(255, 255, 255, 0.5);
+  --velo: rgba(255, 255, 255, 0.85);
+  --desenfoque: blur(20px) saturate(180%);
+
+  /* manchas del fondo */
+  --mancha-azul: rgba(29, 58, 110, 0.2);
+  --mancha-dorado: rgba(201, 143, 45, 0.2);
+  --mancha-fria: rgba(70, 125, 200, 0.16);
+  --grano: 0.05;
+
   /* textos */
   --texto: #1c2434;
   --texto-suave: #5c6b82;
@@ -46,6 +59,12 @@
   --radio-grande: 18px;
   --transicion: 0.18s ease;
   --halo-foco: rgba(29, 58, 110, 0.16);
+
+  /* Dos curvas y nada mas: la suave frena al final, la de muelle se pasa un
+     poco y vuelve. Mezclarlas por toda la app es lo que da el aire de conjunto. */
+  --curva: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --muelle: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --lenta: 0.45s;
 }
 
 /* Los mismos nombres, otros valores. Un azul mas luminoso porque el
@@ -65,6 +84,16 @@
   --superficie: #1a2130;
   --superficie-suave: #222b3d;
   --superficie-marca: #232f45;
+
+  --cristal: rgba(26, 33, 48, 0.72);
+  --cristal-suave: rgba(34, 43, 61, 0.55);
+  --velo: rgba(255, 255, 255, 0.1);
+
+  /* En oscuro las manchas tienen que ser mas intensas o no se ven */
+  --mancha-azul: rgba(61, 107, 176, 0.3);
+  --mancha-dorado: rgba(224, 168, 68, 0.16);
+  --mancha-fria: rgba(40, 95, 170, 0.26);
+  --grano: 0.06;
 
   --texto: #e8ecf3;
   --texto-suave: #9aa8bd;
@@ -97,11 +126,106 @@
 body {
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--fondo);
+  background-image:
+    radial-gradient(70rem 50rem at 8% -12%, var(--mancha-azul), transparent 62%),
+    radial-gradient(60rem 45rem at 96% 4%, var(--mancha-dorado), transparent 64%),
+    radial-gradient(65rem 50rem at 45% 112%, var(--mancha-fria), transparent 62%),
+    radial-gradient(45rem 40rem at 88% 78%, var(--mancha-azul), transparent 65%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
   color: var(--texto);
   padding: 32px 20px 60px;
   line-height: 1.5;
+  min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   transition: background-color var(--transicion), color var(--transicion);
+}
+
+/* Capa de grano por encima del fondo. Sin esto el degradado se ve plano. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--grano);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23r)'/%3E%3C/svg%3E");
+}
+
+/* Tarjeta de cristal: el fondo se ve por detras y el borde de arriba lleva
+   una linea de luz. Lo usan todas las pantallas. */
+.cristal {
+  background: var(--cristal);
+  backdrop-filter: var(--desenfoque);
+  -webkit-backdrop-filter: var(--desenfoque);
+  border: 1px solid var(--borde);
+  position: relative;
+  overflow: hidden;
+}
+
+.cristal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--velo), transparent);
+  pointer-events: none;
+}
+
+/* Las cifras no deben bailar al cambiar: todos los digitos miden igual */
+.cifra {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Entrada escalonada de las secciones de una pantalla */
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Para lo que aparece en una lista: entra pasandose un poco de tamaño */
+@keyframes brotar {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+
+/* Latido para cuando cambia una cifra importante (la nota, un contador) */
+@keyframes latir {
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+/* Temblor de los errores */
+@keyframes temblar {
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+.entra {
+  animation: subir var(--lenta) var(--curva) both;
+}
+
+/* Pie discreto, para que la pagina no acabe en un vacio */
+.pie-app {
+  width: 100%;
+  max-width: 720px;
+  margin: 48px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--borde);
+  text-align: center;
+  font-size: 13px;
+  color: var(--texto-tenue);
+  animation: subir var(--lenta) var(--curva) both;
+  animation-delay: 0.35s;
 }
 
 /* Quien prefiera que no se mueva nada, que no se mueva */

@@ -1,6 +1,6 @@
 # OposiTest 🎯
 
-App de tests para preparar la oposición de Auxiliar de Producción de la FNMT.
+App de tests para preparar la oposición de Auxiliar de Producción.
 La empecé a hacer al ponerme a estudiar la mía: quería poder hacer tests
 infinitos de cada tema y simulacros que puntúen exactamente como el examen
 real, sin depender de apps de pago.
@@ -42,12 +42,12 @@ también. La sesión se mantiene con un token JWT.
 
 ## El banco de preguntas
 
-Ahora mismo hay algo más de 1.900 preguntas repartidas entre los cuatro temas.
-Una parte son propias, redactadas a partir del temario oficial que publica la
-FNMT (el XI Convenio Colectivo y el manual de PRL) más contenido de lengua y
-matemáticas de nivel de examen; la otra parte son preguntas de exámenes
-oficiales anteriores. Cada explicación cita el artículo o la norma de donde
-sale la respuesta.
+Ahora mismo hay algo más de 2.100 preguntas repartidas entre los cuatro temas.
+Una parte son propias, redactadas a partir del temario oficial (el XI
+Convenio Colectivo y el manual de prevención de riesgos) más contenido de
+lengua y matemáticas de nivel de examen; la otra parte son preguntas de
+exámenes oficiales anteriores. Cada explicación cita el artículo o la norma
+de donde sale la respuesta.
 
 El banco está en un archivo de datos con un formato sencillo, pensado para
 poder ir añadiendo tandas nuevas según avanzo con el temario.
@@ -113,6 +113,6 @@ La versión final está en un repositorio privado.
 
 ## Aviso
 
-Proyecto personal, sin ninguna relación con la FNMT-RCM ni con ningún
-organismo oficial. Las preguntas de examen salen de convocatorias públicas y
-el resto están redactadas a partir del temario que publica la propia FNMT.
+Proyecto personal, sin ninguna relación con ningún organismo oficial. Las
+preguntas de examen salen de convocatorias públicas y el resto están
+redactadas a partir del temario publicado de la convocatoria.
