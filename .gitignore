@@ -40,3 +40,9 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Claves locales: nunca se suben
+.env
+.env.local
+.env*.local
+.vercel
