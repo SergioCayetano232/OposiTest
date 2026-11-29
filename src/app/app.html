@@ -1,3 +1,14 @@
-<main class="app">
+<app-cabecera />
+
+<main class="contenido">
   <router-outlet />
 </main>
+
+<app-pie />
+
+<!-- Navidad: nieve por encima de todo (se quita en config/navidad.ts) -->
+@if (navidad) {
+  <app-nieve />
+  <app-trineo />
+  <app-estela />
+}

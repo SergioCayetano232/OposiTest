@@ -1,120 +1,129 @@
-/* Variables de color de toda la app.
-   Se nombran por su funcion (fondo, texto, borde) y no por su color,
-   asi el modo oscuro solo tiene que cambiar los valores. */
-:root {
-  /* marca. El "-boton" es el mismo color pero pensado para usarse de fondo:
-     en modo oscuro se separan, porque un azul claro no aguanta texto blanco. */
-  --azul: #1d3a6e;
-  --azul-boton: #1d3a6e;
-  --azul-oscuro: #16305c;
-  --azul-claro: #2d4a7e;
-  /* el dorado de fondo lleva SIEMPRE texto oscuro encima; el blanco no se lee */
-  --dorado: #c98f2d;
-  --dorado-oscuro: #bb8527;
-  /* variante mas apagada para cuando el dorado es el color del texto */
-  --dorado-texto: #a9741f;
+/* Identidad de OposiTest. Todas las pantallas pintan con estas variables, asi
+   que para cambiar el aspecto de la web basta con tocar este fichero.
 
-  /* fondos y superficies */
-  --fondo: #f4f5f7;
-  --superficie: #ffffff;
-  --superficie-suave: #f6f8fb;
-  --superficie-marca: #eef2f9;
+   La idea: un cuaderno de estudio. Fondo punteado, tinta verde azulado y un
+   amarillo limon de subrayador para lo que hay que mirar primero. */
 
-  /* Las tarjetas van semitransparentes para que se vean las manchas de color
-     del fondo por detras. El velo es el brillo del borde de arriba. */
-  --cristal: rgba(255, 255, 255, 0.72);
-  --cristal-suave: rgba(255, 255, 255, 0.5);
-  --velo: rgba(255, 255, 255, 0.85);
-  --desenfoque: blur(20px) saturate(180%);
-
-  /* manchas del fondo */
-  --mancha-azul: rgba(29, 58, 110, 0.2);
-  --mancha-dorado: rgba(201, 143, 45, 0.2);
-  --mancha-fria: rgba(70, 125, 200, 0.16);
-  --grano: 0.05;
-
-  /* textos */
-  --texto: #1c2434;
-  --texto-suave: #5c6b82;
-  --texto-tenue: #78879c;
-  --texto-sobre-color: #ffffff;
-  --texto-sobre-dorado: #1c2434;
-  --texto-inactivo: #4a5769;
-
-  /* bordes */
-  --borde: #e5e9f0;
-  --borde-fuerte: #cbd5e1;
-
-  /* estados */
-  --exito: #237a45;
-  --exito-fondo: #ecf7f0;
-  --error: #c13448;
-  --error-fondo: #fdeef0;
-  --error-borde: #f5c2c2;
-
-  /* sombras y curvas */
-  --sombra: 0 1px 2px rgba(20, 40, 80, 0.04), 0 8px 24px rgba(20, 40, 80, 0.05);
-  --sombra-alta: 0 4px 12px rgba(20, 40, 80, 0.08), 0 16px 40px rgba(20, 40, 80, 0.08);
-  --radio: 12px;
-  --radio-grande: 18px;
-  --transicion: 0.18s ease;
-  --halo-foco: rgba(29, 58, 110, 0.16);
-
-  /* Dos curvas y nada mas: la suave frena al final, la de muelle se pasa un
-     poco y vuelve. Mezclarlas por toda la app es lo que da el aire de conjunto. */
-  --curva: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --muelle: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --lenta: 0.45s;
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('/fuentes/space-grotesk.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
 }
 
-/* Los mismos nombres, otros valores. Un azul mas luminoso porque el
-   original se apaga sobre fondo oscuro. */
+@font-face {
+  font-family: 'DM Sans';
+  src: url('/fuentes/dm-sans.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  /* tinta: el color de la marca. "-boton" es el que lleva texto blanco encima */
+  --marca: #0b6e63;
+  --marca-boton: #0b6e63;
+  --marca-hondo: #074c44;
+  --marca-suave: #e2f1ed;
+
+  /* subrayador: fondos de lo destacado, siempre con texto oscuro encima */
+  --acento: #d9f45a;
+  --acento-hondo: #b5d327;
+  --sobre-acento: #17231f;
+
+  /* papel */
+  --fondo: #f2f5f3;
+  --fondo-punto: rgba(11, 110, 99, 0.13);
+  --superficie: #ffffff;
+  --superficie-suave: #f1f5f3;
+
+  /* textos */
+  --texto: #15211e;
+  --texto-suave: #4b5c57;
+  --texto-tenue: #788a84;
+  --texto-inactivo: #56645f;
+  --sobre-marca: #ffffff;
+
+  /* bordes */
+  --borde: #dce5e1;
+  --borde-fuerte: #c2d0ca;
+
+  /* estados */
+  --exito: #1f7a4d;
+  --exito-fondo: #e6f5ec;
+  --error: #b4233c;
+  --error-fondo: #fcebee;
+  --error-borde: #f3c4cc;
+  --aviso: #8a5a00;
+  --aviso-fondo: #fff4d6;
+
+  /* curvas: pequeñas para etiquetas, normales para campos y grandes para tarjetas.
+     Los botones van siempre en pastilla. */
+  --radio-s: 8px;
+  --radio: 14px;
+  --radio-l: 24px;
+  --radio-pastilla: 999px;
+
+  /* Sombras con un toque de la tinta, nunca grises. La "-tecla" es el canto
+     de los botones principales: al pulsarlos se hunden en el. */
+  --sombra: 0 1px 0 rgba(7, 76, 68, 0.06), 0 10px 28px -14px rgba(7, 76, 68, 0.28);
+  --sombra-alta: 0 2px 0 rgba(7, 76, 68, 0.06), 0 22px 48px -18px rgba(7, 76, 68, 0.38);
+  --sombra-tecla: 0 3px 0 var(--marca-hondo);
+  --halo-foco: 0 0 0 4px rgba(11, 110, 99, 0.18);
+
+  /* letras */
+  --fuente-titulo: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --fuente-texto: 'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* movimiento */
+  --transicion: 0.18s ease;
+  --curva: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --muelle: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Navidad: la nieve acumulada y un mandarina para lo festivo */
+  --nieve: #ffffff;
+  --festivo: #ff7a59;
+}
+
 :root[data-tema='oscuro'] {
-  /* El azul de los textos es claro para leerse sobre el fondo; el de los
-     botones es mas oscuro para que el texto blanco de encima se lea. */
-  --azul: #7ba4de;
-  --azul-boton: #2f5f9e;
-  --azul-oscuro: #26507f;
-  --azul-claro: #3d6bb0;
-  --dorado: #e0a844;
-  --dorado-oscuro: #c98f2d;
-  --dorado-texto: #e0a844;
+  /* la tinta se aclara para leerse sobre el fondo; la del boton sigue oscura
+     para que el texto blanco de encima se lea */
+  --marca: #43cdb8;
+  --marca-boton: #0e8374;
+  --marca-hondo: #06463f;
+  --marca-suave: #10302b;
 
-  --fondo: #10151f;
-  --superficie: #1a2130;
-  --superficie-suave: #222b3d;
-  --superficie-marca: #232f45;
+  --acento: #d4f04f;
+  --acento-hondo: #a9c72a;
+  --sobre-acento: #121a17;
 
-  --cristal: rgba(26, 33, 48, 0.72);
-  --cristal-suave: rgba(34, 43, 61, 0.55);
-  --velo: rgba(255, 255, 255, 0.1);
+  --fondo: #0b1311;
+  --fondo-punto: rgba(140, 220, 200, 0.08);
+  --superficie: #121c19;
+  --superficie-suave: #182522;
 
-  /* En oscuro las manchas tienen que ser mas intensas o no se ven */
-  --mancha-azul: rgba(61, 107, 176, 0.3);
-  --mancha-dorado: rgba(224, 168, 68, 0.16);
-  --mancha-fria: rgba(40, 95, 170, 0.26);
-  --grano: 0.06;
+  --texto: #e5eeeb;
+  --texto-suave: #9db0aa;
+  --texto-tenue: #6d817b;
+  --texto-inactivo: #b4c2bd;
+  --sobre-marca: #ffffff;
 
-  --texto: #e8ecf3;
-  --texto-suave: #9aa8bd;
-  --texto-tenue: #6b7a92;
-  --texto-sobre-color: #ffffff;
-  /* sobre el dorado luminoso del modo oscuro, el blanco no se lee */
-  --texto-sobre-dorado: #10151f;
-  --texto-inactivo: #b3bdcb;
+  --borde: #22322e;
+  --borde-fuerte: #30443f;
 
-  --borde: #2b3547;
-  --borde-fuerte: #3d4a61;
+  --exito: #4cc485;
+  --exito-fondo: #13281d;
+  --error: #f0788d;
+  --error-fondo: #2c161b;
+  --error-borde: #4a2630;
+  --aviso: #f2c25b;
+  --aviso-fondo: #2a2210;
 
-  --exito: #4bbd7a;
-  --exito-fondo: #1b2f24;
-  --error: #e4697a;
-  --error-fondo: #2f1c21;
-  --error-borde: #4a2b32;
+  --sombra: 0 1px 0 rgba(0, 0, 0, 0.3), 0 10px 28px -14px rgba(0, 0, 0, 0.7);
+  --sombra-alta: 0 2px 0 rgba(0, 0, 0, 0.3), 0 22px 48px -18px rgba(0, 0, 0, 0.8);
+  --halo-foco: 0 0 0 4px rgba(67, 205, 184, 0.22);
 
-  --sombra: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.24);
-  --sombra-alta: 0 4px 12px rgba(0, 0, 0, 0.3), 0 16px 40px rgba(0, 0, 0, 0.35);
-  --halo-foco: rgba(123, 164, 222, 0.24);
+  --nieve: #dfeae7;
+  --festivo: #ff8f70;
 }
 
 * {
@@ -124,55 +133,37 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--fuente-texto);
   background-color: var(--fondo);
-  background-image:
-    radial-gradient(70rem 50rem at 8% -12%, var(--mancha-azul), transparent 62%),
-    radial-gradient(60rem 45rem at 96% 4%, var(--mancha-dorado), transparent 64%),
-    radial-gradient(65rem 50rem at 45% 112%, var(--mancha-fria), transparent 62%),
-    radial-gradient(45rem 40rem at 88% 78%, var(--mancha-azul), transparent 65%);
+  /* el punteado del cuaderno */
+  background-image: radial-gradient(var(--fondo-punto) 1.2px, transparent 1.3px);
+  background-size: 22px 22px;
   background-attachment: fixed;
-  background-repeat: no-repeat;
-  background-size: cover;
   color: var(--texto);
-  padding: 32px 20px 60px;
-  line-height: 1.5;
-  min-height: 100vh;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   transition: background-color var(--transicion), color var(--transicion);
 }
 
-/* Capa de grano por encima del fondo. Sin esto el degradado se ve plano. */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: var(--grano);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23r)'/%3E%3C/svg%3E");
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fuente-titulo);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
-/* Tarjeta de cristal: el fondo se ve por detras y el borde de arriba lleva
-   una linea de luz. Lo usan todas las pantallas. */
-.cristal {
-  background: var(--cristal);
-  backdrop-filter: var(--desenfoque);
-  -webkit-backdrop-filter: var(--desenfoque);
-  border: 1px solid var(--borde);
-  position: relative;
-  overflow: hidden;
-}
-
-.cristal::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 12%;
-  right: 12%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--velo), transparent);
-  pointer-events: none;
+/* Trazo de subrayador por detras de una palabra */
+.subrayado {
+  background: linear-gradient(
+    100deg,
+    transparent 2%,
+    var(--acento) 4%,
+    var(--acento) 96%,
+    transparent 98%
+  ) 0 88% / 100% 0.42em no-repeat;
+  padding: 0 0.08em;
 }
 
 /* Las cifras no deben bailar al cambiar: todos los digitos miden igual */
@@ -180,52 +171,96 @@ body::after {
   font-variant-numeric: tabular-nums;
 }
 
-/* Entrada escalonada de las secciones de una pantalla */
+/* ---------- EFECTOS ----------
+   Solo opacidad y desplazamientos, que no recolocan la pagina. Se usa 'translate'
+   y no 'transform' para no pisar los efectos al pasar el raton. Las animaciones
+   acaban sin dejar rastro ('backwards'): asi las ventanas fijas siguen funcionando. */
+
+@keyframes entrada-pagina {
+  from {
+    opacity: 0;
+  }
+}
+main.contenido > :not(router-outlet) {
+  animation: entrada-pagina 0.3s ease-out backwards;
+}
+
 @keyframes subir {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    translate: 0 14px;
   }
 }
 
-/* Para lo que aparece en una lista: entra pasandose un poco de tamaño */
 @keyframes brotar {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.96);
+    scale: 0.96;
   }
 }
 
-/* Latido para cuando cambia una cifra importante (la nota, un contador) */
 @keyframes latir {
   50% {
-    transform: scale(1.08);
+    scale: 1.08;
   }
 }
 
-/* Temblor de los errores */
 @keyframes temblar {
-  25% { transform: translateX(-5px); }
-  50% { transform: translateX(5px); }
-  75% { transform: translateX(-3px); }
+  25% { translate: -5px 0; }
+  50% { translate: 5px 0; }
+  75% { translate: -3px 0; }
 }
 
+/* Portada: los textos entran escalonados */
 .entra {
-  animation: subir var(--lenta) var(--curva) both;
+  animation: subir 0.6s var(--curva) backwards;
+}
+.entra.e1 { animation-delay: 0.06s; }
+.entra.e2 { animation-delay: 0.14s; }
+.entra.e3 { animation-delay: 0.24s; }
+.entra.e4 { animation-delay: 0.34s; }
+.entra.e5 { animation-delay: 0.44s; }
+.entra-sello {
+  animation: brotar 0.7s var(--muelle) 0.2s backwards;
 }
 
-/* Pie discreto, para que la pagina no acabe en un vacio */
-.pie-app {
-  width: 100%;
-  max-width: 720px;
-  margin: 48px auto 0;
-  padding-top: 20px;
-  border-top: 1px solid var(--borde);
-  text-align: center;
-  font-size: 13px;
-  color: var(--texto-tenue);
-  animation: subir var(--lenta) var(--curva) both;
-  animation-delay: 0.35s;
+/* Lo que aparece al bajar. Donde el navegador no lo soporta, se ve sin animar */
+@supports (animation-timeline: view()) {
+  .revela {
+    animation: subir linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 38%;
+  }
+}
+
+/* Un brillo cruza el boton al pasar el raton */
+.con-brillo {
+  position: relative;
+  overflow: hidden;
+}
+.con-brillo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.3) 50%, transparent 65%);
+  translate: -100% 0;
+  transition: translate 0.6s var(--curva);
+  pointer-events: none;
+}
+
+@keyframes flotar {
+  50% {
+    translate: 0 -8px;
+  }
+}
+.flota {
+  animation: flotar 6s ease-in-out infinite;
+}
+
+@media (hover: hover) {
+  .con-brillo:hover::after {
+    translate: 100% 0;
+  }
 }
 
 /* Quien prefiera que no se mueva nada, que no se mueva */

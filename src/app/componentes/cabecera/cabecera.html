@@ -1,0 +1,93 @@
+<header class="cabecera">
+  <div class="contenido">
+    <!-- Navidad: luces colgando por debajo de la barra. Va primero para que el
+         menu del movil se pinte por encima. -->
+    @if (navidad) {
+      <app-guirnalda />
+    }
+
+    <!-- logo + nombre, lleva a la portada -->
+    <a class="marca" routerLink="/" (click)="cerrarMenu()">
+      <span class="logo">
+        <img src="logo.svg" alt="" />
+        @if (navidad) {
+          <app-gorro class="gorro" />
+        }
+      </span>
+      <span class="nombre">Oposi<span class="subrayado">Test</span></span>
+      <span class="chapa">demo</span>
+    </a>
+
+    <!-- navegación principal -->
+    <nav class="enlaces" [class.abierto]="menuAbierto()">
+      <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }" (click)="cerrarMenu()">Inicio</a>
+      <a routerLink="/tests" routerLinkActive="activo" (click)="cerrarMenu()">Tests</a>
+      <!-- Clases, apuntes y flashcards van juntos en un desplegable: sueltos no cabian -->
+      @if (auth.haEntrado()) {
+        <div class="con-submenu">
+          <button
+            class="abre-submenu"
+            (click)="alternarMaterial()"
+            [attr.aria-expanded]="materialAbierto()"
+          >
+            Material <span class="flecha">▾</span>
+          </button>
+
+          @if (materialAbierto()) {
+            <div class="submenu">
+              <a routerLink="/clases" routerLinkActive="activo" (click)="cerrarMenu()">
+                🎥 Clases grabadas
+              </a>
+              <a routerLink="/apuntes" routerLinkActive="activo" (click)="cerrarMenu()">
+                📄 Apuntes
+              </a>
+              <a routerLink="/flashcards-grupales" routerLinkActive="activo" (click)="cerrarMenu()">
+                🃏 Flashcards Grupales
+              </a>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Las dudas las ve cualquier alumno con sesion -->
+      @if (auth.haEntrado()) {
+        <a routerLink="/dudas" routerLinkActive="activo" (click)="cerrarMenu()">Dudas</a>
+      }
+
+      <!-- el panel solo lo ve el admin -->
+      @if (auth.esAdmin()) {
+        <a routerLink="/admin" routerLinkActive="activo" (click)="cerrarMenu()">Panel admin</a>
+      }
+
+      <!-- Acceder/Salir dentro del menu: en movil el de la barra no cabe -->
+      @if (auth.haEntrado()) {
+        <button class="acceso-movil" (click)="salir()">Salir</button>
+      } @else {
+        <a class="acceso-movil" routerLink="/login" (click)="cerrarMenu()">Acceder</a>
+      }
+    </nav>
+
+    <div class="acciones">
+      <button
+        class="tema-btn"
+        (click)="tema.cambiar()"
+        [attr.aria-label]="tema.tema() === 'claro' ? 'Modo oscuro' : 'Modo claro'"
+        [title]="tema.tema() === 'claro' ? 'Modo oscuro' : 'Modo claro'"
+      >
+        {{ tema.tema() === 'claro' ? '🌙' : '☀️' }}
+      </button>
+
+      <!-- según haya sesión o no -->
+      @if (auth.haEntrado()) {
+        <button class="btn-acceder" (click)="salir()">Salir</button>
+      } @else {
+        <a class="btn-acceder" routerLink="/login">Acceder</a>
+      }
+
+      <!-- abre el menú en móvil -->
+      <button class="menu-btn" (click)="alternarMenu()" aria-label="Menú">
+        {{ menuAbierto() ? '✕' : '☰' }}
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,139 @@
+.pie {
+  position: relative;
+  margin: 60px 16px 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-l);
+}
+
+.contenido {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 28px 24px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 34px;
+}
+
+.marca-f {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.marca-f img {
+  width: 34px;
+  height: 34px;
+}
+.marca-f b {
+  font-family: var(--fuente-titulo);
+  font-size: 1.1rem;
+  letter-spacing: -0.03em;
+}
+
+.col p {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  max-width: 48ch;
+}
+
+.col h4 {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--texto-tenue);
+  margin-bottom: 12px;
+}
+.col a {
+  display: block;
+  width: fit-content;
+  color: var(--texto-suave);
+  text-decoration: none;
+  font-size: 0.92rem;
+  margin-bottom: 8px;
+  transition: color var(--transicion);
+}
+.col a:hover {
+  color: var(--marca);
+}
+
+.aviso {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 28px 20px;
+  border-top: 1px dashed var(--borde-fuerte);
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--texto-tenue);
+}
+
+@media (max-width: 680px) {
+  .contenido {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+/* ---------- NAVIDAD ---------- */
+/* la nieve va recortada a las esquinas redondeadas del pie */
+.nieve-pie {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: calc(100% - 1px);
+  width: calc(100% - 36px);
+  height: 16px;
+  fill: var(--nieve);
+  stroke: var(--borde);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.aviso .fiestas {
+  color: var(--marca);
+  font-weight: 600;
+}
+.arbol-pie {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: max(28px, calc(50% - 560px + 28px));
+  width: 36px;
+}
+.muneco-pie {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  right: max(28px, calc(50% - 560px + 28px));
+  width: 40px;
+}
+.campana {
+  display: inline-block;
+  transform-origin: 50% 0;
+  animation: tilin 3.2s ease-in-out infinite;
+}
+@keyframes tilin {
+  0%,
+  60%,
+  100% {
+    rotate: 0deg;
+  }
+  68% {
+    rotate: 18deg;
+  }
+  76% {
+    rotate: -14deg;
+  }
+  84% {
+    rotate: 8deg;
+  }
+  92% {
+    rotate: -4deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .campana {
+    animation: none;
+  }
+}

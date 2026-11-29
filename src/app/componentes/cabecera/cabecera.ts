@@ -1,0 +1,45 @@
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { TemaService } from '../../services/tema.service';
+import { AuthService } from '../../services/auth.service';
+import { NAVIDAD } from '../../config/navidad';
+import { Guirnalda } from '../navidad/guirnalda';
+import { Gorro } from '../navidad/gorro';
+
+@Component({
+  selector: 'app-cabecera',
+  imports: [RouterLink, RouterLinkActive, Guirnalda, Gorro],
+  templateUrl: './cabecera.html',
+  styleUrl: './cabecera.css',
+})
+export class Cabecera {
+  tema = inject(TemaService);
+  auth = inject(AuthService);
+  private router = inject(Router);
+  navidad = NAVIDAD;
+
+  // menu desplegable en movil
+  menuAbierto = signal(false);
+
+  // El de "Material", que agrupa las clases, los apuntes y las flashcards
+  materialAbierto = signal(false);
+
+  alternarMenu() {
+    this.menuAbierto.update((abierto) => !abierto);
+  }
+
+  alternarMaterial() {
+    this.materialAbierto.update((abierto) => !abierto);
+  }
+
+  cerrarMenu() {
+    this.menuAbierto.set(false);
+    this.materialAbierto.set(false);
+  }
+
+  salir() {
+    this.auth.cerrarSesion();
+    this.cerrarMenu();
+    this.router.navigate(['/']);
+  }
+}

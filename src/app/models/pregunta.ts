@@ -8,4 +8,5 @@ export interface Pregunta {
   correcta: number; // índice de la opción correcta (0, 1 o 2)
   explicacion: string;
   etiqueta?: string; // etiqueta opcional para agrupar preguntas (p. ej. 'igualdad')
+  noBarajar?: boolean; // opciones siempre en este orden (p. ej. si una es "las dos son correctas")
 }
