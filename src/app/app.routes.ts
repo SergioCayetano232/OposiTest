@@ -6,6 +6,7 @@ import { Login } from './pages/login/login';
 import { Apuntes } from './pages/apuntes/apuntes';
 import { Clases } from './pages/clases/clases';
 import { Dudas } from './pages/dudas/dudas';
+import { Flashcards } from './pages/flashcards/flashcards';
 import { exigirSesion } from './services/acceso.guard';
 
 export const routes: Routes = [
@@ -23,6 +24,9 @@ export const routes: Routes = [
   // Dudas comunes: las ve cualquier alumno con sesion. Solo el admin las
   // escribe, desde el panel.
   { path: 'dudas', component: Dudas, canActivate: [exigirSesion] },
+
+  // Flashcards grupales: las escriben los alumnos y las revisa el profesor
+  { path: 'flashcards-grupales', component: Flashcards, canActivate: [exigirSesion] },
 
   // Apuntes en PDF: los ve cualquier alumno con sesion. Se descargan marcados
   // con su nombre y su DNI.

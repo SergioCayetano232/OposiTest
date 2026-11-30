@@ -23,6 +23,9 @@ const esquemaFlashcard = new mongoose.Schema({
   votosArriba: { type: [String], default: [] },
   votosAbajo: { type: [String], default: [] },
 
+  // Las tarjetas de ejemplo de la demo: no se pueden borrar
+  demo: { type: Boolean, default: false },
+
   fechaCreacion: { type: Date, default: Date.now },
 });
 

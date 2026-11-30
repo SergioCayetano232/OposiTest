@@ -18,6 +18,8 @@ const Usuario = require('../api/_lib/Usuario.js');
 const Apunte = require('../api/_lib/Apunte.js');
 const Clase = require('../api/_lib/Clase.js');
 const Duda = require('../api/_lib/Duda.js');
+const Flashcard = require('../api/_lib/Flashcard.js');
+const RepasoFlashcard = require('../api/_lib/RepasoFlashcard.js');
 
 // Nombres y DNI a proposito inventados: son lo que sale en la marca de agua
 const CUENTAS = [
@@ -39,17 +41,21 @@ async function comprobarBaseDeDatos() {
 }
 
 async function restaurarCuentas() {
+  const ids = {};
+
   for (const cuenta of CUENTAS) {
     const password = bcrypt.hashSync(crypto.randomBytes(32).toString('base64url'), 10);
 
-    await Usuario.findOneAndUpdate(
+    const usuario = await Usuario.findOneAndUpdate(
       { email: cuenta.email },
       { ...cuenta, password, demo: true, verificado: true },
-      { upsert: true, runValidators: true, setDefaultsOnInsert: true }
+      { upsert: true, runValidators: true, setDefaultsOnInsert: true, returnDocument: 'after' }
     );
+    ids[cuenta.rol] = usuario._id.toString();
   }
 
   console.log(`cuentas de prueba listas: ${CUENTAS.map((c) => c.rol).join(' y ')}`);
+  return ids;
 }
 
 // ---------- APUNTE DE EJEMPLO ----------
@@ -259,13 +265,116 @@ async function restaurarDudas() {
   console.log(`dudas de ejemplo listas: ${DUDAS.length}`);
 }
 
+// ---------- FLASHCARDS DE EJEMPLO ----------
+
+// Los votos de partida van con ids inventados que no son de ninguna cuenta.
+// "alumno" y "admin" se cambian por los ids de las cuentas de prueba.
+const FLASHCARDS = [
+  {
+    tema: 'mates',
+    frente: '¿Cómo se quita el IVA de un precio?',
+    dorso: 'Se divide entre 1,21 (si el IVA es del 21 %). Restar el 21 % al precio final da un resultado más bajo de la cuenta.',
+    estado: 'verificada',
+    autor: 'admin',
+    arriba: ['ejemplo-1', 'ejemplo-2', 'ejemplo-3'],
+    abajo: [],
+  },
+  {
+    tema: 'mates',
+    frente: 'Si 4 personas tardan 6 horas, ¿cuánto tardan 8 al mismo ritmo?',
+    dorso: '3 horas. Es una regla de tres inversa: el producto se mantiene, 4 × 6 = 8 × x, así que x = 24 ÷ 8 = 3.',
+    estado: 'verificada',
+    autor: 'admin',
+    arriba: ['ejemplo-1', 'ejemplo-2'],
+    abajo: [],
+  },
+  {
+    tema: 'lengua',
+    frente: '¿«Echo de menos» o «hecho de menos»?',
+    dorso: '«Echo de menos», sin h: viene del verbo echar. «Hecho» es del verbo hacer.',
+    estado: 'verificada',
+    autor: 'admin',
+    arriba: ['ejemplo-1', 'alumno'],
+    abajo: [],
+  },
+  {
+    tema: 'lengua',
+    frente: '¿«A ver» o «haber»?',
+    dorso: '«A ver» es la preposición a más el verbo ver: vamos a ver. «Haber» es un verbo: tiene que haber más sillas.',
+    estado: 'verificada',
+    autor: 'alumno',
+    arriba: ['ejemplo-2'],
+    abajo: ['ejemplo-3'],
+  },
+  {
+    tema: 'general',
+    frente: 'Serie: 2, 6, 18, 54… ¿qué número sigue?',
+    dorso: '162. Cada número es el triple del anterior.',
+    estado: 'verificada',
+    autor: 'admin',
+    arriba: ['ejemplo-3'],
+    abajo: [],
+  },
+  {
+    tema: 'mates',
+    frente: 'Subir un precio un 10 % y luego bajarlo un 10 %, ¿lo deja igual?',
+    dorso: 'No. 1,10 × 0,90 = 0,99: el precio queda un 1 % por debajo del inicial.',
+    estado: 'verificada',
+    autor: 'admin',
+    arriba: ['ejemplo-1', 'ejemplo-2', 'ejemplo-3', 'ejemplo-4'],
+    abajo: ['ejemplo-5'],
+  },
+  {
+    tema: 'lengua',
+    frente: '¿Las mayúsculas llevan tilde?',
+    dorso: 'Sí, igual que las minúsculas: ÁFRICA, Álvaro, ÉXITO.',
+    estado: 'pendiente',
+    autor: 'alumno',
+    arriba: [],
+    abajo: [],
+  },
+  {
+    tema: 'general',
+    frente: 'Si hoy es miércoles, ¿qué día será dentro de 10 días?',
+    dorso: 'Sábado. Dentro de 7 días vuelve a ser miércoles, y 3 días después es sábado.',
+    estado: 'pendiente',
+    autor: 'ejemplo-6',
+    arriba: ['ejemplo-1'],
+    abajo: [],
+  },
+];
+
+async function restaurarFlashcards(ids) {
+  const id = (quien) => ids[quien] ?? quien;
+  const ahora = Date.now();
+
+  await RepasoFlashcard.deleteMany({});
+  await Flashcard.deleteMany({});
+  await Flashcard.insertMany(
+    FLASHCARDS.map((f, i) => ({
+      tema: f.tema,
+      frente: f.frente,
+      dorso: f.dorso,
+      estado: f.estado,
+      autor: id(f.autor),
+      votosArriba: f.arriba.map(id),
+      votosAbajo: f.abajo.map(id),
+      demo: true,
+      // un minuto entre una y otra, para que salgan siempre en el mismo orden
+      fechaCreacion: new Date(ahora - i * 60000),
+    }))
+  );
+  console.log(`flashcards de ejemplo listas: ${FLASHCARDS.length}`);
+}
+
 async function main() {
   const nombre = await comprobarBaseDeDatos();
   console.log(`restaurando la base de datos "${nombre}"`);
-  await restaurarCuentas();
+  const ids = await restaurarCuentas();
   await restaurarApuntes();
   await restaurarClases();
   await restaurarDudas();
+  await restaurarFlashcards(ids);
 }
 
 main()

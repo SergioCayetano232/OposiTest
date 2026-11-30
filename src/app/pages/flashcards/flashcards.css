@@ -1,0 +1,568 @@
+.pagina-flashcards {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 44px 20px 20px;
+}
+
+/* ---------- CABECERA ---------- */
+.cabecera {
+  max-width: 680px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+.cabecera h1 {
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  margin-bottom: 14px;
+}
+.mensaje {
+  color: var(--texto-suave);
+}
+.nota {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radio);
+  background: var(--aviso-fondo);
+  color: var(--aviso);
+  font-size: 0.88rem;
+}
+
+/* ---------- BLOQUES DE ARRIBA ---------- */
+.estudio,
+.nueva {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-l);
+  box-shadow: var(--sombra);
+  padding: 24px;
+  margin-bottom: 18px;
+}
+.estudio {
+  background: var(--marca-suave);
+  border-color: transparent;
+}
+.estudio h2,
+.nueva h2 {
+  font-size: 1.25rem;
+  margin-bottom: 14px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+.nueva label + label {
+  margin-top: 14px;
+}
+select,
+textarea {
+  padding: 10px 12px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radio);
+  background: var(--superficie-suave);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+.estudio select {
+  background: var(--superficie);
+}
+textarea {
+  resize: vertical;
+}
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--marca);
+  box-shadow: var(--halo-foco);
+}
+.contador {
+  align-self: flex-end;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--texto-tenue);
+  font-variant-numeric: tabular-nums;
+}
+
+.cifras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+.cifra-estudio {
+  padding: 8px 14px;
+  border-radius: var(--radio-pastilla);
+  background: var(--superficie);
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+}
+.cifra-estudio b {
+  font-family: var(--fuente-titulo);
+  font-size: 1.1rem;
+  color: var(--marca);
+}
+
+.botones-estudio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.explicacion-estudio {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+}
+
+/* ---------- BOTONES ---------- */
+.estudiar,
+.repasar,
+.publicar {
+  padding: 11px 22px;
+  border: none;
+  border-radius: var(--radio-pastilla);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: translate 0.1s ease, box-shadow 0.1s ease;
+}
+.estudiar,
+.publicar {
+  background: var(--marca-boton);
+  color: var(--sobre-marca);
+  box-shadow: var(--sombra-tecla);
+}
+.repasar {
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1.5px solid var(--borde-fuerte);
+}
+.publicar {
+  margin-top: 16px;
+}
+.estudiar:not(:disabled):active,
+.publicar:not(:disabled):active {
+  translate: 0 3px;
+  box-shadow: none;
+}
+.estudiar:disabled,
+.repasar:disabled,
+.publicar:disabled {
+  background: var(--superficie-suave);
+  color: var(--texto-tenue);
+  border-color: transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.error,
+.correcto {
+  margin-bottom: 16px;
+  padding: 11px 14px;
+  border-radius: var(--radio);
+  font-size: 0.9rem;
+}
+.error {
+  background: var(--error-fondo);
+  border: 1px solid var(--error-borde);
+  color: var(--error);
+}
+.correcto {
+  background: var(--exito-fondo);
+  color: var(--exito);
+}
+
+/* ---------- FILTROS ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 26px 0 16px;
+}
+.filtros label {
+  min-width: 220px;
+}
+.estados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.estados button {
+  padding: 7px 14px;
+  border-radius: var(--radio-pastilla);
+  border: 1.5px solid var(--borde);
+  background: var(--superficie);
+  color: var(--texto-suave);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.estados button.activo {
+  background: var(--acento);
+  border-color: var(--acento-hondo);
+  color: var(--sobre-acento);
+}
+
+/* ---------- TARJETAS ---------- */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-l);
+  box-shadow: var(--sombra);
+  animation: subir 0.4s var(--curva) backwards;
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 0.75rem;
+}
+.categoria,
+.estado {
+  padding: 2px 10px;
+  border-radius: var(--radio-pastilla);
+  font-weight: 600;
+}
+.categoria {
+  background: var(--superficie-suave);
+  color: var(--texto-suave);
+}
+.estado.verificada {
+  background: var(--exito-fondo);
+  color: var(--exito);
+}
+.estado.pendiente {
+  background: var(--aviso-fondo);
+  color: var(--aviso);
+}
+
+/* El giro: las dos caras ocupan la misma celda, asi la alta manda en la altura */
+.giro {
+  flex: 1;
+  padding: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  perspective: 1000px;
+}
+.giro:focus-visible {
+  outline: 2px solid var(--marca);
+  outline-offset: 2px;
+  border-radius: var(--radio);
+}
+.interior {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--curva);
+}
+.girada .interior {
+  transform: rotateY(180deg);
+}
+.cara {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 170px;
+  padding: 18px 16px;
+  border-radius: var(--radio);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  text-align: center;
+}
+/* el frente es papel punteado, el dorso va en tinta */
+.cara.frente {
+  background-color: var(--superficie-suave);
+  background-image: radial-gradient(var(--fondo-punto) 1.1px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+.cara.dorso {
+  background: var(--marca-boton);
+  color: var(--sobre-marca);
+  transform: rotateY(180deg);
+}
+.cara .texto {
+  font-size: 1rem;
+  font-weight: 500;
+  /* respeta los saltos de linea y que una palabra larguisima no rompa la tarjeta */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cara.frente .texto {
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+}
+.cara small {
+  font-size: 0.75rem;
+  opacity: 0.65;
+}
+
+.pie-tarjeta,
+.votos,
+.revision {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pie-tarjeta {
+  justify-content: space-between;
+}
+
+.pulgar,
+.aprobar,
+.eliminar,
+.ampliar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 10px;
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radio-pastilla);
+  background: var(--superficie);
+  color: var(--texto-suave);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transicion), background-color var(--transicion);
+}
+.pulgar:hover:not(:disabled),
+.ampliar:hover {
+  border-color: var(--marca);
+}
+.pulgar.marcado {
+  background: var(--acento);
+  border-color: var(--acento-hondo);
+  color: var(--sobre-acento);
+}
+.pulgar.propia,
+.pulgar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.aprobar {
+  border-color: var(--exito);
+  color: var(--exito);
+}
+.aprobar:hover:not(:disabled) {
+  background: var(--exito-fondo);
+}
+.eliminar {
+  color: var(--error);
+}
+.eliminar:hover:not(:disabled) {
+  border-color: var(--error);
+  background: var(--error-fondo);
+}
+.ampliar svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- CARRUSEL Y ESTUDIO ---------- */
+.fondo-carrusel {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: safe center;
+  padding: 16px;
+  background: color-mix(in srgb, var(--marca-hondo) 82%, #000);
+  overflow-y: auto;
+}
+.carrusel {
+  width: min(900px, 100%);
+  outline: none;
+}
+.barra-carrusel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.posicion {
+  padding: 4px 14px;
+  border-radius: var(--radio-pastilla);
+  background: var(--acento);
+  color: var(--sobre-acento);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.cerrar,
+.flecha {
+  flex: none;
+  border: none;
+  border-radius: 50%;
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.cerrar {
+  width: 40px;
+  height: 40px;
+}
+.flecha {
+  width: 52px;
+  height: 52px;
+  font-size: 1.3rem;
+}
+.cerrar:hover,
+.flecha:hover:not(:disabled) {
+  background: var(--acento);
+  color: var(--sobre-acento);
+}
+.flecha:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.escenario {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.tarjeta.ampliada {
+  flex: 1;
+  min-width: 0;
+  padding: 22px;
+  animation: brotar 0.2s var(--curva);
+}
+.ampliada .cara {
+  min-height: 300px;
+}
+.ampliada .cara .texto {
+  font-size: 1.35rem;
+}
+
+.respuestas {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.no-se,
+.se {
+  padding: 13px 26px;
+  border: none;
+  border-radius: var(--radio-pastilla);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.no-se {
+  background: var(--superficie);
+  color: var(--error);
+}
+.se {
+  background: var(--acento);
+  color: var(--sobre-acento);
+  box-shadow: 0 3px 0 var(--acento-hondo);
+}
+.pista-estudio {
+  margin-top: 16px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.resumen {
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+.resumen-cifras {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+.resumen-cifras b {
+  font-family: var(--fuente-titulo);
+  font-size: 1.6rem;
+}
+.resumen-cifras .bien b {
+  color: var(--exito);
+}
+.resumen-cifras .mal b {
+  color: var(--error);
+}
+.fondo-carrusel .error {
+  margin-top: 12px;
+}
+
+.vacio {
+  grid-column: 1 / -1;
+  padding: 28px;
+  text-align: center;
+  color: var(--texto-suave);
+  border: 1px dashed var(--borde-fuerte);
+  border-radius: var(--radio-l);
+}
+
+@media (max-width: 640px) {
+  .rejilla {
+    grid-template-columns: 1fr;
+  }
+  .filtros label {
+    min-width: 100%;
+  }
+  .botones-estudio button {
+    width: 100%;
+  }
+  /* en el movil las flechas van debajo, para no quitarle ancho a la tarjeta */
+  .escenario {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .tarjeta.ampliada {
+    flex: 0 0 100%;
+    order: -1;
+    padding: 14px;
+  }
+  .ampliada .cara .texto {
+    font-size: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interior {
+    transition: none;
+  }
+  .tarjeta.ampliada {
+    animation: none;
+  }
+}
