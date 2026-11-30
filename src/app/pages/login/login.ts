@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService, ErrorAuth } from '../../services/auth.service';
+import { SincronizarService } from '../../services/sincronizar.service';
 
 // Que boton esta esperando respuesta, para poner "Entrando..." solo en ese
 type Envio = 'alumno' | 'admin' | 'formulario' | null;
@@ -15,6 +16,7 @@ type Envio = 'alumno' | 'admin' | 'formulario' | null;
 export class Login {
   // publico porque la plantilla mira si el servidor tarda en contestar
   auth = inject(AuthService);
+  private sincronizar = inject(SincronizarService);
   private router = inject(Router);
 
   email = '';
@@ -36,6 +38,9 @@ export class Login {
 
     try {
       await accion();
+      // Nos traemos su progreso antes de enseñarle los tests, para que las
+      // notas y los bloques ya salgan con sus datos aunque venga de otro movil
+      await this.sincronizar.alEntrar();
       this.router.navigate(['/tests']);
     } catch (fallo) {
       this.error = (fallo as ErrorAuth).message;

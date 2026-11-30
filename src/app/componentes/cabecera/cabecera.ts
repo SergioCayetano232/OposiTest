@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TemaService } from '../../services/tema.service';
 import { AuthService } from '../../services/auth.service';
+import { SincronizarService } from '../../services/sincronizar.service';
 import { NAVIDAD } from '../../config/navidad';
 import { Guirnalda } from '../navidad/guirnalda';
 import { Gorro } from '../navidad/gorro';
@@ -15,6 +16,7 @@ import { Gorro } from '../navidad/gorro';
 export class Cabecera {
   tema = inject(TemaService);
   auth = inject(AuthService);
+  private sincronizar = inject(SincronizarService);
   private router = inject(Router);
   navidad = NAVIDAD;
 
@@ -38,6 +40,8 @@ export class Cabecera {
   }
 
   salir() {
+    // El progreso queda en el servidor; de este equipo lo borramos
+    this.sincronizar.alSalir();
     this.auth.cerrarSesion();
     this.cerrarMenu();
     this.router.navigate(['/']);

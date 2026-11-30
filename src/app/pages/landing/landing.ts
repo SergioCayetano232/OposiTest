@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService, ErrorAuth } from '../../services/auth.service';
+import { SincronizarService } from '../../services/sincronizar.service';
 import { NAVIDAD } from '../../config/navidad';
 import { Gorro } from '../../componentes/navidad/gorro';
 import { Arbol } from '../../componentes/navidad/arbol';
@@ -13,6 +14,7 @@ import { Arbol } from '../../componentes/navidad/arbol';
 })
 export class Landing {
   auth = inject(AuthService);
+  private sincronizar = inject(SincronizarService);
   private router = inject(Router);
   navidad = NAVIDAD;
 
@@ -37,6 +39,9 @@ export class Landing {
 
     try {
       await this.auth.entrarDemo(rol);
+      // Nos traemos su progreso antes de enseñarle los tests, para que las
+      // notas y los bloques ya salgan con sus datos aunque venga de otro movil
+      await this.sincronizar.alEntrar();
       this.router.navigate(['/tests']);
     } catch (fallo) {
       this.error.set((fallo as ErrorAuth).message);

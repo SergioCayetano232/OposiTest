@@ -1,15 +1,15 @@
-<!-- Aquí solo se llega con sesión iniciada -->
-<nav class="barra-sesion">
-  <span class="quien">{{ auth.usuario()?.email }}</span>
-  <button class="btn-salir" (click)="salir()">Salir</button>
-</nav>
-
+<div class="pagina-tests">
 <header class="cabecera">
-  <h1>Oposi<span>Test</span></h1>
-  <p>Prepara tu examen de Auxiliar de Producción</p>
+  <h1>
+    Tests y simulacros
+    @if (navidad) {
+      <span class="copo" aria-hidden="true">❄️</span>
+    }
+  </h1>
+  <p>Practica por bloques o ponte a prueba con un simulacro cronometrado.</p>
 </header>
 
-<section class="temas">
+<section class="temas" [class.navidad]="navidad">
   @for (tema of temas; track tema.id) {
     <article class="tarjeta-tema">
       <span class="icono">{{ tema.icono }}</span>
@@ -24,7 +24,7 @@
           [disabled]="numPorFuente(tema.id, 'ia') === 0"
         >
           Propias
-          <span class="mini cifra">{{ numPorFuente(tema.id, 'ia') }}</span>
+          <span class="mini">{{ numPorFuente(tema.id, 'ia') }}</span>
         </button>
         <button
           class="btn-examen"
@@ -32,14 +32,160 @@
           [disabled]="numPorFuente(tema.id, 'examen') === 0"
         >
           Oficiales
-          <span class="mini cifra">{{ numPorFuente(tema.id, 'examen') }}</span>
+          <span class="mini">{{ numPorFuente(tema.id, 'examen') }}</span>
         </button>
+        @if (tema.id === 'lengua') {
+          <button class="btn-proximo" disabled>
+            Comprensión Lectora
+            <span class="mini">Próximamente</span>
+          </button>
+        }
+        @if (tema.id === 'mates') {
+          <button class="btn-problemas" routerLink="/test/problemas-mates">
+            Problemas
+            <span class="mini">{{ numProblemas() }}</span>
+          </button>
+        }
+      </div>
+
+      <!-- Progreso: cuántas preguntas del bloque llevas vistas -->
+      <div class="progreso">
+        @let vistasIa = vistasPorFuente(tema.id, 'ia');
+        @let totalIa = numPorFuente(tema.id, 'ia');
+        @if (totalIa > 0) {
+          <div class="linea">
+            <span class="etq">Propias</span>
+            <div class="barra"><span [style.width.%]="(vistasIa / totalIa) * 100"></span></div>
+            <span class="num">{{ vistasIa }}/{{ totalIa }}</span>
+            @if (vistasIa > 0) {
+              <button class="reiniciar" (click)="reiniciar(tema.id + '-ia')" title="Reiniciar progreso">↺</button>
+            }
+          </div>
+        }
+        @let vistasEx = vistasPorFuente(tema.id, 'examen');
+        @let totalEx = numPorFuente(tema.id, 'examen');
+        @if (totalEx > 0) {
+          <div class="linea">
+            <span class="etq">Oficiales</span>
+            <div class="barra"><span [style.width.%]="(vistasEx / totalEx) * 100"></span></div>
+            <span class="num">{{ vistasEx }}/{{ totalEx }}</span>
+            @if (vistasEx > 0) {
+              <button class="reiniciar" (click)="reiniciar(tema.id + '-examen')" title="Reiniciar progreso">↺</button>
+            }
+          </div>
+        }
+        @if (tema.id === 'mates') {
+          @let vistasPr = vistasProblemas();
+          <div class="linea">
+            <span class="etq">Problemas</span>
+            <div class="barra"><span [style.width.%]="(vistasPr / numProblemas()) * 100"></span></div>
+            <span class="num">{{ vistasPr }}/{{ numProblemas() }}</span>
+            @if (vistasPr > 0) {
+              <button class="reiniciar" (click)="reiniciar('problemas-mates')" title="Reiniciar progreso">↺</button>
+            }
+          </div>
+        }
       </div>
     </article>
   }
+
+  <!-- Bloque de Plan de Igualdad: preguntas etiquetadas 'igualdad' -->
+  @if (numIgualdad() > 0) {
+    <article class="tarjeta-tema igualdad">
+      <span class="icono">⚖️</span>
+      <h2>Plan de Igualdad</h2>
+      <p>III Plan de Igualdad</p>
+
+      <div class="accesos">
+        <button class="btn-examen" routerLink="/test/igualdad">
+          Empezar
+          <span class="mini">{{ numIgualdad() }}</span>
+        </button>
+      </div>
+
+      <div class="progreso">
+        @let vistasIg = vistasIgualdad();
+        <div class="linea">
+          <span class="etq">Vistas</span>
+          <div class="barra"><span [style.width.%]="(vistasIg / numIgualdad()) * 100"></span></div>
+          <span class="num">{{ vistasIg }}/{{ numIgualdad() }}</span>
+          @if (vistasIg > 0) {
+            <button class="reiniciar" (click)="reiniciar('etq-igualdad')" title="Reiniciar progreso">↺</button>
+          }
+        </div>
+      </div>
+    </article>
+  }
+
+  <!-- IV Plan de Igualdad: test independiente, preguntas etiquetadas 'iv-plan' -->
+  @if (numIgualdadIV() > 0) {
+    <article class="tarjeta-tema igualdad">
+      <span class="icono">⚖️</span>
+      <h2>IV Plan de Igualdad</h2>
+      <p>IV Plan de Igualdad</p>
+
+      <div class="accesos">
+        <button class="btn-examen" routerLink="/test/igualdad-iv">
+          Empezar
+          <span class="mini">{{ numIgualdadIV() }}</span>
+        </button>
+      </div>
+
+      <div class="progreso">
+        @let vistasIgIV = vistasIgualdadIV();
+        <div class="linea">
+          <span class="etq">Vistas</span>
+          <div class="barra"><span [style.width.%]="(vistasIgIV / numIgualdadIV()) * 100"></span></div>
+          <span class="num">{{ vistasIgIV }}/{{ numIgualdadIV() }}</span>
+          @if (vistasIgIV > 0) {
+            <button class="reiniciar" (click)="reiniciar('etq-iv-plan')" title="Reiniciar progreso">↺</button>
+          }
+        </div>
+      </div>
+    </article>
+  }
+
+  <!-- Bloques en preparación: se ven, pero todavía no se puede entrar -->
+  @for (proximo of proximos; track proximo.id) {
+    <article class="tarjeta-tema proximo">
+      <span class="icono">{{ proximo.icono }}</span>
+      <h2>{{ proximo.nombre }}</h2>
+      <p>{{ proximo.descripcion }}</p>
+
+      <div class="accesos">
+        <button class="btn-examen" disabled>Próximamente</button>
+      </div>
+    </article>
+  }
+
+  <!-- Test mixto: repaso con casos de todos los bloques -->
+  <article class="tarjeta-tema">
+    <span class="icono">🧩</span>
+    <h2>Test mixto de ejemplo</h2>
+    <p>Casos prácticos de todos los bloques · penaliza 1/3</p>
+
+    <div class="accesos">
+      <button class="btn-examen" routerLink="/test/mixto">
+        Empezar
+        <span class="mini">{{ numMixto() }}</span>
+      </button>
+    </div>
+
+    <div class="progreso">
+      @let vistasMix = vistasMixto();
+      <div class="linea">
+        <span class="etq">Vistas</span>
+        <div class="barra"><span [style.width.%]="(vistasMix / numMixto()) * 100"></span></div>
+        <span class="num">{{ vistasMix }}/{{ numMixto() }}</span>
+        @if (vistasMix > 0) {
+          <button class="reiniciar" (click)="reiniciar('mixto')" title="Reiniciar progreso">↺</button>
+        }
+      </div>
+    </div>
+  </article>
 </section>
 
-<section class="zona-simulacro">
+<section class="zona-simulacro" [class.navidad]="navidad">
   <!-- Simulacro de práctica: mezcla de todos los temas -->
   <article class="tarjeta-simulacro">
     <span class="icono">📝</span>
@@ -60,8 +206,9 @@
     <span class="icono">🎯</span>
     <div>
       <h2>Simulacro de examen real</h2>
-      <p>100 preguntas de examen · 2 horas · penaliza 1/3</p>
+      <p>100 preguntas de examen · 1 h 30 min · penaliza 1/3</p>
       <p class="disponibles">{{ numExamen() }} preguntas de examen disponibles</p>
+      <p class="disponibles">Próximamente: Código de Conducta y Manual de Compliance</p>
     </div>
     @if (intentos('examen') > 0) {
       <p class="stats">
@@ -70,8 +217,35 @@
     }
     <button routerLink="/test/examen" [disabled]="numExamen() === 0">Empezar</button>
   </article>
-</section>
 
-<footer class="pie-app">
-  <p>OposiTest · Proyecto personal</p>
-</footer>
+  <!-- Simulacro de ejemplo 1: modelo cerrado, en un orden fijo -->
+  <article class="tarjeta-simulacro">
+    <span class="icono">🗂️</span>
+    <div>
+      <h2>Simulacro de ejemplo 1</h2>
+      <p>20 preguntas en orden fijo · 18 minutos · penaliza 1/3</p>
+    </div>
+    @if (intentos('ejemplo-1') > 0) {
+      <p class="stats">
+        Mejor: <strong>{{ mejorNota('ejemplo-1') }}</strong> · {{ intentos('ejemplo-1') }} intentos
+      </p>
+    }
+    <button routerLink="/test/ejemplo-1">Empezar</button>
+  </article>
+
+  <!-- Simulacro de ejemplo 2: modelo cerrado y rápido -->
+  <article class="tarjeta-simulacro">
+    <span class="icono">⚡</span>
+    <div>
+      <h2>Simulacro de ejemplo 2</h2>
+      <p>20 preguntas en orden fijo · 9 minutos · penaliza 1/3</p>
+    </div>
+    @if (intentos('ejemplo-2') > 0) {
+      <p class="stats">
+        Mejor: <strong>{{ mejorNota('ejemplo-2') }}</strong> · {{ intentos('ejemplo-2') }} intentos
+      </p>
+    }
+    <button routerLink="/test/ejemplo-2">Empezar</button>
+  </article>
+</section>
+</div>
