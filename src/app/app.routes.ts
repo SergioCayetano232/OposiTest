@@ -3,6 +3,7 @@ import { Landing } from './pages/landing/landing';
 import { Inicio } from './pages/inicio/inicio';
 import { Test } from './pages/test/test';
 import { Login } from './pages/login/login';
+import { Apuntes } from './pages/apuntes/apuntes';
 import { exigirSesion } from './services/acceso.guard';
 
 export const routes: Routes = [
@@ -13,6 +14,10 @@ export const routes: Routes = [
   { path: 'tests', component: Inicio, canActivate: [exigirSesion] },
   { path: 'test/:tema/:fuente', component: Test, canActivate: [exigirSesion] },
   { path: 'test/:tema', component: Test, canActivate: [exigirSesion] },
+
+  // Apuntes en PDF: los ve cualquier alumno con sesion. Se descargan marcados
+  // con su nombre y su DNI.
+  { path: 'apuntes', component: Apuntes, canActivate: [exigirSesion] },
 
   // sin registro: se entra con las cuentas de prueba o con las que cree el admin
   { path: 'login', component: Login },
