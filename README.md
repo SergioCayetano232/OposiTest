@@ -1,118 +1,65 @@
-# OposiTest 🎯
+# OposiTest
 
-App de tests para preparar la oposición de Auxiliar de Producción.
-La empecé a hacer al ponerme a estudiar la mía: quería poder hacer tests
-infinitos de cada tema y simulacros que puntúen exactamente como el examen
-real, sin depender de apps de pago.
+Versión de demostración de una plataforma de estudio que hice para una academia que prepara
+oposiciones (cliente real). Tiene las mismas pantallas y funciones, con otro diseño, datos de
+ejemplo y sin usuarios ni datos reales.
 
-**Pruébala aquí:** https://oposi-test.vercel.app
+**Demo:** https://oposi-test.vercel.app
 
-## Qué hace
+![La lista de tests de la demo de OposiTest](docs/captura.png)
 
-- Tests de 20 preguntas por tema: convenio colectivo, prevención de riesgos
-  laborales, lengua y matemáticas.
-- Cada tema tiene dos bloques separados: preguntas propias y preguntas de
-  exámenes oficiales, por si quieres centrarte solo en las que ya han caído.
-- Las preguntas salen barajadas, y las tres opciones de cada una también, así
-  que no te acabas aprendiendo la posición de la respuesta.
-- Va llevando la cuenta de las que ya te han salido para no repetírtelas hasta
-  que agotes el tema.
-- Se puede dejar una pregunta en blanco, igual que en el examen.
-- Dos simulacros con reloj: uno de práctica (50 preguntas de todo, 60 minutos)
-  y otro de examen real (100 preguntas oficiales, 2 horas). Si se acaba el
-  tiempo se corrige solo.
-- Corrección con la puntuación real de la convocatoria: los aciertos suman 1,
-  los fallos restan 1/3 y las blancas no puntúan.
-- Repaso de falladas: cada error con la respuesta correcta marcada y una
-  explicación con su artículo o norma de referencia.
-- En las preguntas de comprensión lectora puedes abrir el texto (la
-  Constitución o el fragmento que toque) sin salir de la pregunta.
-- Guarda tus intentos y tu mejor nota por tema.
-- Modo claro y oscuro. La primera vez coge el que tengas puesto en el sistema.
+## Una demo con datos de ejemplo
 
-## Cuenta y acceso
+Las cuentas, el apunte, las clases, las dudas y las flashcards son de ejemplo. Se puede tocar
+lo que se quiera: cada noche, sobre las 3:00 UTC, un cron de Vercel deja la base de datos en su
+estado inicial.
 
-Para entrar hay que crearse una cuenta con correo y contraseña. Al registrarte
-llega un código de 6 dígitos al email y hasta que no lo metes no se activa la
-cuenta, así que no se cuelan correos inventados. El código caduca a los 10
-minutos.
+## Cómo entrar
 
-Las contraseñas se guardan hasheadas con bcrypt, y el código del email
-también. La sesión se mantiene con un token JWT.
+En la pantalla de acceso hay dos botones que entran sin contraseña:
 
-## El banco de preguntas
+- **Entrar como alumno:** tests y simulacros, apuntes, clases, dudas y flashcards.
+- **Entrar como administrador:** lo mismo y, además, el panel para crear cuentas, clases y
+  dudas, y la revisión de las flashcards.
 
-Ahora mismo hay algo más de 2.100 preguntas repartidas entre los cuatro temas.
-Una parte son propias, redactadas a partir del temario oficial (el XI
-Convenio Colectivo y el manual de prevención de riesgos) más contenido de
-lengua y matemáticas de nivel de examen; la otra parte son preguntas de
-exámenes oficiales anteriores. Cada explicación cita el artículo o la norma
-de donde sale la respuesta.
+Las dos cuentas de prueba no se pueden cambiar ni borrar. En la demo no se suben archivos, y
+lo que se crea tiene un tope y desaparece por la noche.
 
-El banco está en un archivo de datos con un formato sencillo, pensado para
-poder ir añadiendo tandas nuevas según avanzo con el temario.
+## Qué incluye
 
-## Con qué está hecha
+- Tests por tema sobre un banco de más de 2.100 preguntas y simulacros con reloj, puntuados
+  como el examen: el acierto suma 1, el fallo resta ⅓ y en blanco no cuenta.
+- Progreso guardado en el servidor, para seguir desde otro dispositivo.
+- Apuntes en PDF que se descargan con una marca de agua con el nombre de quien los baja.
+- Clases grabadas con enlaces de YouTube, dudas comunes y flashcards en grupo con repaso
+  espaciado.
+- Panel de administración y modo claro y oscuro.
 
-**La web:**
+## Tecnologías
 
-- **Angular** (componentes standalone, signals, servicios, rutas con
-  parámetros y guards)
-- **TypeScript**
-- **CSS** sin librerías
-- **localStorage** para las estadísticas y la sesión
-
-**El servidor:**
-
-- **Node** con **Express**
-- **MongoDB Atlas** con **Mongoose**
-- **Mailjet** para mandar los correos con el código
-- **bcrypt** y **JWT**
+- **Web:** Angular 20 y TypeScript, con CSS propio.
+- **API:** funciones serverless de Vercel en `api/`, MongoDB con Mongoose, JWT, bcryptjs y
+  pdf-lib para la marca de agua.
+- **Restauración:** un cron de Vercel que llama a `api/restaurar.js`.
 
 ## Ejecutarla en local
 
-Hacen falta Node 20 o superior y una cuenta de MongoDB Atlas y otra de Mailjet
-(las dos tienen plan gratuito de sobra para esto).
-
-Primero el servidor:
+Hace falta Node 20.19 o superior, una base de datos de MongoDB que lleve «demo» en el nombre
+y la CLI de Vercel, que se usa con `npx`.
 
 ```bash
 git clone https://github.com/SergioCayetano232/OposiTest.git
 cd OposiTest
-cd backend
 npm install
-cp .env.example .env
+cp .env.example .env     # y rellena los valores
+npm run restaurar-demo   # crea las cuentas y los datos de ejemplo
+npx vercel dev           # web y API en http://localhost:3000
 ```
 
-Abre el `.env` y rellena los huecos: la cadena de conexión de Mongo, las dos
-claves de Mailjet, el correo desde el que salen los emails y una frase larga
-cualquiera para firmar los tokens. Luego:
-
-```bash
-npm run dev
-```
-
-Debería decir que se ha conectado a Mongo y que escucha en el puerto 3000.
-Para comprobarlo, http://localhost:3000/ping.
-
-Y en otra terminal, desde la carpeta del proyecto, la web:
-
-```bash
-npm install
-ng serve
-```
-
-Abrir http://localhost:4200.
-
-## Sobre esta versión
-
-Esto es la beta. La hice como prueba antes de montar la versión buena, y se ha
-quedado aquí como muestra de cómo funciona.
-
-La versión final está en un repositorio privado.
+La primera vez, `vercel dev` pide iniciar sesión en Vercel y enlazar el proyecto. En Windows
+necesita el Modo de programador activado.
 
 ## Aviso
 
-Proyecto personal, sin ninguna relación con ningún organismo oficial. Las
-preguntas de examen salen de convocatorias públicas y el resto están
-redactadas a partir del temario publicado de la convocatoria.
+Sin relación con ningún organismo oficial. El código está publicado como muestra de mi
+trabajo. No tiene licencia de uso.
