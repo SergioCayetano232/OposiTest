@@ -1,0 +1,236 @@
+<!-- HERO -->
+<section class="hero">
+  <!-- Navidad: bolas colgando y estrellas fugaces -->
+  @if (navidad) {
+    <div class="adornos" aria-hidden="true">
+      <span class="bola c-festivo" style="--x: 52%; --largo: 46px; --t: 24px; --d: 0s"><i></i></span>
+      <span class="bola c-acento" style="--x: 86%; --largo: 100px; --t: 28px; --d: -1.4s"><i></i></span>
+      <span class="bola c-marca" style="--x: 92%; --largo: 54px; --t: 20px; --d: -2.6s"><i></i></span>
+      <span class="bola c-festivo" style="--x: 97%; --largo: 80px; --t: 16px; --d: -0.7s"><i></i></span>
+    </div>
+    <div class="fugaces" aria-hidden="true">
+      <i style="--arriba: 10%; --izq: 48%; --retraso: 2s; --ciclo: 11s"></i>
+      <i style="--arriba: 30%; --izq: 8%; --retraso: 7s; --ciclo: 15s"></i>
+      <i style="--arriba: 5%; --izq: 70%; --retraso: 12s; --ciclo: 19s"></i>
+    </div>
+  }
+
+  <div class="env">
+    <div class="hero-txt">
+      @if (navidad) {
+        <span class="festivo"><span class="regalo">🎁</span> Felices fiestas · La demo también se ha puesto el gorro</span>
+      }
+      <span class="eyebrow entra e1">Proyecto personal · Demo</span>
+      <h1 class="entra e2">Prepara tu oposición con <span class="subrayado">tests sin fin</span>.</h1>
+      <p class="lead entra e3">
+        OposiTest reúne en un sitio tests por tema, simulacros con reloj, apuntes en PDF,
+        clases grabadas, dudas y flashcards. Esto es la demo: entra con una cuenta de prueba
+        y míralo por dentro.
+      </p>
+      <div class="cta entra e4">
+        @if (auth.haEntrado()) {
+          <a class="btn solido con-brillo" routerLink="/tests">Ir a los tests →</a>
+        } @else {
+          <button class="btn solido con-brillo" (click)="entrarDemo('alumno')" [disabled]="entrando()">
+            {{ entrando() === 'alumno' ? 'Entrando...' : 'Entrar como alumno →' }}
+          </button>
+          <button class="btn linea" (click)="entrarDemo('admin')" [disabled]="entrando()">
+            {{ entrando() === 'admin' ? 'Entrando...' : 'Entrar como admin' }}
+          </button>
+        }
+      </div>
+      @if (error()) {
+        <p class="error-demo entra">{{ error() }}</p>
+      }
+    </div>
+
+    <!-- Una hoja de examen ya corregida, con el logo arriba -->
+    <div class="sello entra-sello" aria-hidden="true">
+      <div class="hoja">
+        <div class="hoja-cab">
+          <span class="logo">
+            <img src="logo.svg" alt="" />
+            @if (navidad) {
+              <app-gorro class="gorro" />
+            }
+          </span>
+          <span class="renglon corto"></span>
+        </div>
+        @for (fila of filas; track fila.n) {
+          <div class="fila">
+            <span class="num">{{ fila.n }}</span>
+            @for (letra of ['A', 'B', 'C']; track letra; let i = $index) {
+              <span class="burbuja" [class.marcada]="i === fila.marcada">{{ letra }}</span>
+            }
+            <span class="renglon"></span>
+          </div>
+        }
+        <span class="nota">9,5</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navidad: nieve acumulada sobre la banda de abajo, con dos arbolitos -->
+  @if (navidad) {
+    <div class="arboles" aria-hidden="true">
+      <app-arbol class="arbol grande" />
+      <app-arbol class="arbol" />
+    </div>
+    <svg class="ventisca" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        d="M0 40 V24 C70 12 150 28 240 19 C330 10 400 25 480 21 C565 16 640 6 725 15 C805 24 880 11 965 13 C1050 15 1120 29 1205 21 C1290 13 1365 19 1440 11 V40 Z"
+      />
+    </svg>
+  }
+</section>
+
+<!-- BANDA DE AVISO -->
+<div class="alerta">
+  <div class="env">
+    <span class="punto"></span>
+    <b>Todo lo que ves son datos de ejemplo.</b>
+    <span class="txt">Puedes tocar lo que quieras: cada noche la demo vuelve a su estado inicial.</span>
+    <a href="#incluye">Ver qué incluye →</a>
+  </div>
+</div>
+
+<!-- QUÉ INCLUYE -->
+<section class="bloque" id="incluye">
+  <div class="env">
+    <div class="cab revela">
+      <span class="eyebrow">Qué incluye</span>
+      <h2>Todo lo que hace falta para estudiar, en un solo sitio</h2>
+      <p>Seis secciones para el alumno y un panel para quien prepara el material.</p>
+    </div>
+    <div class="servicios">
+      <article class="ficha revela">
+        <div class="ic">✅</div>
+        <h3>Tests y simulacros</h3>
+        <ul>
+          <li>Tests por tema que no repiten preguntas</li>
+          <li>Simulacros con reloj y penalización</li>
+          <li>Repaso de las falladas con explicación</li>
+        </ul>
+      </article>
+      <article class="ficha revela">
+        <div class="ic">📄</div>
+        <h3>Apuntes en PDF</h3>
+        <ul>
+          <li>Ordenados por tema</li>
+          <li>Se descargan con una <b>marca de agua</b> con el nombre de quien los baja</li>
+        </ul>
+      </article>
+      <article class="ficha revela">
+        <div class="ic">🎥</div>
+        <h3>Clases grabadas</h3>
+        <ul>
+          <li>Vídeos agrupados por clase y por partes</li>
+          <li>Se ven sin salir de la web</li>
+        </ul>
+      </article>
+      <article class="ficha revela">
+        <div class="ic">💬</div>
+        <h3>Dudas comunes</h3>
+        <ul>
+          <li>Las preguntas que más se repiten, con su respuesta</li>
+          <li>Filtradas por tema y con buscador</li>
+        </ul>
+      </article>
+      <article class="ficha revela">
+        <div class="ic">🃏</div>
+        <h3>Flashcards en grupo</h3>
+        <ul>
+          <li>Las escriben los alumnos y las revisa el profesor</li>
+          <li>Con votos y <b>repaso espaciado</b></li>
+        </ul>
+      </article>
+      <article class="ficha revela">
+        <div class="ic">🛠️</div>
+        <h3>Panel de administración</h3>
+        <ul>
+          <li>Cuentas de alumnos</li>
+          <li>Clases, apuntes, dudas y revisión de flashcards</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TESTS DESTACADO -->
+<section class="bloque tests" id="tests">
+  <div class="env">
+    <div class="caja revela">
+      <div class="lado-txt">
+        <span class="eyebrow">Módulo de tests</span>
+        <h2>Puntúa como el examen de verdad</h2>
+        <p>
+          Preguntas y opciones barajadas en cada intento, y la misma cuenta que en el examen:
+          acierto +1, fallo −⅓ y en blanco no resta.
+        </p>
+        <div class="stats">
+          <div><b class="cifra">2.128</b><span>Preguntas</span></div>
+          <div><b>∞</b><span>Tests</span></div>
+          <div><b class="cifra">−⅓</b><span>Por fallo</span></div>
+        </div>
+        <a class="btn solido con-brillo" routerLink="/tests">Entrar a los tests →</a>
+      </div>
+      <div class="demo flota">
+        <div class="q">
+          <p>En un test con penalización, ¿cuánto suma una pregunta en blanco?</p>
+          <div class="op"><span class="k">A</span> −⅓ de punto</div>
+          <div class="op ok"><span class="k">B</span> Nada: ni suma ni resta</div>
+          <div class="op"><span class="k">C</span> Medio punto</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO ESTÁ HECHA -->
+<section class="bloque" id="tecnica">
+  <div class="env">
+    <div class="cab revela">
+      <span class="eyebrow">Por dentro</span>
+      <h2>Cómo está hecha</h2>
+    </div>
+    <div class="recursos">
+      <article class="rec revela">
+        <div class="top-ic"><span class="em">🖥️</span><h3>La web</h3></div>
+        <span class="chip marca">Angular</span>
+        <p>
+          Componentes standalone, signals, rutas con guards y CSS propio, sin librerías.
+          Modo claro y oscuro, y el progreso de los tests sincronizado entre dispositivos.
+        </p>
+      </article>
+      <article class="rec revela">
+        <div class="top-ic"><span class="em">⚙️</span><h3>La API</h3></div>
+        <span class="chip acento">Vercel + MongoDB</span>
+        <p>
+          Funciones serverless en el mismo dominio que la web, MongoDB con Mongoose y sesión
+          con JWT. La marca de agua de los PDF se pinta al vuelo con pdf-lib en cada descarga.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CÓDIGO -->
+<section class="contacto" id="codigo">
+  <div class="env">
+    <div>
+      <span class="eyebrow claro">Código abierto</span>
+      <h2>El código está en GitHub</h2>
+      <p>Puedes ver cómo está hecha, ejecutarla en tu ordenador o tomar ideas para la tuya.</p>
+    </div>
+    <div class="vias revela">
+      <a class="via" [href]="repositorio" target="_blank" rel="noopener">
+        <span class="em">📦</span>
+        <span><b>Repositorio</b><span>SergioCayetano232/OposiTest</span></span>
+      </a>
+      <a class="via" routerLink="/login">
+        <span class="em">🔑</span>
+        <span><b>Entrar a la demo</b><span>Con una cuenta de prueba</span></span>
+      </a>
+    </div>
+  </div>
+</section>

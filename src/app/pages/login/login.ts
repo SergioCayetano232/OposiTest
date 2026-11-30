@@ -1,7 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService, CODIGO_SIN_VERIFICAR, ErrorAuth } from '../../services/auth.service';
+import { AuthService, ErrorAuth } from '../../services/auth.service';
+
+// Que boton esta esperando respuesta, para poner "Entrando..." solo en ese
+type Envio = 'alumno' | 'admin' | 'formulario' | null;
 
 @Component({
   selector: 'app-login',
@@ -10,34 +13,34 @@ import { AuthService, CODIGO_SIN_VERIFICAR, ErrorAuth } from '../../services/aut
   styleUrl: '../acceso.css',
 })
 export class Login {
-  // publico porque la plantilla mira si el servidor esta despertando
+  // publico porque la plantilla mira si el servidor tarda en contestar
   auth = inject(AuthService);
   private router = inject(Router);
 
   email = '';
   password = '';
   error = '';
-  enviando = false;
+  enviando: Envio = null;
 
-  async entrar() {
+  entrar() {
+    return this.intentar('formulario', () => this.auth.entrar(this.email, this.password));
+  }
+
+  entrarDemo(rol: 'alumno' | 'admin') {
+    return this.intentar(rol, () => this.auth.entrarDemo(rol));
+  }
+
+  private async intentar(envio: Envio, accion: () => Promise<void>) {
     this.error = '';
-    this.enviando = true;
+    this.enviando = envio;
 
     try {
-      await this.auth.entrar(this.email, this.password);
-      this.router.navigate(['/inicio']);
+      await accion();
+      this.router.navigate(['/tests']);
     } catch (fallo) {
-      const error = fallo as ErrorAuth;
-
-      // Si la cuenta existe pero no esta verificada, le llevamos a meter el codigo
-      if (error.codigo === CODIGO_SIN_VERIFICAR) {
-        this.router.navigate(['/verificar', this.email.trim().toLowerCase()]);
-        return;
-      }
-
-      this.error = error.message;
+      this.error = (fallo as ErrorAuth).message;
     } finally {
-      this.enviando = false;
+      this.enviando = null;
     }
   }
 }

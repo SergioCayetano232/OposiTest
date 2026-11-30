@@ -11,9 +11,6 @@ const CLAVE_USUARIO = 'oposi-test-usuario';
 // Vercel casi nunca salta; se queda por si la conexion del alumno va mal.
 const MS_PARA_AVISAR = 4000;
 
-// El backend responde con este codigo cuando la cuenta existe pero no esta verificada
-export const CODIGO_SIN_VERIFICAR = 8;
-
 // Error con el codigo del backend dentro, para poder reaccionar a cada caso
 export class ErrorAuth extends Error {
   constructor(mensaje: string, public codigo: number) {
@@ -109,21 +106,14 @@ export class AuthService {
     }
   }
 
-  // Crea la cuenta. Todavia no da acceso: hay que verificar el codigo del email.
-  async registrar(email: string, password: string): Promise<string> {
-    const respuesta = await this.llamar('Registro', { email, password });
-    return respuesta.mensaje;
-  }
-
-  // Comprueba el codigo del email y deja la sesion iniciada
-  async verificar(email: string, codigo: string): Promise<void> {
-    const respuesta = await this.llamar('Verificar', { email, codigo });
+  async entrar(email: string, password: string): Promise<void> {
+    const respuesta = await this.llamar('login', { email, password });
     this.guardarSesion(respuesta.token!, respuesta.usuario!);
   }
 
-  // Entra un usuario que ya verifico su cuenta
-  async entrar(email: string, password: string): Promise<void> {
-    const respuesta = await this.llamar('login', { email, password });
+  // Entra en una de las dos cuentas de prueba, sin contraseña
+  async entrarDemo(rol: 'alumno' | 'admin'): Promise<void> {
+    const respuesta = await this.llamar('login', { demo: rol });
     this.guardarSesion(respuesta.token!, respuesta.usuario!);
   }
 }

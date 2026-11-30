@@ -49,6 +49,13 @@ const esquemaUsuario = new mongoose.Schema({
     default: '',
   },
 
+  // Las dos cuentas de prueba de la demo. Se entra en ellas con un boton, sin
+  // contraseña, y el panel no deja ni borrarlas ni cambiarlas.
+  demo: {
+    type: Boolean,
+    default: false,
+  },
+
   fechaCreacion: {
     type: Date,
     default: Date.now,

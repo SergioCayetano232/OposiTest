@@ -4,20 +4,32 @@
 
 <section class="tarjeta-acceso">
   <h1>Entrar</h1>
-  <p class="subtitulo">Accede a tu cuenta de OposiTest</p>
+  <p class="subtitulo">Elige una cuenta de prueba para ver la demo por dentro</p>
 
   @if (error) {
     <p class="error">{{ error }}</p>
   }
 
   @if (auth.despertando()) {
-    <p class="aviso">Conectando con el servidor. La primera vez puede tardar un minuto.</p>
+    <p class="aviso">Conectando con el servidor...</p>
   }
+
+  <!-- Cuentas de prueba: se entra sin escribir nada -->
+  <div class="demo">
+    <button class="btn-principal" type="button" (click)="entrarDemo('alumno')" [disabled]="enviando">
+      {{ enviando === 'alumno' ? 'Entrando...' : 'Entrar como alumno' }}
+    </button>
+    <button class="btn-secundario" type="button" (click)="entrarDemo('admin')" [disabled]="enviando">
+      {{ enviando === 'admin' ? 'Entrando...' : 'Entrar como administrador' }}
+    </button>
+  </div>
+
+  <p class="separador"><span>o con una cuenta creada desde el panel</span></p>
 
   <form (ngSubmit)="entrar()">
     <div class="campo">
-      <label for="email">Correo electrónico</label>
-      <input id="email" type="email" name="email" [(ngModel)]="email" required autocomplete="email" />
+      <label for="email">Usuario</label>
+      <input id="email" type="text" name="email" [(ngModel)]="email" required autocomplete="username" />
     </div>
 
     <div class="campo">
@@ -32,10 +44,10 @@
       />
     </div>
 
-    <button class="btn-principal" type="submit" [disabled]="enviando || !email || !password">
-      {{ enviando ? 'Entrando...' : 'Entrar' }}
+    <button class="btn-secundario" type="submit" [disabled]="enviando || !email || !password">
+      {{ enviando === 'formulario' ? 'Entrando...' : 'Entrar' }}
     </button>
   </form>
 
-  <p class="pie">¿No tienes cuenta? <a routerLink="/registro">Crear una</a></p>
+  <p class="pie">Es una demo: los datos son de ejemplo y se restauran cada noche.</p>
 </section>
