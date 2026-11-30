@@ -17,6 +17,7 @@ const conectarMongo = require('../api/_lib/mongo.js');
 const Usuario = require('../api/_lib/Usuario.js');
 const Apunte = require('../api/_lib/Apunte.js');
 const Clase = require('../api/_lib/Clase.js');
+const Duda = require('../api/_lib/Duda.js');
 
 // Nombres y DNI a proposito inventados: son lo que sale en la marca de agua
 const CUENTAS = [
@@ -205,12 +206,66 @@ async function restaurarClases() {
   console.log(`clases de ejemplo listas: ${CLASES.length} vídeos`);
 }
 
+// ---------- DUDAS DE EJEMPLO ----------
+
+// Linea en blanco = parrafo nuevo; linea que empieza por guion = punto de lista
+const DUDAS = [
+  {
+    tema: 'mates',
+    asunto: '¿Por qué no puedo restar el 21 % para quitar el IVA?',
+    respuesta:
+      'Porque el 21 % se calculó sobre el precio sin IVA, no sobre el precio final. Si algo cuesta 121 € con IVA y le restas el 21 % de 121 (25,41 €), te quedan 95,59 €, que no es el precio de partida.\n\n' +
+      'Lo correcto es dividir: 121 ÷ 1,21 = 100 €. Vale para cualquier subida: para deshacerla, se divide entre el mismo número por el que se multiplicó.',
+  },
+  {
+    tema: 'mates',
+    asunto: '¿Cómo sé si una regla de tres es directa o inversa?',
+    respuesta:
+      'Fíjate en qué le pasa a una cantidad cuando la otra crece:\n' +
+      '- Si crecen las dos a la vez (más kilos, más precio), es directa.\n' +
+      '- Si una crece y la otra baja (más personas, menos horas), es inversa.\n\n' +
+      'En la inversa el producto se mantiene: 4 personas × 6 horas = 8 personas × x horas, así que x = 3 horas.',
+  },
+  {
+    tema: 'lengua',
+    asunto: '¿Cuándo se escribe porqué, porque, por qué y por que?',
+    respuesta:
+      '- Por qué, separado y con tilde: en preguntas, directas o indirectas. ¿Por qué no vienes? No sé por qué no vienes.\n' +
+      '- Porque, junto y sin tilde: para dar la causa. No voy porque llueve.\n' +
+      '- Porqué, junto y con tilde: es un sustantivo y va con artículo. No entiendo el porqué de su enfado.\n' +
+      '- Por que, separado y sin tilde: la preposición «por» seguida de «que», por ejemplo detrás de verbos que piden «por». Lucha por que todos tengan las mismas oportunidades.',
+  },
+  {
+    tema: 'lengua',
+    asunto: '¿Las mayúsculas llevan tilde?',
+    respuesta:
+      'Sí. Las mayúsculas llevan tilde igual que las minúsculas: ÁFRICA, Álvaro, ÉXITO. No ponerla es una falta de ortografía, también en un examen escrito a mano.',
+  },
+  {
+    tema: 'general',
+    asunto: '¿Qué hago si me atasco en una serie de números?',
+    respuesta:
+      'Prueba en este orden:\n' +
+      '- Mira la diferencia entre cada número y el siguiente: si es siempre la misma, la serie suma o resta.\n' +
+      '- Si las diferencias cambian, mira si cada número es el doble, el triple o la mitad del anterior.\n' +
+      '- Si tampoco, comprueba si cada número es la suma de los dos anteriores o si hay dos series intercaladas.\n\n' +
+      'Y si fallar resta, no te empeñes: déjala en blanco y vuelve a ella al final.',
+  },
+];
+
+async function restaurarDudas() {
+  await Duda.deleteMany({});
+  await Duda.insertMany(DUDAS.map((duda) => ({ ...duda, demo: true })));
+  console.log(`dudas de ejemplo listas: ${DUDAS.length}`);
+}
+
 async function main() {
   const nombre = await comprobarBaseDeDatos();
   console.log(`restaurando la base de datos "${nombre}"`);
   await restaurarCuentas();
   await restaurarApuntes();
   await restaurarClases();
+  await restaurarDudas();
 }
 
 main()

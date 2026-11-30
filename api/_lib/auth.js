@@ -169,6 +169,10 @@ const TEMAS_DUDA = [
   'general',
 ];
 
+// Topes de la demo para las dudas
+const MAX_ASUNTO_DUDA = 200;
+const MAX_RESPUESTA_DUDA = 2000;
+
 // Revisa los datos de una duda que llegan del panel. Devuelve el objeto ya
 // limpio y listo para guardar, o { error } con lo que esta mal.
 const validarDuda = (cuerpo) => {
@@ -184,8 +188,16 @@ const validarDuda = (cuerpo) => {
     return { error: 'hace falta un asunto para la duda' };
   }
 
+  if (asunto.length > MAX_ASUNTO_DUDA) {
+    return { error: `el asunto no puede pasar de ${MAX_ASUNTO_DUDA} caracteres` };
+  }
+
   if (!respuesta) {
     return { error: 'hace falta escribir la respuesta' };
+  }
+
+  if (respuesta.length > MAX_RESPUESTA_DUDA) {
+    return { error: `la respuesta no puede pasar de ${MAX_RESPUESTA_DUDA} caracteres` };
   }
 
   return { tema, asunto, respuesta };

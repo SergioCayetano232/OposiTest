@@ -5,6 +5,7 @@ import { Test } from './pages/test/test';
 import { Login } from './pages/login/login';
 import { Apuntes } from './pages/apuntes/apuntes';
 import { Clases } from './pages/clases/clases';
+import { Dudas } from './pages/dudas/dudas';
 import { exigirSesion } from './services/acceso.guard';
 
 export const routes: Routes = [
@@ -18,6 +19,10 @@ export const routes: Routes = [
 
   // Clases grabadas: las ve cualquier alumno con sesion
   { path: 'clases', component: Clases, canActivate: [exigirSesion] },
+
+  // Dudas comunes: las ve cualquier alumno con sesion. Solo el admin las
+  // escribe, desde el panel.
+  { path: 'dudas', component: Dudas, canActivate: [exigirSesion] },
 
   // Apuntes en PDF: los ve cualquier alumno con sesion. Se descargan marcados
   // con su nombre y su DNI.

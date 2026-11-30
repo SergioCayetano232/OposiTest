@@ -28,6 +28,9 @@ const esquemaDuda = new mongoose.Schema({
     trim: true,
   },
 
+  // Las dudas de ejemplo de la demo: no se pueden editar ni borrar
+  demo: { type: Boolean, default: false },
+
   fechaCreacion: { type: Date, default: Date.now },
 });
 
