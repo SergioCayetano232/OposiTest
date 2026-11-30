@@ -16,6 +16,7 @@ const { PDFDocument, StandardFonts, rgb } = require('pdf-lib');
 const conectarMongo = require('../api/_lib/mongo.js');
 const Usuario = require('../api/_lib/Usuario.js');
 const Apunte = require('../api/_lib/Apunte.js');
+const Clase = require('../api/_lib/Clase.js');
 
 // Nombres y DNI a proposito inventados: son lo que sale en la marca de agua
 const CUENTAS = [
@@ -170,11 +171,46 @@ async function restaurarApuntes() {
   console.log('apunte de ejemplo listo');
 }
 
+// ---------- CLASES DE EJEMPLO ----------
+
+// Videos publicos de canales educativos, revisados uno a uno. La primera clase
+// va en dos partes para que se vea como se agrupan.
+const CLASES = [
+  {
+    numero: 1,
+    parte: 1,
+    titulo: 'Porcentajes: cómo se calculan',
+    url: 'https://www.youtube.com/watch?v=bH-CiO1VNI8',
+    descripcion: 'Un ejemplo resuelto paso a paso. Vídeo de Khan Academy en Español.',
+  },
+  {
+    numero: 1,
+    parte: 2,
+    titulo: 'Problemas de porcentajes',
+    url: 'https://www.youtube.com/watch?v=_HxLDNtzY0Y',
+    descripcion: 'Porcentajes aplicados a problemas. Vídeo de Khan Academy en Español.',
+  },
+  {
+    numero: 2,
+    parte: 1,
+    titulo: 'Más práctica con porcentajes',
+    url: 'https://www.youtube.com/watch?v=MkhQchNIHLs',
+    descripcion: 'Otra tanda de problemas de porcentajes resueltos. Vídeo de Khan Academy en Español.',
+  },
+];
+
+async function restaurarClases() {
+  await Clase.deleteMany({});
+  await Clase.insertMany(CLASES.map((clase) => ({ ...clase, demo: true })));
+  console.log(`clases de ejemplo listas: ${CLASES.length} vídeos`);
+}
+
 async function main() {
   const nombre = await comprobarBaseDeDatos();
   console.log(`restaurando la base de datos "${nombre}"`);
   await restaurarCuentas();
   await restaurarApuntes();
+  await restaurarClases();
 }
 
 main()

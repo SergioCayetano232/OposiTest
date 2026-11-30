@@ -99,6 +99,11 @@ const validarDni = (valor) => {
 const REGEX_YOUTUBE =
   /^https:\/\/(www\.)?(youtube\.com\/(watch\?v=|embed\/|live\/)|youtu\.be\/)[\w-]{6,}/;
 
+// Topes de la demo: el panel es publico y no queremos textos kilometricos
+const MAX_TITULO_CLASE = 120;
+const MAX_DESCRIPCION_CLASE = 500;
+const MAX_DATO_CLASE = 40; // fecha y duracion
+
 // Revisa los datos de una clase que llegan del panel. Devuelve el objeto ya
 // limpio y listo para guardar, o { error } con lo que esta mal.
 const validarClase = (cuerpo) => {
@@ -107,6 +112,9 @@ const validarClase = (cuerpo) => {
   const parte = cuerpo.parte === undefined || cuerpo.parte === null ? 1 : Number(cuerpo.parte);
   const titulo = (cuerpo.titulo ?? '').trim();
   const url = (cuerpo.url ?? '').trim();
+  const descripcion = (cuerpo.descripcion ?? '').trim();
+  const fecha = (cuerpo.fecha ?? '').trim();
+  const duracion = (cuerpo.duracion ?? '').trim();
 
   if (!Number.isInteger(numero) || numero < 1) {
     return { error: 'el numero de clase tiene que ser un entero mayor que 0' };
@@ -120,6 +128,18 @@ const validarClase = (cuerpo) => {
     return { error: 'hace falta un titulo para la clase' };
   }
 
+  if (titulo.length > MAX_TITULO_CLASE) {
+    return { error: `el titulo no puede pasar de ${MAX_TITULO_CLASE} caracteres` };
+  }
+
+  if (descripcion.length > MAX_DESCRIPCION_CLASE) {
+    return { error: `la descripcion no puede pasar de ${MAX_DESCRIPCION_CLASE} caracteres` };
+  }
+
+  if (fecha.length > MAX_DATO_CLASE || duracion.length > MAX_DATO_CLASE) {
+    return { error: `la fecha y la duracion no pueden pasar de ${MAX_DATO_CLASE} caracteres` };
+  }
+
   if (!REGEX_YOUTUBE.test(url)) {
     return { error: 'el enlace tiene que ser de YouTube (youtube.com o youtu.be)' };
   }
@@ -129,9 +149,9 @@ const validarClase = (cuerpo) => {
     parte,
     titulo,
     url,
-    descripcion: (cuerpo.descripcion ?? '').trim(),
-    fecha: (cuerpo.fecha ?? '').trim(),
-    duracion: (cuerpo.duracion ?? '').trim(),
+    descripcion,
+    fecha,
+    duracion,
   };
 };
 

@@ -4,6 +4,7 @@ import { Inicio } from './pages/inicio/inicio';
 import { Test } from './pages/test/test';
 import { Login } from './pages/login/login';
 import { Apuntes } from './pages/apuntes/apuntes';
+import { Clases } from './pages/clases/clases';
 import { exigirSesion } from './services/acceso.guard';
 
 export const routes: Routes = [
@@ -14,6 +15,9 @@ export const routes: Routes = [
   { path: 'tests', component: Inicio, canActivate: [exigirSesion] },
   { path: 'test/:tema/:fuente', component: Test, canActivate: [exigirSesion] },
   { path: 'test/:tema', component: Test, canActivate: [exigirSesion] },
+
+  // Clases grabadas: las ve cualquier alumno con sesion
+  { path: 'clases', component: Clases, canActivate: [exigirSesion] },
 
   // Apuntes en PDF: los ve cualquier alumno con sesion. Se descargan marcados
   // con su nombre y su DNI.
