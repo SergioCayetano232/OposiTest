@@ -1,0 +1,61 @@
+/* Lo propio del gestor de apuntes; lo comun esta en ../gestor.css */
+
+.apunte {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+.icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radio-s);
+  background: var(--marca-suave);
+  font-size: 1.1rem;
+}
+
+.datos {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.titulo {
+  font-weight: 600;
+}
+
+.descripcion,
+.meta {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.meta {
+  display: flex;
+  gap: 6px;
+  color: var(--texto-tenue);
+}
+
+.acciones-apunte {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+@media (max-width: 560px) {
+  .apunte {
+    flex-wrap: wrap;
+  }
+  .acciones-apunte {
+    width: 100%;
+  }
+}

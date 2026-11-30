@@ -9,10 +9,11 @@ export interface Clase {
   descripcion?: string;
   fecha?: string;
   duracion?: string;
+  demo?: boolean; // de ejemplo: no se puede editar ni borrar
 }
 
 // Lo que el panel manda al crear o editar (aun sin _id)
-export type DatosClase = Omit<Clase, '_id'>;
+export type DatosClase = Omit<Clase, '_id' | 'demo'>;
 
 // Una clase con todos sus videos dentro, que es como la ve el alumno
 export interface ClaseAgrupada {

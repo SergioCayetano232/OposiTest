@@ -5,6 +5,7 @@ export interface Duda {
   asunto: string;
   respuesta: string;
   fechaCreacion: string;
+  demo?: boolean; // de ejemplo: no se puede editar ni borrar
 }
 
 // Lo que el panel manda al crear o editar

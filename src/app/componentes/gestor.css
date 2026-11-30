@@ -1,0 +1,220 @@
+/* Estilos comunes del panel de admin: la pestaña de alumnos y los tres
+   gestores (clases, apuntes y dudas) usan el mismo formulario y el mismo
+   listado. Lo propio de cada uno va en su .css. */
+
+:host {
+  display: block;
+}
+
+.error,
+.aviso,
+.aviso-demo {
+  margin-bottom: 16px;
+  padding: 11px 14px;
+  border-radius: var(--radio);
+  font-size: 0.9rem;
+}
+.error {
+  background: var(--error-fondo);
+  border: 1px solid var(--error-borde);
+  color: var(--error);
+  animation: temblar 0.4s var(--curva) both;
+}
+.aviso {
+  background: var(--exito-fondo);
+  color: var(--exito);
+  overflow-wrap: anywhere;
+}
+.aviso-demo {
+  background: var(--aviso-fondo);
+  color: var(--aviso);
+}
+
+/* ---------- FORMULARIO ---------- */
+.alta,
+.listado {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-l);
+  box-shadow: var(--sombra);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.alta h2,
+.listado h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  margin-bottom: 14px;
+}
+.explicacion {
+  margin: -6px 0 14px;
+  font-size: 0.88rem;
+  color: var(--texto-suave);
+}
+
+.campos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 16px;
+  /* el formulario de apuntes va en un fieldset desactivado */
+  border: none;
+  min-width: 0;
+}
+.campos:disabled {
+  opacity: 0.55;
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.campo.entero,
+.campo.ancho {
+  grid-column: 1 / -1;
+}
+.campo label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+.opcional {
+  font-weight: 400;
+  color: var(--texto-tenue);
+}
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radio);
+  background: var(--superficie-suave);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+.campo textarea {
+  resize: vertical;
+}
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--marca);
+  box-shadow: var(--halo-foco);
+}
+.campo input[type='file'] {
+  padding: 8px;
+}
+.pista {
+  font-size: 0.75rem;
+  color: var(--texto-tenue);
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.botones button,
+.btn-principal {
+  padding: 11px 22px;
+  border: none;
+  border-radius: var(--radio-pastilla);
+  background: var(--marca-boton);
+  color: var(--sobre-marca);
+  box-shadow: var(--sombra-tecla);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: translate 0.1s ease, box-shadow 0.1s ease;
+}
+.botones button:not(:disabled):active,
+.btn-principal:not(:disabled):active {
+  translate: 0 3px;
+  box-shadow: none;
+}
+.botones .secundario {
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1.5px solid var(--borde-fuerte);
+  box-shadow: none;
+}
+.botones button:disabled,
+.btn-principal:disabled {
+  background: var(--superficie-suave);
+  color: var(--texto-tenue);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* ---------- LISTADO ---------- */
+.total {
+  padding: 1px 10px;
+  border-radius: var(--radio-pastilla);
+  background: var(--acento);
+  color: var(--sobre-acento);
+  font-family: var(--fuente-texto);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.lista {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.vacio {
+  padding: 22px;
+  text-align: center;
+  color: var(--texto-suave);
+  border: 1px dashed var(--borde-fuerte);
+  border-radius: var(--radio);
+}
+
+.enlace-accion {
+  padding: 6px 12px;
+  border: 1.5px solid var(--borde);
+  border-radius: var(--radio-pastilla);
+  background: var(--superficie);
+  color: var(--texto-suave);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.enlace-accion:hover {
+  border-color: var(--marca);
+  color: var(--marca);
+}
+.enlace-accion.peligro:hover {
+  border-color: var(--error);
+  color: var(--error);
+  background: var(--error-fondo);
+}
+
+/* lo de ejemplo de la demo, que no se puede tocar */
+.chip-ejemplo {
+  padding: 4px 10px;
+  border-radius: var(--radio-pastilla);
+  background: var(--marca-suave);
+  color: var(--marca);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .alta,
+  .listado {
+    padding: 18px;
+  }
+  .campos {
+    grid-template-columns: 1fr;
+  }
+}

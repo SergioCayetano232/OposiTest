@@ -74,7 +74,38 @@ const exigirAdmin = (req, res) => {
 const REGEX_PASSWORD = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
 
 // Lo que enseñamos de cada usuario en el panel (nunca la contraseña)
-const CAMPOS_VISIBLES = 'email nombre dni rol verificado fechaCreacion';
+const CAMPOS_VISIBLES = 'email nombre dni rol verificado demo fechaCreacion';
+
+// Reglas de la demo para las cuentas que crea el admin de prueba: el panel es
+// publico, asi que nada de correos reales ni de textos kilometricos.
+const DOMINIO_DEMO = '@example.com';
+const MAX_EMAIL = 100;
+const MAX_NOMBRE = 80;
+// bcrypt solo mira los primeros 72 bytes: lo que pase de ahi no cuenta
+const MAX_PASSWORD = 72;
+
+// Revisa el correo de una cuenta nueva. Devuelve { email } ya normalizado o { error }.
+const validarEmailDemo = (valor) => {
+  const email = (valor ?? '').trim().toLowerCase();
+  if (email.length > MAX_EMAIL) {
+    return { error: `el correo no puede pasar de ${MAX_EMAIL} caracteres` };
+  }
+  if (!email.endsWith(DOMINIO_DEMO) || email.length === DOMINIO_DEMO.length) {
+    return { error: `en la demo el correo tiene que acabar en ${DOMINIO_DEMO}` };
+  }
+  return { email };
+};
+
+// Revisa el nombre y la contraseña. Solo mira lo que llega: undefined es "no se cambia".
+const validarDatosCuenta = ({ nombre, password }) => {
+  if (nombre !== undefined && String(nombre).trim().length > MAX_NOMBRE) {
+    return { error: `el nombre no puede pasar de ${MAX_NOMBRE} caracteres` };
+  }
+  if (password !== undefined && String(password).length > MAX_PASSWORD) {
+    return { error: `la contraseña no puede pasar de ${MAX_PASSWORD} caracteres` };
+  }
+  return {};
+};
 
 // El DNI se guarda tapado: tres asteriscos, cinco cifras y la letra (***12345X).
 // Se pide asi a proposito para no tener el DNI entero en la base de datos.
@@ -256,6 +287,8 @@ module.exports = {
   exigirAdmin,
   REGEX_PASSWORD,
   CAMPOS_VISIBLES,
+  validarEmailDemo,
+  validarDatosCuenta,
   validarDni,
   validarClase,
   TEMAS_DUDA,

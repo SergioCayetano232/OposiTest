@@ -7,7 +7,8 @@ import { Apuntes } from './pages/apuntes/apuntes';
 import { Clases } from './pages/clases/clases';
 import { Dudas } from './pages/dudas/dudas';
 import { Flashcards } from './pages/flashcards/flashcards';
-import { exigirSesion } from './services/acceso.guard';
+import { Admin } from './pages/admin/admin';
+import { exigirAdmin, exigirSesion } from './services/acceso.guard';
 
 export const routes: Routes = [
   // portada de la demo: siempre abierta
@@ -17,6 +18,9 @@ export const routes: Routes = [
   { path: 'tests', component: Inicio, canActivate: [exigirSesion] },
   { path: 'test/:tema/:fuente', component: Test, canActivate: [exigirSesion] },
   { path: 'test/:tema', component: Test, canActivate: [exigirSesion] },
+
+  // panel para las cuentas, las clases, los apuntes y las dudas: solo para el rol admin
+  { path: 'admin', component: Admin, canActivate: [exigirAdmin] },
 
   // Clases grabadas: las ve cualquier alumno con sesion
   { path: 'clases', component: Clases, canActivate: [exigirSesion] },

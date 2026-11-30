@@ -13,6 +13,7 @@ export interface Alumno {
   dni: string; // tapado (***12345X), para la marca de agua de los apuntes
   rol: 'alumno' | 'admin';
   verificado: boolean;
+  demo?: boolean; // cuenta de prueba: no se puede cambiar ni borrar
   fechaCreacion: string;
 }
 

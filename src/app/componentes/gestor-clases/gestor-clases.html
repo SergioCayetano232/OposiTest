@@ -1,0 +1,176 @@
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@if (aviso()) {
+  <p class="aviso">{{ aviso() }}</p>
+}
+
+<!-- Alta y edicion de una clase -->
+<section class="alta">
+  <h2>{{ editando() ? 'Editar clase' : 'Nueva clase' }}</h2>
+
+  <form (ngSubmit)="guardar()">
+    <div class="campos">
+      <div class="campo estrecho">
+        <label for="numero">Nº de clase</label>
+        <input
+          id="numero"
+          type="number"
+          name="numero"
+          [(ngModel)]="numero"
+          (ngModelChange)="alCambiarNumero()"
+          min="1"
+          required
+        />
+      </div>
+
+      <div class="campo estrecho">
+        <label for="parte">Parte</label>
+        <input id="parte" type="number" name="parte" [(ngModel)]="parte" min="1" required />
+        <small class="pista">
+          <!-- Solo se avisa si la clase ya tiene videos: si no, sobra el ruido -->
+          @if (!editando() && partesDe(numero) > 0) {
+            La clase {{ numero }} ya tiene {{ partesDe(numero) }}
+            {{ partesDe(numero) === 1 ? 'vídeo' : 'vídeos' }}.
+          } @else {
+            Si la clase es un solo vídeo, déjalo en 1.
+          }
+        </small>
+      </div>
+
+      <div class="campo ancho">
+        <label for="titulo">Título</label>
+        <input
+          id="titulo"
+          type="text"
+          name="titulo"
+          [(ngModel)]="titulo"
+          required
+          autocomplete="off"
+          placeholder="XI Convenio Colectivo: primera parte"
+        />
+      </div>
+
+      <div class="campo entero">
+        <label for="url">Enlace de YouTube</label>
+        <input
+          id="url"
+          type="url"
+          name="url"
+          [(ngModel)]="url"
+          required
+          autocomplete="off"
+          placeholder="https://www.youtube.com/watch?v=..."
+        />
+        <small class="pista">
+          Súbelo a YouTube como <strong>No listado</strong>: así no sale en búsquedas
+          y solo entra quien tenga el enlace.
+        </small>
+      </div>
+
+      <div class="campo entero">
+        <label for="descripcion">Descripción <span class="opcional">(opcional)</span></label>
+        <input
+          id="descripcion"
+          type="text"
+          name="descripcion"
+          [(ngModel)]="descripcion"
+          autocomplete="off"
+          placeholder="De qué va la clase, en una línea"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="fecha">Fecha <span class="opcional">(opcional)</span></label>
+        <input
+          id="fecha"
+          type="text"
+          name="fecha"
+          [(ngModel)]="fecha"
+          autocomplete="off"
+          placeholder="12 de julio de 2026"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="duracion">Duración <span class="opcional">(opcional)</span></label>
+        <input
+          id="duracion"
+          type="text"
+          name="duracion"
+          [(ngModel)]="duracion"
+          autocomplete="off"
+          placeholder="1 h 45 min"
+        />
+      </div>
+    </div>
+
+    <div class="botones">
+      <button type="submit" [disabled]="guardando">
+        {{ guardando ? 'Guardando...' : editando() ? 'Guardar cambios' : 'Añadir clase' }}
+      </button>
+
+      @if (editando()) {
+        <button type="button" class="secundario" (click)="cancelar()">Cancelar</button>
+      }
+    </div>
+  </form>
+</section>
+
+<!-- Listado de clases con editar y borrar -->
+<section class="listado">
+  <h2>Clases subidas <span class="total">{{ clases().length }}</span></h2>
+
+  @if (cargando()) {
+    <p class="vacio">Cargando las clases...</p>
+  } @else if (clases().length === 0) {
+    <p class="vacio">Todavía no hay ninguna clase. Añade la primera con el formulario de arriba.</p>
+  } @else {
+    <ul class="lista">
+      @for (clase of clases(); track clase._id) {
+        <li class="clase">
+          <a [href]="clase.url" target="_blank" rel="noopener">
+            <!-- "3.2" es la parte 2 de la clase 3. Si la clase tiene un solo
+                 video se enseña "3" a secas. -->
+            <span class="numero">{{ etiquetaNumero(clase) }}</span>
+
+            <span class="datos">
+              <span class="titulo">{{ clase.titulo }}</span>
+
+              @if (clase.descripcion) {
+                <span class="descripcion">{{ clase.descripcion }}</span>
+              }
+
+              @if (clase.fecha || clase.duracion) {
+                <span class="meta">
+                  @if (clase.fecha) {
+                    <span>{{ clase.fecha }}</span>
+                  }
+                  @if (clase.fecha && clase.duracion) {
+                    <span class="separador">·</span>
+                  }
+                  @if (clase.duracion) {
+                    <span>⏱ {{ clase.duracion }}</span>
+                  }
+                </span>
+              }
+            </span>
+
+            <span class="ver">▶ Ver</span>
+          </a>
+
+          <div class="acciones-clase">
+            <!-- Las de ejemplo de la demo no se tocan (la API tampoco lo deja) -->
+            @if (clase.demo) {
+              <span class="chip-ejemplo">Ejemplo</span>
+            } @else {
+              <button class="enlace-accion" (click)="empezarEdicion(clase)">Editar</button>
+              <button class="enlace-accion peligro" (click)="borrar(clase)">Borrar</button>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>
