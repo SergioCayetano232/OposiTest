@@ -6,6 +6,10 @@
   <h1>Entrar</h1>
   <p class="subtitulo">Elige una cuenta de prueba para ver la demo por dentro</p>
 
+  @if (auth.avisoSesion()) {
+    <p class="aviso" role="status">{{ auth.avisoSesion() }}</p>
+  }
+
   @if (error) {
     <p class="error">{{ error }}</p>
   }

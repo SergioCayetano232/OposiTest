@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnDestroy, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService, ErrorAuth } from '../../services/auth.service';
@@ -13,7 +13,7 @@ type Envio = 'alumno' | 'admin' | 'formulario' | null;
   templateUrl: './login.html',
   styleUrl: '../acceso.css',
 })
-export class Login {
+export class Login implements OnDestroy {
   // publico porque la plantilla mira si el servidor tarda en contestar
   auth = inject(AuthService);
   private sincronizar = inject(SincronizarService);
@@ -30,6 +30,11 @@ export class Login {
 
   entrarDemo(rol: 'alumno' | 'admin') {
     return this.intentar(rol, () => this.auth.entrarDemo(rol));
+  }
+
+  // El aviso de sesion terminada es para esta visita: si se va sin entrar, se quita
+  ngOnDestroy() {
+    this.auth.avisoSesion.set('');
   }
 
   private async intentar(envio: Envio, accion: () => Promise<void>) {

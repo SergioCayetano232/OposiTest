@@ -33,6 +33,9 @@ export class AuthService {
   // Se enciende cuando el servidor tarda en contestar
   despertando = signal(false);
 
+  // Aviso para la pantalla de acceso cuando la sesion se ha cerrado sola
+  avisoSesion = signal('');
+
   private leerUsuarioGuardado(): Usuario | null {
     // Si el token ya caduco, hacemos como si no hubiera sesion: si no, el
     // alumno se veria "dentro" pero todo le fallaria con un 401.
@@ -74,6 +77,7 @@ export class AuthService {
   }
 
   private guardarSesion(token: string, usuario: Usuario) {
+    this.avisoSesion.set('');
     localStorage.setItem(CLAVE_TOKEN, token);
     localStorage.setItem(CLAVE_USUARIO, JSON.stringify(usuario));
     this.usuario.set(usuario);
