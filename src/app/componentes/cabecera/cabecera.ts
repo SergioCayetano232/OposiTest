@@ -1,0 +1,57 @@
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { TemaService } from '../../services/tema.service';
+import { AuthService } from '../../services/auth.service';
+import { SincronizarService } from '../../services/sincronizar.service';
+import { NAVIDAD } from '../../config/navidad';
+import { Guirnalda } from '../navidad/guirnalda';
+import { Gorro } from '../navidad/gorro';
+
+@Component({
+  selector: 'app-cabecera',
+  imports: [RouterLink, RouterLinkActive, Guirnalda, Gorro],
+  templateUrl: './cabecera.html',
+  styleUrl: './cabecera.css',
+})
+export class Cabecera {
+  tema = inject(TemaService);
+  auth = inject(AuthService);
+  private sincronizar = inject(SincronizarService);
+  private router = inject(Router);
+  navidad = NAVIDAD;
+
+  // menu desplegable en movil
+  menuAbierto = signal(false);
+
+  // El aviso de la chapa "demo". En 'auto' sale al pasar el raton o al llegar
+  // con el teclado; tocarla lo deja abierto o cerrado, y Escape lo cierra.
+  avisoDemo = signal<'auto' | 'abierto' | 'cerrado'>('auto');
+
+  alternarAvisoDemo() {
+    this.avisoDemo.update((estado) => (estado === 'abierto' ? 'cerrado' : 'abierto'));
+  }
+
+  // El de "Material", que agrupa las clases, los apuntes y las flashcards
+  materialAbierto = signal(false);
+
+  alternarMenu() {
+    this.menuAbierto.update((abierto) => !abierto);
+  }
+
+  alternarMaterial() {
+    this.materialAbierto.update((abierto) => !abierto);
+  }
+
+  cerrarMenu() {
+    this.menuAbierto.set(false);
+    this.materialAbierto.set(false);
+  }
+
+  salir() {
+    // El progreso queda en el servidor; de este equipo lo borramos
+    this.sincronizar.alSalir();
+    this.auth.cerrarSesion();
+    this.cerrarMenu();
+    this.router.navigate(['/']);
+  }
+}

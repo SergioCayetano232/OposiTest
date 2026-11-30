@@ -1,0 +1,110 @@
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@if (aviso()) {
+  <p class="aviso">{{ aviso() }}</p>
+}
+
+<!-- Subida de un apunte -->
+<section class="alta">
+  <h2>Nuevo apunte</h2>
+
+  <p class="explicacion">
+    El PDF se guarda tal cual, sin marcar. La marca con el nombre y el DNI se le
+    pone a cada alumno cuando se lo descarga.
+  </p>
+
+  <p class="aviso-demo">
+    🔒 En la demo no se pueden subir PDF: el apunte de ejemplo se genera con la
+    restauración de cada noche.
+  </p>
+
+  <!-- En la demo el formulario se ve pero no se puede usar -->
+  <form (ngSubmit)="subir()">
+    <fieldset class="campos" disabled>
+      <div class="campo">
+        <label for="tema">Temario</label>
+        <select id="tema" name="tema" [(ngModel)]="tema" required>
+          @for (t of temas; track t.id) {
+            <option [value]="t.id">{{ t.icono }} {{ t.nombre }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="titulo">Título</label>
+        <input
+          id="titulo"
+          type="text"
+          name="titulo"
+          [(ngModel)]="titulo"
+          required
+          autocomplete="off"
+          placeholder="Tema 3: operaciones con fracciones"
+        />
+      </div>
+
+      <div class="campo entero">
+        <label for="descripcion">Descripción <span class="opcional">(opcional)</span></label>
+        <input
+          id="descripcion"
+          type="text"
+          name="descripcion"
+          [(ngModel)]="descripcion"
+          autocomplete="off"
+          placeholder="De qué va el apunte, en una línea"
+        />
+      </div>
+
+      <div class="campo entero">
+        <label for="pdf">PDF</label>
+        <input id="pdf" type="file" accept="application/pdf" (change)="alElegirFichero($event)" />
+        <small class="pista">Hasta 10 MB. Sube el original limpio, sin marca de agua.</small>
+      </div>
+    </fieldset>
+
+    <div class="botones">
+      <button type="submit" disabled>Subir apunte</button>
+    </div>
+  </form>
+</section>
+
+<!-- Listado de apuntes -->
+<section class="listado">
+  <h2>Apuntes subidos <span class="total">{{ apuntes().length }}</span></h2>
+
+  @if (cargando()) {
+    <p class="vacio">Cargando los apuntes...</p>
+  } @else if (apuntes().length === 0) {
+    <p class="vacio">Todavía no hay ningún apunte. Sube el primero con el formulario de arriba.</p>
+  } @else {
+    <ul class="lista">
+      @for (apunte of apuntes(); track apunte._id) {
+        <li class="apunte">
+          <span class="icono">{{ buscarTema(apunte.tema).icono }}</span>
+
+          <span class="datos">
+            <span class="titulo">{{ apunte.titulo }}</span>
+
+            @if (apunte.descripcion) {
+              <span class="descripcion">{{ apunte.descripcion }}</span>
+            }
+
+            <span class="meta">
+              <span>{{ buscarTema(apunte.tema).nombre }}</span>
+              <span class="separador">·</span>
+              <span>{{ peso(apunte.bytes) }}</span>
+            </span>
+          </span>
+
+          <div class="acciones-apunte">
+            <button class="enlace-accion" (click)="descargar(apunte)">Descargar</button>
+            <!-- En la demo los apuntes de ejemplo no se borran -->
+            <span class="chip-ejemplo">Ejemplo</span>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</section>

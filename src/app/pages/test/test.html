@@ -1,11 +1,93 @@
-<a routerLink="/inicio" class="volver">← Salir del test</a>
+<a routerLink="/tests" class="volver">← Salir del test</a>
 
-@if (!terminado) {
+@if (eligiendo) {
+  <section class="selector">
+    <h2>{{ nombreBloque }}</h2>
+    @if (fuente) {
+      <p class="origen">Preguntas {{ fuente === 'examen' ? 'oficiales' : 'propias' }}</p>
+    }
+
+    @if (totalBanco === 0) {
+      <p class="aviso-selector">Todavía no hay preguntas en este apartado.</p>
+    } @else {
+      <p class="pregunta-selector">¿Cuántas preguntas quieres hacer?</p>
+      <p class="cifra">{{ cantidad }}</p>
+
+      <input
+        #barra
+        type="range"
+        min="1"
+        [max]="maximoPreguntas"
+        [value]="cantidad"
+        (input)="cantidad = +barra.value"
+        aria-label="Número de preguntas"
+      />
+
+      <div class="rapidas">
+        @for (c of cantidadesRapidas; track c) {
+          <button type="button" [class.activa]="cantidad === c" (click)="cantidad = c">{{ c }}</button>
+        }
+      </div>
+
+      <p class="disponibles">Te quedan {{ sinVer }} de {{ totalBanco }} sin ver</p>
+      @if (sinVer > 0 && cantidad > sinVer) {
+        <p class="aviso-selector">
+          Saldrán las {{ sinVer }} que te quedan y el resto serán preguntas que ya has hecho.
+        </p>
+      }
+
+      @if (esMixto) {
+        <p class="aviso-selector">
+          Son preguntas más largas y difíciles que las del resto de tests: tenlo en cuenta al elegir el tiempo.
+        </p>
+      }
+
+      @if (esProblemas) {
+        <p class="pregunta-selector">¿Cuánto tiempo por problema?</p>
+        <p class="cifra tiempo">{{ minutosPorProblema === 0 ? 'Sin límite' : minutosPorProblema + ' min' }}</p>
+        @if (minutosPorProblema > 0) {
+          <p class="disponibles">{{ minutosTest }} minutos en total</p>
+        }
+
+        <div class="rapidas">
+          @for (t of tiemposPorProblema; track t) {
+            <button type="button" [class.activa]="minutosPorProblema === t" (click)="minutosPorProblema = t">
+              {{ t === 0 ? 'Sin límite' : t + ' min' }}
+            </button>
+          }
+        </div>
+      } @else {
+        <p class="pregunta-selector">¿Cuánto tiempo quieres?</p>
+        <p class="cifra tiempo">{{ minutos === 0 ? 'Sin límite' : minutos + ' min' }}</p>
+
+        <input
+          #barraTiempo
+          type="range"
+          min="0"
+          max="120"
+          [value]="minutos"
+          (input)="minutos = +barraTiempo.value"
+          aria-label="Minutos para hacer el test"
+        />
+
+        <div class="rapidas">
+          @for (t of tiemposRapidos; track t) {
+            <button type="button" [class.activa]="minutos === t" (click)="minutos = t">
+              {{ t === 0 ? 'Sin límite' : t + ' min' }}
+            </button>
+          }
+        </div>
+      }
+
+      <button type="button" class="empezar" (click)="empezar()">Empezar</button>
+    }
+  </section>
+} @else if (!terminado) {
   <header class="progreso">
     <div class="fila-progreso">
       <p>Pregunta {{ indice + 1 }} de {{ preguntas.length }}</p>
-      @if (esSimulacro) {
-        <p class="reloj" [class.apurado]="segundos < 300">⏱ {{ tiempo }}</p>
+      @if (conReloj) {
+        <p class="reloj" [class.apurado]="tiempoApurado">⏱ {{ tiempo }}</p>
       }
     </div>
     <div class="barra">
@@ -83,44 +165,108 @@
     </p>
 
     <div class="acciones">
-      <button (click)="repetir()">Repetir con otras preguntas</button>
-      <a routerLink="/inicio" class="enlace-inicio">Volver al inicio</a>
+      <button (click)="repetir()">{{ esModeloCerrado ? 'Repetir el simulacro' : 'Repetir con otras preguntas' }}</button>
+      @if (!esSimulacro) {
+        <button class="secundario" (click)="elegirOtraCantidad()">Elegir otra cantidad</button>
+      }
+      <a routerLink="/" class="enlace-inicio">Volver al inicio</a>
     </div>
   </section>
 
-  @if (falladas.length > 0) {
-    <section class="repaso">
-      <h3>Repaso de falladas ({{ falladas.length }})</h3>
+  <section class="repaso">
+    <h3>Repaso del test</h3>
 
-      @for (fallo of falladas; track fallo.pregunta.id) {
-        <article class="fallo">
-          <p class="enunciado">{{ fallo.pregunta.enunciado }}</p>
+    <!-- Pestañas para ver solo un tipo de pregunta -->
+    <div class="filtros" role="group" aria-label="Filtrar el repaso">
+      <button
+        class="filtro"
+        [class.activo]="filtroRepaso === 'todas'"
+        (click)="cambiarFiltro('todas')"
+      >
+        Todas ({{ preguntas.length }})
+      </button>
+      <button
+        class="filtro ok"
+        [class.activo]="filtroRepaso === 'acierto'"
+        (click)="cambiarFiltro('acierto')"
+      >
+        Acertadas ({{ aciertos }})
+      </button>
+      <button
+        class="filtro ko"
+        [class.activo]="filtroRepaso === 'fallo'"
+        (click)="cambiarFiltro('fallo')"
+      >
+        Falladas ({{ fallos }})
+      </button>
+      <button
+        class="filtro neutro"
+        [class.activo]="filtroRepaso === 'blanco'"
+        (click)="cambiarFiltro('blanco')"
+      >
+        En blanco ({{ enBlanco }})
+      </button>
+    </div>
 
+    @for (item of repasoFiltrado; track item.pregunta.id) {
+      <article class="tarjeta-repaso" [class]="item.estado">
+        <!-- Cabecera: en las acertadas se puede pulsar para desplegar -->
+        <div
+          class="cabecera-repaso"
+          [class.pulsable]="item.estado === 'acierto'"
+          (click)="alternarDetalle(item)"
+        >
+          <div class="titulo-repaso">
+            <span class="numero">{{ item.numero }}</span>
+            <p class="enunciado">{{ item.pregunta.enunciado }}</p>
+          </div>
+
+          <div class="marca-estado">
+            <span class="estado {{ item.estado }}">{{ etiquetaEstado(item.estado) }}</span>
+            @if (item.estado === 'acierto') {
+              <span class="flecha">{{ estaDesplegada(item) ? '▲' : '▼' }}</span>
+            }
+          </div>
+        </div>
+
+        @if (estaDesplegada(item)) {
           <div class="opciones-repaso">
-            @for (opcion of fallo.pregunta.opciones; track $index) {
+            @for (opcion of item.pregunta.opciones; track $index) {
               <p
                 class="opcion-repaso"
-                [class.correcta]="$index === fallo.pregunta.correcta"
-                [class.marcada-mal]="$index === fallo.marcada"
+                [class.correcta]="$index === item.pregunta.correcta"
+                [class.marcada-mal]="$index === item.marcada && item.estado === 'fallo'"
               >
                 <span class="letra">{{ letra($index) }})</span> {{ opcion }}
-                @if ($index === fallo.pregunta.correcta) {
+                @if ($index === item.pregunta.correcta) {
                   <span class="etiqueta ok">✓ correcta</span>
                 }
-                @if ($index === fallo.marcada) {
-                  <span class="etiqueta ko">✗ tu respuesta</span>
+                @if ($index === item.marcada) {
+                  <span class="etiqueta" [class.ok]="item.estado === 'acierto'" [class.ko]="item.estado === 'fallo'">
+                    tu respuesta
+                  </span>
                 }
               </p>
             }
           </div>
 
-          <p class="explicacion">💡 {{ fallo.pregunta.explicacion }}</p>
-        </article>
-      }
-    </section>
-  }
-}
+          @if (item.estado === 'blanco') {
+            <p class="sin-responder">No la contestaste, así que no te ha restado.</p>
+          }
 
-<footer class="pie-app">
-  <p>OposiTest · Proyecto personal</p>
-</footer>
+          <p class="explicacion">💡 {{ item.pregunta.explicacion }}</p>
+        }
+      </article>
+    } @empty {
+      <p class="repaso-vacio">
+        @if (filtroRepaso === 'acierto') {
+          No has acertado ninguna esta vez. ¡A por la siguiente!
+        } @else if (filtroRepaso === 'fallo') {
+          ¡Ni un fallo! Enhorabuena.
+        } @else {
+          No dejaste ninguna en blanco.
+        }
+      </p>
+    }
+  </section>
+}

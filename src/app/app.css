@@ -1,4 +1,10 @@
-.app {
-  max-width: 720px;
-  margin: 0 auto;
+/* la app ocupa toda la altura para que el footer quede abajo del todo */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.contenido {
+  flex: 1;
 }

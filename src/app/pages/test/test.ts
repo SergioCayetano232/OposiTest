@@ -5,6 +5,22 @@ import { Fuente, PreguntasService } from '../../services/preguntas.service';
 import { EstadisticasService } from '../../services/estadisticas.service';
 import { CONSTITUCION } from '../../data/constitucion';
 import { TEXTOS_LECTURA } from '../../data/textos-lectura';
+import { TEMAS_DUDA } from '../../models/duda';
+
+// Cuántas preguntas se proponen al entrar en un bloque y tope de la barra
+const CANTIDAD_INICIAL = 20;
+const CANTIDAD_MAXIMA = 100;
+
+// Cómo le fue al alumno en una pregunta
+export type EstadoRespuesta = 'acierto' | 'fallo' | 'blanco';
+
+// Una pregunta del test tal y como se enseña en el repaso del final
+export interface RepasoPregunta {
+  pregunta: Pregunta;
+  marcada: number | null; // null = la dejó en blanco
+  estado: EstadoRespuesta;
+  numero: number; // su posición en el test (1, 2, 3...)
+}
 
 @Component({
   selector: 'app-test',
@@ -21,13 +37,28 @@ export class Test implements OnDestroy {
   // fuente puede venir o no (los simulacros no la traen)
   fuente = (this.ruta.snapshot.paramMap.get('fuente') as Fuente | null) ?? null;
 
-  // hay dos simulacros: práctica (mezcla) y examen real (solo preguntas de examen)
-  esSimulacro = this.tema === 'simulacro' || this.tema === 'examen';
+  // simulacros: práctica (mezcla), examen real (solo preguntas de examen) y modelos cerrados
+  esProblemas = this.tema === 'problemas-mates';
+  esMixto = this.tema === 'mixto';
+  esEjemplo1 = this.tema === 'ejemplo-1';
+  esEjemplo2 = this.tema === 'ejemplo-2';
+  esModeloCerrado = this.esEjemplo1 || this.esEjemplo2;
+  esSimulacro = this.tema === 'simulacro' || this.tema === 'examen' || this.esModeloCerrado;
 
   // minutos del simulacro (los tests normales no llevan reloj)
   private minutosSimulacro = 60;
 
-  preguntas: Pregunta[] = this.cargarPreguntas();
+  // Los tests por bloque empiezan eligiendo cuántas preguntas; los simulacros, no
+  eligiendo = !this.esSimulacro;
+  cantidad = Math.min(CANTIDAD_INICIAL, this.maximoPreguntas);
+  minutos = 0; // 0 = sin límite de tiempo
+  readonly tiemposRapidos = [0, 10, 20, 30, 60];
+
+  // En Problemas el tiempo se elige por problema (0 = sin límite)
+  minutosPorProblema = 2;
+  readonly tiemposPorProblema = [0, 1, 2, 3];
+
+  preguntas: Pregunta[] = this.esSimulacro ? this.cargarPreguntas() : [];
 
   // reloj del simulacro
   segundos = this.minutosSimulacro * 60;
@@ -49,12 +80,100 @@ export class Test implements OnDestroy {
       this.minutosSimulacro = config.minutos;
       return config.preguntas;
     }
+    if (this.esModeloCerrado) {
+      const config = this.esEjemplo1
+        ? this.preguntasService.getSimulacroEjemplo1()
+        : this.preguntasService.getSimulacroEjemplo2();
+      this.minutosSimulacro = config.minutos;
+      return config.preguntas;
+    }
+    if (this.esProblemas) return this.preguntasService.getProblemasMates(this.cantidad);
+    if (this.esMixto) return this.preguntasService.getTestMixto(this.cantidad);
+    if (this.etiquetaBloque) {
+      return this.preguntasService.getAleatoriasPorEtiqueta(this.etiquetaBloque, this.cantidad);
+    }
     // test normal: por tema, y por fuente si viene en la ruta
-    return this.preguntasService.getAleatorias(this.tema, 20, this.fuente ?? undefined);
+    return this.preguntasService.getAleatorias(this.tema, this.cantidad, this.fuente ?? undefined);
+  }
+
+  // Los bloques de Igualdad van por etiqueta en vez de por tema
+  private get etiquetaBloque(): string | null {
+    if (this.tema === 'igualdad') return 'igualdad';
+    if (this.tema === 'igualdad-iv') return 'iv-plan';
+    return null;
+  }
+
+  // --- Pantalla de elegir cuántas preguntas --------------------------------
+
+  get nombreBloque(): string {
+    if (this.esProblemas) return 'Problemas de matemáticas';
+    if (this.esMixto) return 'Test mixto de ejemplo';
+    if (this.tema === 'igualdad') return 'III Plan de Igualdad';
+    if (this.tema === 'igualdad-iv') return 'IV Plan de Igualdad';
+    return TEMAS_DUDA.find((t) => t.id === this.tema)?.nombre ?? this.tema;
+  }
+
+  get totalBanco(): number {
+    if (this.esProblemas) return this.preguntasService.contarProblemasMates();
+    if (this.esMixto) return this.preguntasService.contarTestMixto();
+    if (this.etiquetaBloque) return this.preguntasService.contarPorEtiqueta(this.etiquetaBloque);
+    return this.fuente
+      ? this.preguntasService.contarPorTemaYFuente(this.tema, this.fuente)
+      : this.preguntasService.contarPorTema(this.tema);
+  }
+
+  get sinVer(): number {
+    if (this.esProblemas) return this.preguntasService.sinVerProblemasMates();
+    if (this.esMixto) return this.preguntasService.sinVerTestMixto();
+    if (this.etiquetaBloque) return this.preguntasService.sinVerPorEtiqueta(this.etiquetaBloque);
+    return this.preguntasService.sinVerPorTema(this.tema, this.fuente ?? undefined);
+  }
+
+  get maximoPreguntas(): number {
+    return Math.min(CANTIDAD_MAXIMA, this.totalBanco);
+  }
+
+  get cantidadesRapidas(): number[] {
+    return [5, 10, 20, 30, 50].filter((c) => c <= this.maximoPreguntas);
+  }
+
+  empezar() {
+    this.preguntas = this.cargarPreguntas();
+    this.respuestas = this.preguntas.map(() => null);
+    this.indice = 0;
+    this.terminado = false;
+    this.eligiendo = false;
+    this.pararReloj();
+    if (this.conReloj) {
+      this.segundos = this.minutosTest * 60;
+      this.arrancarReloj();
+    }
+  }
+
+  // Minutos elegidos para este test; en Problemas salen de multiplicar por problema
+  get minutosTest(): number {
+    return this.esProblemas ? this.cantidad * this.minutosPorProblema : this.minutos;
+  }
+
+  // Los simulacros siempre llevan reloj; los tests, si el alumno ha puesto tiempo
+  get conReloj(): boolean {
+    return this.esSimulacro || this.minutosTest > 0;
+  }
+
+  // El aviso de que se acaba: 5 minutos en simulacro, y proporcional en un test corto
+  get tiempoApurado(): boolean {
+    const umbral = this.esSimulacro ? 300 : Math.min(300, this.minutosTest * 12);
+    return this.segundos < umbral;
+  }
+
+  elegirOtraCantidad() {
+    this.terminado = false;
+    this.eligiendo = true;
   }
 
   // Clave con la que se guardan las estadísticas (distingue cada sección)
   private get claveStats(): string {
+    if (this.tema === 'igualdad') return 'igualdad';
     return this.fuente ? `${this.tema}-${this.fuente}` : this.tema;
   }
 
@@ -108,13 +227,18 @@ export class Test implements OnDestroy {
   }
 
   siguiente() {
-    if (!this.esUltima) this.indice++;
-    this.verConstitucion = false; // cerramos el texto al cambiar de pregunta
+    this.moverA(this.esUltima ? this.indice : this.indice + 1);
   }
 
   anterior() {
-    if (this.indice > 0) this.indice--;
-    this.verConstitucion = false; // cerramos el texto al cambiar de pregunta
+    this.moverA(this.indice > 0 ? this.indice - 1 : this.indice);
+  }
+
+  // Si la siguiente usa el mismo texto se deja abierto; si no, se cierra
+  private moverA(destino: number) {
+    const etiqueta = this.preguntaActual?.etiqueta;
+    this.indice = destino;
+    if (this.preguntaActual?.etiqueta !== etiqueta) this.verConstitucion = false;
   }
 
   letra(i: number): string {
@@ -141,8 +265,8 @@ export class Test implements OnDestroy {
     this.respuestas = this.preguntas.map(() => null);
     this.indice = 0;
     this.terminado = false;
-    if (this.esSimulacro) {
-      this.segundos = this.minutosSimulacro * 60;
+    if (this.conReloj) {
+      this.segundos = (this.esSimulacro ? this.minutosSimulacro : this.minutosTest) * 60;
       this.arrancarReloj();
     }
   }
@@ -163,8 +287,7 @@ export class Test implements OnDestroy {
 
   // como en el examen: acierto 1, fallo -1/3, blanco 0
   get puntos(): number {
-    const brutos = this.aciertos - this.fallos / 3;
-    return Math.round(brutos * 100) / 100;
+    return Math.round((this.aciertos - this.fallos / 3) * 100) / 100;
   }
 
   get nota(): number {
@@ -178,6 +301,64 @@ export class Test implements OnDestroy {
       .map((pregunta, i) => ({ pregunta, marcada: this.respuestas[i] }))
       .filter((f) => f.marcada !== null && f.marcada !== f.pregunta.correcta)
       .map((f) => ({ pregunta: f.pregunta, marcada: f.marcada as number }));
+  }
+
+  // --- Repaso del final del test -------------------------------------------
+  // Los alumnos pedían poder repasar tambien las que acertaron, no solo las
+  // falladas: ver la explicacion de una que se acerto ayuda a fijarla, y en
+  // las de en blanco es donde mas falta hace.
+
+  // Qué filtro está puesto en el repaso
+  filtroRepaso: EstadoRespuesta | 'todas' = 'todas';
+
+  // Las acertadas empiezan plegadas para que la lista no sea eterna; el alumno
+  // abre la que quiera. Guardamos los ids de las que ha desplegado.
+  private desplegadas = new Set<number>();
+
+  // Cada pregunta del test con cómo le fue y qué marcó (null = en blanco)
+  get repaso(): RepasoPregunta[] {
+    return this.preguntas.map((pregunta, i) => {
+      const marcada = this.respuestas[i];
+      const estado: EstadoRespuesta =
+        marcada === null ? 'blanco' : marcada === pregunta.correcta ? 'acierto' : 'fallo';
+      return { pregunta, marcada, estado, numero: i + 1 };
+    });
+  }
+
+  // Lo que se pinta, ya filtrado por la pestaña elegida
+  get repasoFiltrado(): RepasoPregunta[] {
+    const todas = this.repaso;
+    return this.filtroRepaso === 'todas'
+      ? todas
+      : todas.filter((r) => r.estado === this.filtroRepaso);
+  }
+
+  cambiarFiltro(filtro: EstadoRespuesta | 'todas') {
+    this.filtroRepaso = filtro;
+  }
+
+  // Las falladas y las de en blanco salen siempre abiertas: son las que hay
+  // que mirar. Las acertadas, solo si el alumno las despliega.
+  estaDesplegada(item: RepasoPregunta): boolean {
+    return item.estado !== 'acierto' || this.desplegadas.has(item.pregunta.id);
+  }
+
+  alternarDetalle(item: RepasoPregunta) {
+    // En falladas y en blanco no hay nada que plegar: ya están abiertas
+    if (item.estado !== 'acierto') return;
+
+    if (this.desplegadas.has(item.pregunta.id)) {
+      this.desplegadas.delete(item.pregunta.id);
+    } else {
+      this.desplegadas.add(item.pregunta.id);
+    }
+  }
+
+  // Etiqueta de la esquina de cada tarjeta
+  etiquetaEstado(estado: EstadoRespuesta): string {
+    if (estado === 'acierto') return '✓ Acertada';
+    if (estado === 'fallo') return '✗ Fallada';
+    return '– En blanco';
   }
 
   private arrancarReloj() {

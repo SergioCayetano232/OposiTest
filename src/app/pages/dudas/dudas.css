@@ -1,0 +1,211 @@
+.pagina-dudas {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 44px 20px 20px;
+}
+
+.cabecera {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.cabecera h1 {
+  font-size: clamp(2rem, 5vw, 2.6rem);
+}
+
+.cabecera p {
+  color: var(--texto-suave);
+  margin-top: 8px;
+}
+
+/* recordatorio para el admin */
+.solo-admin {
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  border-radius: var(--radio);
+  background: var(--aviso-fondo);
+  color: var(--aviso);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.error {
+  margin-bottom: 18px;
+  padding: 11px 14px;
+  border-radius: var(--radio);
+  background: var(--error-fondo);
+  border: 1px solid var(--error-borde);
+  color: var(--error);
+  font-size: 0.9rem;
+  animation: temblar 0.4s var(--curva) both;
+}
+
+/* ---------- FILTROS ---------- */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.filtro {
+  padding: 7px 14px;
+  border-radius: var(--radio-pastilla);
+  border: 1.5px solid var(--borde);
+  background: var(--superficie);
+  color: var(--texto-suave);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transicion), background-color var(--transicion);
+}
+.filtro:hover {
+  border-color: var(--borde-fuerte);
+}
+.filtro.activo {
+  background: var(--acento);
+  border-color: var(--acento-hondo);
+  color: var(--sobre-acento);
+}
+
+/* ---------- GRUPOS ---------- */
+.grupo {
+  animation: subir 0.45s var(--curva) backwards;
+}
+
+.grupo + .grupo {
+  margin-top: 28px;
+}
+
+.titulo-grupo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+}
+
+.icono {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radio-s);
+  background: var(--marca-suave);
+  font-size: 1.1rem;
+}
+
+.cuantas {
+  padding: 1px 9px;
+  border-radius: var(--radio-pastilla);
+  background: var(--superficie-suave);
+  color: var(--texto-tenue);
+  font-family: var(--fuente-texto);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.lista {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+/* ---------- CADA DUDA ---------- */
+.duda {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-l);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  transition: border-color var(--transicion);
+}
+.duda.abierta {
+  border-color: var(--marca);
+}
+
+.asunto {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 18px;
+  border: none;
+  background: none;
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.asunto:hover {
+  background: var(--superficie-suave);
+}
+
+.texto-asunto {
+  flex: 1;
+}
+
+/* el + y el − en un circulito que se rellena al abrir */
+.flecha {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--superficie-suave);
+  color: var(--marca);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: background-color var(--transicion), color var(--transicion);
+}
+.duda.abierta .flecha {
+  background: var(--marca-boton);
+  color: var(--sobre-marca);
+}
+
+.respuesta {
+  padding: 4px 18px 18px;
+  color: var(--texto-suave);
+  line-height: 1.6;
+  animation: brotar 0.2s var(--curva);
+}
+.respuesta p + p,
+.respuesta p + .puntos,
+.respuesta .puntos + p {
+  margin-top: 10px;
+}
+
+/* listas de guiones que escribe el profesor */
+.puntos {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+.puntos li {
+  position: relative;
+  padding-left: 18px;
+}
+.puntos li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--acento);
+}
+
+.vacio {
+  padding: 28px;
+  text-align: center;
+  color: var(--texto-suave);
+  border: 1px dashed var(--borde-fuerte);
+  border-radius: var(--radio-l);
+}

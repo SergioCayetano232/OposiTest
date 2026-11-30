@@ -1,0 +1,344 @@
+/* La barra va despegada del borde, como una pastilla flotando sobre el papel */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 12px 16px 0;
+}
+
+.contenido {
+  width: max-content;
+  min-width: min(1120px, 100%);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 10px 0 16px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: color-mix(in srgb, var(--superficie) 86%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pastilla);
+  box-shadow: var(--sombra);
+  /* para que las luces de Navidad cuelguen de la barra */
+  position: relative;
+}
+
+/* logo + nombre */
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+}
+.marca .logo {
+  position: relative;
+  display: block;
+  width: 36px;
+  height: 36px;
+  transition: rotate 0.3s var(--muelle);
+}
+.marca .logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.marca:hover .logo {
+  rotate: -8deg;
+}
+/* Navidad: el gorro, ladeado sobre el logo */
+.marca .gorro {
+  position: absolute;
+  width: 28px;
+  top: -15px;
+  left: 4px;
+  rotate: -12deg;
+}
+.marca .nombre {
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.03em;
+}
+/* la chapa "demo" y su globo, que empujan la navegacion a la derecha */
+.demo {
+  position: relative;
+  margin-right: auto;
+  margin-left: -10px;
+}
+.chapa {
+  font-family: inherit;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--marca);
+  background: var(--marca-suave);
+  border: none;
+  border-radius: var(--radio-pastilla);
+  padding: 2px 8px;
+  cursor: help;
+}
+.chapa:focus-visible {
+  outline: 2px solid var(--marca);
+  outline-offset: 2px;
+}
+.globo {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  z-index: 30;
+  width: max-content;
+  max-width: 240px;
+  padding: 10px 12px;
+  border-radius: var(--radio);
+  background: var(--texto);
+  color: var(--fondo);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  box-shadow: var(--sombra-alta);
+  translate: -50% 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transicion), visibility var(--transicion);
+  pointer-events: none;
+}
+/* la flechita que apunta a la chapa */
+.globo::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% 0;
+  border: 6px solid transparent;
+  border-bottom-color: var(--texto);
+}
+.demo:hover .globo,
+.chapa:focus-visible + .globo,
+.demo.abierto .globo {
+  opacity: 1;
+  visibility: visible;
+}
+/* cerrado con Escape o con un segundo toque: gana aunque siga el foco o el raton */
+.demo.cerrado .globo {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* navegación: cada enlace es una pastilla que se rellena al pasar */
+.enlaces {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.enlaces a,
+.abre-submenu {
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--texto-suave);
+  padding: 7px 14px;
+  border: none;
+  border-radius: var(--radio-pastilla);
+  background: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--transicion), background-color var(--transicion);
+}
+.enlaces a:hover,
+.abre-submenu:hover,
+.abre-submenu[aria-expanded='true'] {
+  color: var(--texto);
+  background: var(--superficie-suave);
+}
+.enlaces a.activo {
+  color: var(--marca);
+  background: var(--marca-suave);
+  font-weight: 600;
+}
+
+.con-submenu {
+  position: relative;
+}
+
+.flecha {
+  font-size: 10px;
+  vertical-align: 1px;
+}
+
+.submenu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 200px;
+  padding: 6px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-alta);
+  animation: brotar 0.2s var(--curva) backwards;
+}
+
+.enlaces .submenu a {
+  border-radius: var(--radio-s);
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tema-btn {
+  background: var(--superficie-suave);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: rotate 0.4s var(--muelle), background-color var(--transicion);
+}
+.tema-btn:hover {
+  rotate: 25deg;
+  background: var(--marca-suave);
+}
+
+.btn-acceder {
+  border: none;
+  border-radius: var(--radio-pastilla);
+  padding: 0.6em 1.2em;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--sobre-marca);
+  background: var(--marca-boton);
+  box-shadow: var(--sombra-tecla);
+  font-family: inherit;
+  cursor: pointer;
+  transition: translate 0.1s ease, box-shadow 0.1s ease;
+}
+.btn-acceder:active {
+  translate: 0 3px;
+  box-shadow: 0 0 0 var(--marca-hondo);
+}
+
+/* botón de menú: solo en móvil */
+.menu-btn {
+  display: none;
+  background: var(--superficie-suave);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.05rem;
+  cursor: pointer;
+  color: var(--texto);
+}
+
+/* En movil el "Acceder" se mete dentro del menu desplegable, asi que en
+   pantalla grande esta copia sobra. */
+.acceso-movil {
+  display: none;
+}
+
+@media (max-width: 1020px) {
+  .cabecera {
+    padding: 10px 10px 0;
+  }
+  .contenido {
+    gap: 10px;
+  }
+  .menu-btn {
+    display: block;
+  }
+  .enlaces {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 10px;
+    right: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    background: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-l);
+    box-shadow: var(--sombra-alta);
+    padding: 10px;
+    display: none;
+  }
+  .enlaces.abierto {
+    display: flex;
+    animation: brotar 0.2s var(--curva) backwards;
+  }
+  .enlaces a,
+  .abre-submenu {
+    padding: 12px 14px;
+    font-size: 1rem;
+    border-radius: var(--radio);
+    text-align: left;
+  }
+  .abre-submenu {
+    width: 100%;
+  }
+
+  /* "Material" se abre en linea, en vez de colgar flotando */
+  .submenu {
+    position: static;
+    min-width: 0;
+    padding: 0 0 0 14px;
+    background: none;
+    border: none;
+    box-shadow: none;
+    animation: none;
+  }
+
+  /* El "Acceder" de la barra no cabe al lado del menu: va dentro del desplegable */
+  .acciones .btn-acceder {
+    display: none;
+  }
+  .acceso-movil {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    text-align: center;
+    background: var(--marca-boton);
+    color: var(--sobre-marca);
+    border: none;
+    border-radius: var(--radio-pastilla);
+    box-shadow: var(--sombra-tecla);
+    padding: 13px 0;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .enlaces .acceso-movil:hover {
+    color: var(--sobre-marca);
+    background: var(--marca-boton);
+  }
+}
+
+@media (max-width: 420px) {
+  .demo {
+    margin-left: -6px;
+  }
+  /* en pantallas muy estrechas el globo se pega a la izquierda para no salirse */
+  .globo {
+    left: -60px;
+    translate: 0 0;
+  }
+  /* la flecha sigue apuntando al centro de la chapa: 60px del desplazamiento
+     mas la mitad de lo que mide la chapa */
+  .globo::before {
+    left: calc(60px + 26px);
+  }
+}

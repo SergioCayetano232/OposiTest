@@ -1,0 +1,41 @@
+<footer class="pie">
+  <!-- Navidad: nieve encima del pie, con un arbolito y un muñeco -->
+  @if (navidad) {
+    <svg class="nieve-pie" viewBox="0 0 1440 24" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 24 V14 C90 6 170 16 260 11 C360 5 430 15 520 12 C610 9 690 3 780 9 C870 15 950 7 1040 8 C1130 9 1200 17 1290 12 C1360 8 1410 11 1440 9 V24 Z" />
+    </svg>
+    <app-arbol class="arbol-pie" />
+    <app-muneco class="muneco-pie" />
+  }
+
+  <div class="contenido">
+    <div class="col marca-col">
+      <div class="marca-f">
+        <img src="logo.svg" alt="" />
+        <b>Oposi<span class="subrayado">Test</span></b>
+      </div>
+      <p>
+        Demo de una plataforma para preparar oposiciones: tests, simulacros, apuntes,
+        clases grabadas, dudas y flashcards. Todo lo que ves son datos de ejemplo.
+      </p>
+    </div>
+
+    <div class="col">
+      <h4>Navegación</h4>
+      <a routerLink="/">Inicio</a>
+      <a routerLink="/tests">Tests</a>
+      <a routerLink="/login">Acceder</a>
+    </div>
+  </div>
+
+  <div class="aviso">
+    <span>© {{ anio }} OposiTest · Proyecto personal</span>
+    @if (navidad) {
+      <span class="fiestas">
+        <span class="campana" aria-hidden="true">🔔</span>
+        Felices fiestas y próspero {{ anio + 1 }}
+      </span>
+    }
+    <span class="legal">Sin relación con ningún organismo oficial.</span>
+  </div>
+</footer>

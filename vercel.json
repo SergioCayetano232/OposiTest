@@ -1,0 +1,17 @@
+{
+  "buildCommand": "ng build",
+  "outputDirectory": "dist/oposi-test/browser",
+  "framework": "angular",
+  "rewrites": [
+    {
+      "source": "/((?!api/|@)[^.]*)",
+      "destination": "/index.html"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/restaurar",
+      "schedule": "0 3 * * *"
+    }
+  ]
+}

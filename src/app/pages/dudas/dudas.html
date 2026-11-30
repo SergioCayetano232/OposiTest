@@ -1,0 +1,79 @@
+<div class="pagina-dudas">
+  <header class="cabecera">
+    <h1>Dudas comunes</h1>
+    <p>Las preguntas que más se repiten, respondidas por el profesor.</p>
+  </header>
+
+  <!-- Recordatorio para el admin de donde se escriben -->
+  @if (auth.esAdmin()) {
+    <p class="solo-admin">
+      ✏️ Las dudas se escriben desde el <b>Panel admin</b>, en la pestaña Dudas.
+    </p>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (cargando()) {
+    <p class="vacio">Cargando las dudas...</p>
+  } @else if (dudas().length) {
+    <!-- Filtro por bloque, solo con los que tienen dudas -->
+    @if (temasConDudas().length > 1) {
+      <div class="filtros">
+        <button
+          class="filtro"
+          [class.activo]="filtro() === 'todos'"
+          (click)="cambiarFiltro('todos')"
+        >
+          Todas ({{ dudas().length }})
+        </button>
+
+        @for (t of temasConDudas(); track t.id) {
+          <button class="filtro" [class.activo]="filtro() === t.id" (click)="cambiarFiltro(t.id)">
+            {{ t.icono }} {{ t.nombre }}
+          </button>
+        }
+      </div>
+    }
+
+    @for (grupo of grupos(); track grupo.tema.id) {
+      <section class="grupo">
+        <h2 class="titulo-grupo">
+          <span class="icono">{{ grupo.tema.icono }}</span>
+          {{ grupo.tema.nombre }}
+          <span class="cuantas">{{ grupo.dudas.length }}</span>
+        </h2>
+
+        <ul class="lista">
+          @for (duda of grupo.dudas; track duda._id) {
+            <li class="duda" [class.abierta]="estaAbierta(duda)">
+              <button class="asunto" (click)="alternar(duda)" [attr.aria-expanded]="estaAbierta(duda)">
+                <span class="texto-asunto">{{ duda.asunto }}</span>
+                <span class="flecha">{{ estaAbierta(duda) ? '−' : '+' }}</span>
+              </button>
+
+              @if (estaAbierta(duda)) {
+                <div class="respuesta">
+                  @for (trozo of trozos(duda.respuesta); track $index) {
+                    @if (trozo.tipo === 'lista') {
+                      <ul class="puntos">
+                        @for (punto of trozo.puntos; track $index) {
+                          <li>{{ punto }}</li>
+                        }
+                      </ul>
+                    } @else {
+                      <p>{{ trozo.texto }}</p>
+                    }
+                  }
+                </div>
+              }
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  } @else {
+    <p class="vacio">Todavía no hay ninguna duda publicada.</p>
+  }
+</div>

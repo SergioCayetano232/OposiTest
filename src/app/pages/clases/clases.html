@@ -1,0 +1,71 @@
+<div class="pagina-clases">
+  <header class="cabecera">
+    <h1>Clases grabadas</h1>
+  </header>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (cargando()) {
+    <p class="vacio">Cargando las clases...</p>
+  } @else if (agrupadas().length) {
+    <ul class="lista">
+      <!-- Una tarjeta por clase, con sus videos dentro -->
+      @for (grupo of agrupadas(); track grupo.numero) {
+        <li class="grupo">
+          <div class="titular">
+            <span class="numero">{{ grupo.numero }}</span>
+
+            <span class="titular-datos">
+              <span class="rotulo">Clase {{ grupo.numero }}</span>
+              @if (grupo.partes.length > 1) {
+                <span class="cuantas">{{ grupo.partes.length }} vídeos</span>
+              }
+            </span>
+          </div>
+
+          <ul class="partes">
+            @for (parte of grupo.partes; track parte._id) {
+              <li>
+                <a [href]="parte.url" target="_blank" rel="noopener">
+                  <span class="datos">
+                    <span class="titulo">
+                      <!-- Con un solo video no hace falta decir "Parte 1" -->
+                      @if (grupo.partes.length > 1) {
+                        <span class="etiqueta-parte">Parte {{ parte.parte }}</span>
+                      }
+                      {{ parte.titulo }}
+                    </span>
+
+                    @if (parte.descripcion) {
+                      <span class="descripcion">{{ parte.descripcion }}</span>
+                    }
+
+                    @if (parte.fecha || parte.duracion) {
+                      <span class="meta">
+                        @if (parte.fecha) {
+                          <span>{{ parte.fecha }}</span>
+                        }
+                        @if (parte.fecha && parte.duracion) {
+                          <span class="separador">·</span>
+                        }
+                        @if (parte.duracion) {
+                          <span>⏱ {{ parte.duracion }}</span>
+                        }
+                      </span>
+                    }
+                  </span>
+
+                  <span class="ver">▶ Ver</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="vacio">Todavía no hay ninguna clase subida.</p>
+  }
+</div>

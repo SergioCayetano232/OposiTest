@@ -1,0 +1,354 @@
+<div class="pagina-flashcards">
+  <header class="cabecera">
+    <h1>Flashcards Grupales</h1>
+    <p class="mensaje">
+      💡 Úsalas para los <b>conceptos más liosos</b> o las <b>preguntas trampa</b> que te hayan
+      hecho dudar. Lo que compartas ayuda a todos tus compañeros.
+    </p>
+    <p class="nota">
+      Las tarjetas <b>pendientes de verificar</b> aún no las ha revisado el profesor: no las des
+      por buenas hasta que salgan verificadas.
+    </p>
+  </header>
+
+  <section class="estudio">
+    <h2>Mi estudio</h2>
+
+    <label>
+      Estudiar
+      <select #tEstudio [value]="temaEstudio()" (change)="temaEstudio.set(tEstudio.value)">
+        <option value="todos">Todas las categorías</option>
+        @for (t of temas; track t.id) {
+          <option [value]="t.id">{{ t.icono }} {{ t.nombre }}</option>
+        }
+      </select>
+    </label>
+
+    <div class="cifras">
+      <p class="cifra-estudio"><b>{{ numNoSabidas() }}</b> no te las sabes</p>
+      <p class="cifra-estudio"><b>{{ numRepasos() }}</b> para repasar hoy</p>
+      <p class="cifra-estudio"><b>{{ numNuevas() }}</b> nuevas</p>
+    </div>
+
+    <div class="botones-estudio">
+      <button type="button" class="estudiar" [disabled]="!paraHoy().length" (click)="empezarEstudio('hoy')">
+        {{ paraHoy().length ? 'Estudiar las de hoy (' + paraHoy().length + ')' : 'Hoy no te toca ninguna' }}
+      </button>
+      <button type="button" class="repasar" [disabled]="!programadas().length" (click)="empezarEstudio('repaso')">
+        Repasar las programadas ({{ programadas().length }})
+      </button>
+    </div>
+
+    <p class="explicacion-estudio">
+      Si no te la sabes, vuelve a salir ahora y mañana de las primeras. Si te la sabes, vuelve a
+      los 3 días, luego a los 7, 14 y 30. Solo se estudian las tarjetas ya verificadas.
+    </p>
+  </section>
+
+  <form class="nueva" (submit)="publicar($event)">
+    <h2>Crear una flashcard</h2>
+
+    <label>
+      Categoría del temario
+      <select #tema [value]="nuevoTema()" (change)="nuevoTema.set(tema.value)">
+        <option value="">Elige una categoría</option>
+        @for (t of temas; track t.id) {
+          <option [value]="t.id">{{ t.icono }} {{ t.nombre }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Concepto o pregunta trampa
+      <textarea
+        #frente
+        rows="2"
+        [attr.maxlength]="maxFrente"
+        [value]="nuevoFrente()"
+        (input)="nuevoFrente.set(frente.value)"
+      ></textarea>
+      <span class="contador">{{ nuevoFrente().length }}/{{ maxFrente }}</span>
+    </label>
+
+    <label>
+      Explicación o respuesta
+      <textarea
+        #dorso
+        rows="4"
+        [attr.maxlength]="maxDorso"
+        [value]="nuevoDorso()"
+        (input)="nuevoDorso.set(dorso.value)"
+      ></textarea>
+      <span class="contador">{{ nuevoDorso().length }}/{{ maxDorso }}</span>
+    </label>
+
+    <button type="submit" class="publicar" [disabled]="!puedePublicar()">
+      {{ publicando() ? 'Publicando...' : 'Publicar' }}
+    </button>
+  </form>
+
+  @if (error()) {
+    <p class="error" role="alert">{{ error() }}</p>
+  }
+  @if (aviso()) {
+    <p class="correcto" role="status">{{ aviso() }}</p>
+  }
+
+  <div class="filtros">
+    <label>
+      Categoría
+      <select #fTema [value]="filtroTema()" (change)="filtroTema.set(fTema.value)">
+        <option value="todos">Todas</option>
+        @for (t of temas; track t.id) {
+          <option [value]="t.id">{{ t.icono }} {{ t.nombre }}</option>
+        }
+      </select>
+    </label>
+
+    <div class="estados" role="group" aria-label="Filtrar por estado">
+      <button type="button" [class.activo]="filtroEstado() === 'todas'" (click)="filtroEstado.set('todas')">Todas</button>
+      <button type="button" [class.activo]="filtroEstado() === 'verificada'" (click)="filtroEstado.set('verificada')">Verificadas</button>
+      <button type="button" [class.activo]="filtroEstado() === 'pendiente'" (click)="filtroEstado.set('pendiente')">
+        Pendientes ({{ numPendientes() }})
+      </button>
+    </div>
+  </div>
+
+  @if (cargando()) {
+    <p class="vacio">Cargando las flashcards...</p>
+  } @else {
+    <section class="rejilla">
+      @for (t of visibles(); track t._id) {
+        <article class="tarjeta">
+          <ng-container *ngTemplateOutlet="contenido; context: { $implicit: t, ampliada: false }" />
+        </article>
+      } @empty {
+        <p class="vacio">Todavía no hay flashcards aquí. ¡Crea la primera!</p>
+      }
+    </section>
+  }
+</div>
+
+<!-- Tarjeta ampliada: un carrusel con las tarjetas que dejan ver los filtros -->
+@if (tarjetaAmpliada(); as actual) {
+  <div class="fondo-carrusel" (click)="cerrarAmpliada()">
+    <div
+      #dialogo
+      class="carrusel"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Flashcard ampliada"
+      tabindex="-1"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="barra-carrusel">
+        <span class="posicion" aria-live="polite">{{ posicionAmpliada() + 1 }} de {{ visibles().length }}</span>
+        <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar (Esc)" (click)="cerrarAmpliada()">✕</button>
+      </div>
+
+      <div class="escenario">
+        <button
+          type="button"
+          class="flecha anterior"
+          aria-label="Flashcard anterior"
+          title="Anterior (←)"
+          [disabled]="posicionAmpliada() === 0"
+          (click)="mover(-1)"
+        >
+          ←
+        </button>
+
+        <!-- Cada tarjeta es un elemento nuevo: asi no se ve el giro al pasar de una a otra -->
+        @for (t of [actual]; track t._id) {
+          <article class="tarjeta ampliada">
+            <ng-container *ngTemplateOutlet="contenido; context: { $implicit: t, ampliada: true }" />
+          </article>
+        }
+
+        <button
+          type="button"
+          class="flecha siguiente"
+          aria-label="Flashcard siguiente"
+          title="Siguiente (→)"
+          [disabled]="posicionAmpliada() === visibles().length - 1"
+          (click)="mover(1)"
+        >
+          →
+        </button>
+      </div>
+
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+    </div>
+  </div>
+}
+
+<!-- Sesión de estudio: me la sé / no me la sé -->
+@if (modoEstudio()) {
+  <div class="fondo-carrusel">
+    <div
+      #dialogoEstudio
+      class="carrusel estudiando"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Sesión de estudio"
+      tabindex="-1"
+    >
+      <div class="barra-carrusel">
+        <span class="posicion" aria-live="polite">
+          @if (estudioTerminado()) {
+            Terminado
+          } @else {
+            Quedan {{ quedanEstudio() }}
+          }
+        </span>
+        <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar (Esc)" (click)="cerrarEstudio()">✕</button>
+      </div>
+
+      @if (estudioTerminado()) {
+        <section class="tarjeta ampliada resumen">
+          <h2>¡Sesión terminada!</h2>
+          <p class="resumen-cifras">
+            <span class="bien"><b>{{ numSabidasEstudio() }}</b> te las sabes</span>
+            <span class="mal"><b>{{ numFalladasEstudio() }}</b> para mañana</span>
+          </p>
+          <button type="button" class="estudiar" (click)="cerrarEstudio()">Cerrar</button>
+        </section>
+      } @else {
+        @if (tarjetaEstudio(); as actual) {
+          @for (t of [actual]; track turno()) {
+            <article class="tarjeta ampliada">
+              <ng-container *ngTemplateOutlet="contenido; context: { $implicit: t, ampliada: true, estudio: true }" />
+            </article>
+          }
+
+          @if (estudioGirada()) {
+            <div class="respuestas">
+              <button type="button" class="no-se" [disabled]="enviandoEstudio()" title="No me la sé (←)" (click)="responder(false)">
+                ✗ No me la sé
+              </button>
+              <button type="button" class="se" [disabled]="enviandoEstudio()" title="Me la sé (→)" (click)="responder(true)">
+                ✓ Me la sé
+              </button>
+            </div>
+          } @else {
+            <p class="pista-estudio">Piensa la respuesta y gira la tarjeta.</p>
+          }
+        }
+      }
+
+      @if (error()) {
+        <p class="error" role="alert">{{ error() }}</p>
+      }
+    </div>
+  </div>
+}
+
+<!-- Lo de dentro de una tarjeta: es igual en la lista, el carrusel y el estudio -->
+<ng-template #contenido let-t let-ampliada="ampliada" let-estudio="estudio">
+  <div class="etiquetas">
+    <span class="categoria">{{ buscarTema(t.tema).icono }} {{ buscarTema(t.tema).nombre }}</span>
+    @if (t.estado === 'verificada') {
+      <span class="estado verificada">✓ Verificada por el profesor</span>
+    } @else {
+      <span class="estado pendiente">⏳ Pendiente de verificar</span>
+    }
+    @if (t.repaso) {
+      <span class="categoria">🔁 {{ textoRepaso(t) }}</span>
+    }
+  </div>
+
+  <button
+    type="button"
+    class="giro"
+    [class.girada]="giradas().has(t._id)"
+    (click)="girar(t._id)"
+    [attr.aria-label]="giradas().has(t._id) ? 'Ver el concepto' : 'Ver la explicación'"
+  >
+    <span class="interior">
+      <span class="cara frente">
+        <span class="texto">{{ t.frente }}</span>
+        <small>Pulsa para ver la respuesta</small>
+      </span>
+      <span class="cara dorso">
+        <span class="texto">{{ t.dorso }}</span>
+        <small>Pulsa para volver</small>
+      </span>
+    </span>
+  </button>
+
+  @if (!estudio) {
+  <div class="pie-tarjeta">
+    <div class="votos" role="group" aria-label="¿Te ha sido útil?">
+      <button
+        type="button"
+        class="pulgar"
+        [class.marcado]="t.miVoto === 'arriba'"
+        [class.propia]="t.esMia"
+        [disabled]="ocupadas().has(t._id) || t.esMia"
+        [attr.aria-pressed]="t.miVoto === 'arriba'"
+        aria-label="Me ha sido útil"
+        [title]="t.esMia ? 'No puedes votar tu propia flashcard' : 'Me ha sido útil'"
+        (click)="votar(t, 'arriba')"
+      >
+        👍 <span>{{ t.arriba }}</span>
+      </button>
+      <button
+        type="button"
+        class="pulgar"
+        [class.marcado]="t.miVoto === 'abajo'"
+        [class.propia]="t.esMia"
+        [disabled]="ocupadas().has(t._id) || t.esMia"
+        [attr.aria-pressed]="t.miVoto === 'abajo'"
+        aria-label="No me ha sido útil"
+        [title]="t.esMia ? 'No puedes votar tu propia flashcard' : 'No me ha sido útil'"
+        (click)="votar(t, 'abajo')"
+      >
+        👎 <span>{{ t.abajo }}</span>
+      </button>
+    </div>
+
+    <div class="revision">
+      @if (auth.esAdmin()) {
+        @if (t.estado === 'pendiente') {
+          <button
+            type="button"
+            class="aprobar"
+            [disabled]="ocupadas().has(t._id)"
+            aria-label="Verificar esta flashcard"
+            title="Verificar"
+            (click)="verificar(t)"
+          >
+            ✓
+          </button>
+        }
+        <button
+          type="button"
+          class="eliminar"
+          [disabled]="ocupadas().has(t._id)"
+          aria-label="Borrar esta flashcard"
+          title="Borrar"
+          (click)="borrar(t)"
+        >
+          ✕
+        </button>
+      }
+
+      @if (!ampliada) {
+        <button
+          type="button"
+          class="ampliar"
+          aria-label="Ampliar esta flashcard"
+          title="Ampliar"
+          (click)="ampliar(t)"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6" />
+          </svg>
+        </button>
+      }
+    </div>
+  </div>
+  }
+</ng-template>

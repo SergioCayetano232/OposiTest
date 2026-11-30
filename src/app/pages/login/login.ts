@@ -1,44 +1,56 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnDestroy, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { AuthService, CODIGO_SIN_VERIFICAR, ErrorAuth } from '../../services/auth.service';
-import { BotonTema } from '../../componentes/boton-tema/boton-tema';
+import { AuthService, ErrorAuth } from '../../services/auth.service';
+import { SincronizarService } from '../../services/sincronizar.service';
+
+// Que boton esta esperando respuesta, para poner "Entrando..." solo en ese
+type Envio = 'alumno' | 'admin' | 'formulario' | null;
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule, RouterLink, BotonTema],
+  imports: [FormsModule, RouterLink],
   templateUrl: './login.html',
   styleUrl: '../acceso.css',
 })
-export class Login {
-  // publico porque la plantilla mira si el servidor esta despertando
+export class Login implements OnDestroy {
+  // publico porque la plantilla mira si el servidor tarda en contestar
   auth = inject(AuthService);
+  private sincronizar = inject(SincronizarService);
   private router = inject(Router);
 
   email = '';
   password = '';
   error = '';
-  enviando = false;
+  enviando: Envio = null;
 
-  async entrar() {
+  entrar() {
+    return this.intentar('formulario', () => this.auth.entrar(this.email, this.password));
+  }
+
+  entrarDemo(rol: 'alumno' | 'admin') {
+    return this.intentar(rol, () => this.auth.entrarDemo(rol));
+  }
+
+  // El aviso de sesion terminada es para esta visita: si se va sin entrar, se quita
+  ngOnDestroy() {
+    this.auth.avisoSesion.set('');
+  }
+
+  private async intentar(envio: Envio, accion: () => Promise<void>) {
     this.error = '';
-    this.enviando = true;
+    this.enviando = envio;
 
     try {
-      await this.auth.entrar(this.email, this.password);
-      this.router.navigate(['/inicio']);
+      await accion();
+      // Nos traemos su progreso antes de enseñarle los tests, para que las
+      // notas y los bloques ya salgan con sus datos aunque venga de otro movil
+      await this.sincronizar.alEntrar();
+      this.router.navigate(['/tests']);
     } catch (fallo) {
-      const error = fallo as ErrorAuth;
-
-      // Si la cuenta existe pero no esta verificada, le llevamos a meter el codigo
-      if (error.codigo === CODIGO_SIN_VERIFICAR) {
-        this.router.navigate(['/verificar', this.email.trim().toLowerCase()]);
-        return;
-      }
-
-      this.error = error.message;
+      this.error = (fallo as ErrorAuth).message;
     } finally {
-      this.enviando = false;
+      this.enviando = null;
     }
   }
 }

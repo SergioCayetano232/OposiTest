@@ -1,0 +1,51 @@
+<div class="pagina-apuntes">
+  <header class="cabecera">
+    <h1>Apuntes</h1>
+    <p class="marcado">
+      🔒 Cada PDF se descarga marcado con tu nombre y tu DNI. Puedes imprimirlo,
+      pero no lo compartas.
+    </p>
+  </header>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (cargando()) {
+    <p class="vacio">Cargando los apuntes...</p>
+  } @else if (agrupados().length) {
+    <!-- Un bloque por temario, con sus apuntes dentro -->
+    @for (grupo of agrupados(); track grupo.tema) {
+      <section class="grupo">
+        <h2>
+          <span class="icono">{{ grupo.icono }}</span>
+          {{ grupo.nombre }}
+        </h2>
+
+        <ul class="lista">
+          @for (apunte of grupo.apuntes; track apunte._id) {
+            <li class="apunte">
+              <span class="datos">
+                <span class="titulo">{{ apunte.titulo }}</span>
+
+                @if (apunte.descripcion) {
+                  <span class="descripcion">{{ apunte.descripcion }}</span>
+                }
+              </span>
+
+              <button
+                class="btn-descargar"
+                (click)="descargar(apunte)"
+                [disabled]="bajando() === apunte._id"
+              >
+                {{ bajando() === apunte._id ? 'Preparando...' : '⬇ Descargar' }}
+              </button>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  } @else {
+    <p class="vacio">Todavía no hay apuntes subidos.</p>
+  }
+</div>

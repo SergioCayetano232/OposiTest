@@ -7,11 +7,9 @@ import { RespuestaAuth, Usuario } from '../models/usuario';
 const CLAVE_TOKEN = 'oposi-test-token';
 const CLAVE_USUARIO = 'oposi-test-usuario';
 
-// Si el servidor tarda mas de esto, es que estaba dormido y hay que avisar
-const MS_PARA_AVISAR = 3000;
-
-// El backend responde con este codigo cuando la cuenta existe pero no esta verificada
-export const CODIGO_SIN_VERIFICAR = 8;
+// Si tarda mas de esto avisamos de que sigue trabajando. Con las funciones de
+// Vercel casi nunca salta; se queda por si la conexion del alumno va mal.
+const MS_PARA_AVISAR = 4000;
 
 // Error con el codigo del backend dentro, para poder reaccionar a cada caso
 export class ErrorAuth extends Error {
@@ -29,10 +27,24 @@ export class AuthService {
   usuario = signal<Usuario | null>(this.leerUsuarioGuardado());
   haEntrado = computed(() => this.usuario() !== null);
 
-  // Se enciende cuando el servidor gratuito de Render esta despertando
+  // Solo el admin ve el panel de alumnos
+  esAdmin = computed(() => this.usuario()?.rol === 'admin');
+
+  // Se enciende cuando el servidor tarda en contestar
   despertando = signal(false);
 
+  // Aviso para la pantalla de acceso cuando la sesion se ha cerrado sola
+  avisoSesion = signal('');
+
   private leerUsuarioGuardado(): Usuario | null {
+    // Si el token ya caduco, hacemos como si no hubiera sesion: si no, el
+    // alumno se veria "dentro" pero todo le fallaria con un 401.
+    if (this.tokenCaducado()) {
+      localStorage.removeItem(CLAVE_TOKEN);
+      localStorage.removeItem(CLAVE_USUARIO);
+      return null;
+    }
+
     try {
       const guardado = localStorage.getItem(CLAVE_USUARIO);
       return guardado ? JSON.parse(guardado) : null;
@@ -41,11 +53,31 @@ export class AuthService {
     }
   }
 
+  // Mira la fecha de caducidad que el token lleva dentro. No valida la firma
+  // (eso solo puede hacerlo el servidor); es solo para no enseñar una sesion
+  // que sabemos que ya no vale.
+  private tokenCaducado(): boolean {
+    const token = localStorage.getItem(CLAVE_TOKEN);
+    if (!token) return false; // sin token no hay nada que caducar
+
+    try {
+      // Un JWT son tres partes separadas por puntos; la de en medio son datos
+      const datos = JSON.parse(atob(token.split('.')[1]));
+      if (!datos.exp) return false;
+      // exp viene en segundos, Date.now() en milisegundos
+      return datos.exp * 1000 < Date.now();
+    } catch {
+      // Token con una pinta rara: que lo rechace el servidor
+      return false;
+    }
+  }
+
   getToken(): string | null {
     return localStorage.getItem(CLAVE_TOKEN);
   }
 
   private guardarSesion(token: string, usuario: Usuario) {
+    this.avisoSesion.set('');
     localStorage.setItem(CLAVE_TOKEN, token);
     localStorage.setItem(CLAVE_USUARIO, JSON.stringify(usuario));
     this.usuario.set(usuario);
@@ -59,7 +91,7 @@ export class AuthService {
 
   // Manda la peticion y saca el mensaje del backend si algo falla
   private async llamar(ruta: string, datos: object): Promise<RespuestaAuth> {
-    // Si tarda demasiado avisamos, que el servidor gratuito duerme al rato
+    // Si tarda demasiado avisamos, para que no parezca que se ha colgado
     const aviso = setTimeout(() => this.despertando.set(true), MS_PARA_AVISAR);
 
     try {
@@ -78,21 +110,14 @@ export class AuthService {
     }
   }
 
-  // Crea la cuenta. Todavia no da acceso: hay que verificar el codigo del email.
-  async registrar(email: string, password: string): Promise<string> {
-    const respuesta = await this.llamar('Registro', { email, password });
-    return respuesta.mensaje;
-  }
-
-  // Comprueba el codigo del email y deja la sesion iniciada
-  async verificar(email: string, codigo: string): Promise<void> {
-    const respuesta = await this.llamar('Verificar', { email, codigo });
+  async entrar(email: string, password: string): Promise<void> {
+    const respuesta = await this.llamar('login', { email, password });
     this.guardarSesion(respuesta.token!, respuesta.usuario!);
   }
 
-  // Entra un usuario que ya verifico su cuenta
-  async entrar(email: string, password: string): Promise<void> {
-    const respuesta = await this.llamar('Login', { email, password });
+  // Entra en una de las dos cuentas de prueba, sin contraseña
+  async entrarDemo(rol: 'alumno' | 'admin'): Promise<void> {
+    const respuesta = await this.llamar('login', { demo: rol });
     this.guardarSesion(respuesta.token!, respuesta.usuario!);
   }
 }
