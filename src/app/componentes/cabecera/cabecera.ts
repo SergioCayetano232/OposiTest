@@ -23,6 +23,14 @@ export class Cabecera {
   // menu desplegable en movil
   menuAbierto = signal(false);
 
+  // El aviso de la chapa "demo". En 'auto' sale al pasar el raton o al llegar
+  // con el teclado; tocarla lo deja abierto o cerrado, y Escape lo cierra.
+  avisoDemo = signal<'auto' | 'abierto' | 'cerrado'>('auto');
+
+  alternarAvisoDemo() {
+    this.avisoDemo.update((estado) => (estado === 'abierto' ? 'cerrado' : 'abierto'));
+  }
+
   // El de "Material", que agrupa las clases, los apuntes y las flashcards
   materialAbierto = signal(false);
 

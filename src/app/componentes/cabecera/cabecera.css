@@ -32,7 +32,6 @@
   gap: 10px;
   text-decoration: none;
   color: inherit;
-  margin-right: auto;
 }
 .marca .logo {
   position: relative;
@@ -63,15 +62,69 @@
   font-size: 1.2rem;
   letter-spacing: -0.03em;
 }
+/* la chapa "demo" y su globo, que empujan la navegacion a la derecha */
+.demo {
+  position: relative;
+  margin-right: auto;
+  margin-left: -10px;
+}
 .chapa {
+  font-family: inherit;
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--marca);
   background: var(--marca-suave);
+  border: none;
   border-radius: var(--radio-pastilla);
   padding: 2px 8px;
+  cursor: help;
+}
+.chapa:focus-visible {
+  outline: 2px solid var(--marca);
+  outline-offset: 2px;
+}
+.globo {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  z-index: 30;
+  width: max-content;
+  max-width: 240px;
+  padding: 10px 12px;
+  border-radius: var(--radio);
+  background: var(--texto);
+  color: var(--fondo);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  box-shadow: var(--sombra-alta);
+  translate: -50% 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transicion), visibility var(--transicion);
+  pointer-events: none;
+}
+/* la flechita que apunta a la chapa */
+.globo::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% 0;
+  border: 6px solid transparent;
+  border-bottom-color: var(--texto);
+}
+.demo:hover .globo,
+.chapa:focus-visible + .globo,
+.demo.abierto .globo {
+  opacity: 1;
+  visibility: visible;
+}
+/* cerrado con Escape o con un segundo toque: gana aunque siga el foco o el raton */
+.demo.cerrado .globo {
+  opacity: 0;
+  visibility: hidden;
 }
 
 /* navegación: cada enlace es una pastilla que se rellena al pasar */
@@ -275,7 +328,17 @@
 }
 
 @media (max-width: 420px) {
-  .chapa {
-    display: none;
+  .demo {
+    margin-left: -6px;
+  }
+  /* en pantallas muy estrechas el globo se pega a la izquierda para no salirse */
+  .globo {
+    left: -60px;
+    translate: 0 0;
+  }
+  /* la flecha sigue apuntando al centro de la chapa: 60px del desplazamiento
+     mas la mitad de lo que mide la chapa */
+  .globo::before {
+    left: calc(60px + 26px);
   }
 }

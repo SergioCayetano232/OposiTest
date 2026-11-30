@@ -15,8 +15,29 @@
         }
       </span>
       <span class="nombre">Oposi<span class="subrayado">Test</span></span>
-      <span class="chapa">demo</span>
     </a>
+
+    <!-- Aviso de demo: sale al pasar el raton, al llegar con el teclado o al tocar -->
+    <span
+      class="demo"
+      [class.abierto]="avisoDemo() === 'abierto'"
+      [class.cerrado]="avisoDemo() === 'cerrado'"
+      (mouseleave)="avisoDemo.set('auto')"
+    >
+      <button
+        type="button"
+        class="chapa"
+        aria-describedby="aviso-demo"
+        (click)="alternarAvisoDemo()"
+        (blur)="avisoDemo.set('auto')"
+        (keydown.escape)="avisoDemo.set('cerrado')"
+      >
+        demo
+      </button>
+      <span id="aviso-demo" class="globo" role="tooltip">
+        Datos de ejemplo: todo vuelve a su estado inicial cada noche.
+      </span>
+    </span>
 
     <!-- navegación principal -->
     <nav class="enlaces" [class.abierto]="menuAbierto()">
