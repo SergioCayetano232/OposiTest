@@ -10,7 +10,7 @@ const { prepararCors, exigirAdmin, validarDuda } = require('../_lib/auth.js');
 module.exports = async (req, res) => {
   if (prepararCors(req, res)) return;
 
-  if (!exigirAdmin(req, res)) return;
+  if (!await exigirAdmin(req, res)) return;
 
   // El id llega en la ruta: /api/duda/loquesea
   const { id } = req.query;

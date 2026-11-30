@@ -22,7 +22,7 @@ module.exports = async (req, res) => {
   if (prepararCors(req, res)) return;
 
   // Solo el admin pasa de aqui
-  if (!exigirAdmin(req, res)) return;
+  if (!await exigirAdmin(req, res)) return;
 
   try {
     await conectarMongo();

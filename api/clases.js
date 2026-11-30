@@ -14,13 +14,13 @@ module.exports = async (req, res) => {
   try {
     // Leer las clases lo puede hacer cualquier alumno; crearlas, solo el admin
     if (req.method === 'GET') {
-      if (!exigirSesion(req, res)) return;
+      if (!await exigirSesion(req, res)) return;
       await conectarMongo();
       return await listar(res);
     }
 
     if (req.method === 'POST') {
-      if (!exigirAdmin(req, res)) return;
+      if (!await exigirAdmin(req, res)) return;
       await conectarMongo();
       return await crear(req, res);
     }

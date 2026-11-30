@@ -14,7 +14,7 @@ const MAX_INTENTOS = 500;
 module.exports = async (req, res) => {
   if (prepararCors(req, res)) return;
 
-  const usuario = exigirSesion(req, res);
+  const usuario = await exigirSesion(req, res);
   if (!usuario) return;
 
   try {

@@ -9,7 +9,7 @@ module.exports = async (req, res) => {
 
   try {
     if (req.method === 'GET') {
-      if (!exigirSesion(req, res)) return;
+      if (!await exigirSesion(req, res)) return;
       await conectarMongo();
       return await listar(res);
     }
@@ -17,7 +17,7 @@ module.exports = async (req, res) => {
     // Cualquiera puede entrar como admin en la demo, asi que la subida se
     // cierra aqui y no solo escondiendo el boton
     if (req.method === 'POST') {
-      if (!exigirAdmin(req, res)) return;
+      if (!await exigirAdmin(req, res)) return;
       return res.status(403).send({ codigo: 16, mensaje: 'en la demo no se pueden subir archivos' });
     }
 

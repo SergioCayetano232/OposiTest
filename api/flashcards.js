@@ -76,7 +76,7 @@ const noExiste = (res) => res.status(404).send({ codigo: 12, mensaje: 'esa flash
 module.exports = async (req, res) => {
   if (prepararCors(req, res)) return;
 
-  const usuario = exigirSesion(req, res);
+  const usuario = await exigirSesion(req, res);
   if (!usuario) return;
 
   try {

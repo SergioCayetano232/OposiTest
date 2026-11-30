@@ -1,5 +1,7 @@
 // Utilidades que comparten todas las funciones: tokens, CORS y permisos
 const jwt = require('jsonwebtoken');
+const conectarMongo = require('./mongo.js');
+const Usuario = require('./Usuario.js');
 
 // El token guarda quien eres y va firmado con la clave secreta del servidor.
 // 30 dias: esto es una app de estudio, no un banco, y obligar a entrar cada 12 horas
@@ -41,7 +43,11 @@ const prepararCors = (req, res) => {
 
 // Comprueba que quien llama tiene sesion (sea alumno o admin). Devuelve el
 // usuario del token, o null si no la tiene (en ese caso ya ha respondido).
-const exigirSesion = (req, res) => {
+//
+// No basta con que el token sea bueno: dura 30 dias, y la cuenta puede haberse
+// borrado antes (desde el panel o en la restauracion de la noche). Por eso se
+// mira que siga existiendo, y el rol se toma de la base de datos y no del token.
+const exigirSesion = async (req, res) => {
   const contenido = verificarToken(extraerToken(req));
 
   if (!contenido) {
@@ -49,25 +55,35 @@ const exigirSesion = (req, res) => {
     return null;
   }
 
-  return contenido;
+  try {
+    await conectarMongo();
+    const cuenta = await Usuario.findById(contenido.idUsuario).select('rol').lean();
+
+    if (!cuenta) {
+      res.status(401).send({ codigo: 10, mensaje: 'necesitas iniciar sesion' });
+      return null;
+    }
+
+    return { ...contenido, rol: cuenta.rol };
+  } catch (error) {
+    console.log(`Error al comprobar la sesion: ${error.message}`);
+    res.status(500).send({ codigo: 9, mensaje: 'error al comprobar la sesion' });
+    return null;
+  }
 };
 
-// Comprueba que quien llama es admin. Devuelve el usuario del token,
-// o null si no lo es (en ese caso ya ha respondido con el error).
-const exigirAdmin = (req, res) => {
-  const contenido = verificarToken(extraerToken(req));
+// Comprueba que quien llama es admin. Devuelve el usuario, o null si no lo es
+// (en ese caso ya ha respondido con el error).
+const exigirAdmin = async (req, res) => {
+  const usuario = await exigirSesion(req, res);
+  if (!usuario) return null;
 
-  if (!contenido) {
-    res.status(401).send({ codigo: 10, mensaje: 'necesitas iniciar sesion' });
-    return null;
-  }
-
-  if (contenido.rol !== 'admin') {
+  if (usuario.rol !== 'admin') {
     res.status(403).send({ codigo: 11, mensaje: 'no tienes permiso para esto' });
     return null;
   }
 
-  return contenido;
+  return usuario;
 };
 
 // Al menos 8 caracteres, con una letra y un numero

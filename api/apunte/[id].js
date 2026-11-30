@@ -17,7 +17,7 @@ module.exports = async (req, res) => {
   try {
     if (req.method === 'GET') {
       // Descarga cualquier alumno con sesion: se lleva su PDF marcado
-      const usuario = exigirSesion(req, res);
+      const usuario = await exigirSesion(req, res);
       if (!usuario) return;
       await conectarMongo();
       return await descargar(res, id, usuario);
@@ -26,7 +26,7 @@ module.exports = async (req, res) => {
     // Si alguien borrase el apunte de ejemplo, la demo se quedaria sin
     // apuntes hasta la restauracion de la noche
     if (req.method === 'DELETE') {
-      if (!exigirAdmin(req, res)) return;
+      if (!await exigirAdmin(req, res)) return;
       return res.status(403).send({
         codigo: 16,
         mensaje: 'en la demo no se pueden borrar los apuntes de ejemplo',
