@@ -432,6 +432,8 @@ textarea:focus {
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+  display: grid;
+  place-items: center;
 }
 .cerrar {
   width: 40px;
@@ -440,7 +442,6 @@ textarea:focus {
 .flecha {
   width: 52px;
   height: 52px;
-  font-size: 1.3rem;
 }
 .cerrar:hover,
 .flecha:hover:not(:disabled) {

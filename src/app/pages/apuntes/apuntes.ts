@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { LucideDynamicIcon, LucideIcon } from '@lucide/angular';
+import { LucideDownload, LucideDynamicIcon, LucideIcon, LucideLock } from '@lucide/angular';
 import { ApuntesService } from '../../services/apuntes.service';
 import { ErrorAuth } from '../../services/auth.service';
 import { Apunte } from '../../models/apunte';
@@ -21,7 +21,7 @@ interface GrupoApuntes {
  */
 @Component({
   selector: 'app-apuntes',
-  imports: [LucideDynamicIcon],
+  imports: [LucideDynamicIcon, LucideLock, LucideDownload],
   templateUrl: './apuntes.html',
   styleUrl: './apuntes.css',
 })

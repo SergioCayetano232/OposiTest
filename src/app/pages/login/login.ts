@@ -1,4 +1,5 @@
 import { Component, OnDestroy, inject } from '@angular/core';
+import { LucideArrowLeft } from '@lucide/angular';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService, ErrorAuth } from '../../services/auth.service';
@@ -9,7 +10,7 @@ type Envio = 'alumno' | 'admin' | 'formulario' | null;
 
 @Component({
   selector: 'app-login',
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, LucideArrowLeft],
   templateUrl: './login.html',
   styleUrl: '../acceso.css',
 })

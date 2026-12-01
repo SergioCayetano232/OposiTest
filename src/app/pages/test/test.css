@@ -516,8 +516,11 @@
 .estado.fallo { color: var(--error); }
 .estado.blanco { color: var(--texto-tenue); }
 .flecha {
-  font-size: 0.7rem;
   color: var(--texto-tenue);
+  transition: rotate var(--transicion);
+}
+.flecha.abierta {
+  rotate: 180deg;
 }
 
 .opciones-repaso {

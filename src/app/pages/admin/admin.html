@@ -13,7 +13,7 @@
       [attr.aria-selected]="pestana() === 'alumnos'"
       (click)="cambiarPestana('alumnos')"
     >
-      👥 Alumnos
+      <svg lucideUsers class="ico-s en-linea"></svg> Alumnos
     </button>
     <button
       class="pestana"
@@ -22,7 +22,7 @@
       [attr.aria-selected]="pestana() === 'clases'"
       (click)="cambiarPestana('clases')"
     >
-      🎥 Clases
+      <svg lucideVideo class="ico-s en-linea"></svg> Clases
     </button>
     <button
       class="pestana"
@@ -31,7 +31,7 @@
       [attr.aria-selected]="pestana() === 'apuntes'"
       (click)="cambiarPestana('apuntes')"
     >
-      📄 Apuntes
+      <svg lucideFileText class="ico-s en-linea"></svg> Apuntes
     </button>
     <button
       class="pestana"
@@ -40,7 +40,7 @@
       [attr.aria-selected]="pestana() === 'dudas'"
       (click)="cambiarPestana('dudas')"
     >
-      💬 Dudas
+      <svg lucideMessagesSquare class="ico-s en-linea"></svg> Dudas
     </button>
   </div>
 
@@ -64,7 +64,7 @@
   <section class="alta">
     <h2>Nuevo alumno</h2>
     <p class="aviso-demo">
-      ⚠️ Es una demo: no pongas datos reales. Usa un nombre y un DNI inventados y un
+      <svg lucideTriangleAlert class="ico-s en-linea"></svg> Es una demo: no pongas datos reales. Usa un nombre y un DNI inventados y un
       correo que acabe en <b>&#64;example.com</b>.
     </p>
     <form (ngSubmit)="crear()">
@@ -123,8 +123,8 @@
               autocomplete="off"
               placeholder="mínimo 8, con letra y número"
             />
-            <button type="button" class="btn-generar" (click)="generarPassword()" title="Generar">
-              🎲
+            <button type="button" class="btn-generar" (click)="generarPassword()" title="Generar" aria-label="Generar contraseña">
+              <svg lucideDices></svg>
             </button>
           </div>
         </div>

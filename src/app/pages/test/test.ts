@@ -1,4 +1,15 @@
 import { Component, OnDestroy, inject } from '@angular/core';
+import {
+  LucideArrowLeft,
+  LucideCheck,
+  LucideChevronDown,
+  LucideFileText,
+  LucideLightbulb,
+  LucideMinus,
+  LucideScrollText,
+  LucideTimer,
+  LucideX,
+} from '@lucide/angular';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Pregunta } from '../../models/pregunta';
 import { Fuente, PreguntasService } from '../../services/preguntas.service';
@@ -24,7 +35,18 @@ export interface RepasoPregunta {
 
 @Component({
   selector: 'app-test',
-  imports: [RouterLink],
+  imports: [
+    RouterLink,
+    LucideArrowLeft,
+    LucideTimer,
+    LucideScrollText,
+    LucideFileText,
+    LucideCheck,
+    LucideX,
+    LucideMinus,
+    LucideChevronDown,
+    LucideLightbulb,
+  ],
   templateUrl: './test.html',
   styleUrl: './test.css',
 })
@@ -356,9 +378,9 @@ export class Test implements OnDestroy {
 
   // Etiqueta de la esquina de cada tarjeta
   etiquetaEstado(estado: EstadoRespuesta): string {
-    if (estado === 'acierto') return '✓ Acertada';
-    if (estado === 'fallo') return '✗ Fallada';
-    return '– En blanco';
+    if (estado === 'acierto') return 'Acertada';
+    if (estado === 'fallo') return 'Fallada';
+    return 'En blanco';
   }
 
   private arrancarReloj() {

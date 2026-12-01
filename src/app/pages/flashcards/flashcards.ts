@@ -1,5 +1,17 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { LucideDynamicIcon } from '@lucide/angular';
+import {
+  LucideArrowLeft,
+  LucideArrowRight,
+  LucideBadgeCheck,
+  LucideCheck,
+  LucideDynamicIcon,
+  LucideHourglass,
+  LucideLightbulb,
+  LucideRepeat,
+  LucideThumbsDown,
+  LucideThumbsUp,
+  LucideX,
+} from '@lucide/angular';
 import {
   Component,
   ElementRef,
@@ -20,7 +32,20 @@ type FiltroEstado = 'todas' | 'pendiente' | 'verificada';
 
 @Component({
   selector: 'app-flashcards',
-  imports: [NgTemplateOutlet, LucideDynamicIcon],
+  imports: [
+    NgTemplateOutlet,
+    LucideDynamicIcon,
+    LucideLightbulb,
+    LucideX,
+    LucideArrowLeft,
+    LucideArrowRight,
+    LucideCheck,
+    LucideBadgeCheck,
+    LucideHourglass,
+    LucideRepeat,
+    LucideThumbsUp,
+    LucideThumbsDown,
+  ],
   templateUrl: './flashcards.html',
   styleUrl: './flashcards.css',
 })

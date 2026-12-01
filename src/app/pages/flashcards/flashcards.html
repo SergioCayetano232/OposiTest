@@ -2,7 +2,7 @@
   <header class="cabecera">
     <h1>Flashcards Grupales</h1>
     <p class="mensaje">
-      💡 Úsalas para los <b>conceptos más liosos</b> o las <b>preguntas trampa</b> que te hayan
+      <svg lucideLightbulb class="ico-s en-linea"></svg> Úsalas para los <b>conceptos más liosos</b> o las <b>preguntas trampa</b> que te hayan
       hecho dudar. Lo que compartas ayuda a todos tus compañeros.
     </p>
     <p class="nota">
@@ -143,7 +143,7 @@
     >
       <div class="barra-carrusel">
         <span class="posicion" aria-live="polite">{{ posicionAmpliada() + 1 }} de {{ visibles().length }}</span>
-        <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar (Esc)" (click)="cerrarAmpliada()">✕</button>
+        <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar (Esc)" (click)="cerrarAmpliada()"><svg lucideX></svg></button>
       </div>
 
       <div class="escenario">
@@ -155,7 +155,7 @@
           [disabled]="posicionAmpliada() === 0"
           (click)="mover(-1)"
         >
-          ←
+          <svg lucideArrowLeft class="ico-l"></svg>
         </button>
 
         <!-- Cada tarjeta es un elemento nuevo: asi no se ve el giro al pasar de una a otra -->
@@ -173,7 +173,7 @@
           [disabled]="posicionAmpliada() === visibles().length - 1"
           (click)="mover(1)"
         >
-          →
+          <svg lucideArrowRight class="ico-l"></svg>
         </button>
       </div>
 
@@ -203,7 +203,7 @@
             Quedan {{ quedanEstudio() }}
           }
         </span>
-        <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar (Esc)" (click)="cerrarEstudio()">✕</button>
+        <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar (Esc)" (click)="cerrarEstudio()"><svg lucideX></svg></button>
       </div>
 
       @if (estudioTerminado()) {
@@ -226,10 +226,10 @@
           @if (estudioGirada()) {
             <div class="respuestas">
               <button type="button" class="no-se" [disabled]="enviandoEstudio()" title="No me la sé (←)" (click)="responder(false)">
-                ✗ No me la sé
+                <svg lucideX class="ico-s en-linea"></svg> No me la sé
               </button>
               <button type="button" class="se" [disabled]="enviandoEstudio()" title="Me la sé (→)" (click)="responder(true)">
-                ✓ Me la sé
+                <svg lucideCheck class="ico-s en-linea"></svg> Me la sé
               </button>
             </div>
           } @else {
@@ -250,12 +250,12 @@
   <div class="etiquetas">
     <span class="categoria con-icono"><svg [lucideIcon]="buscarTema(t.tema).icono" class="ico-s"></svg>{{ buscarTema(t.tema).nombre }}</span>
     @if (t.estado === 'verificada') {
-      <span class="estado verificada">✓ Verificada por el profesor</span>
+      <span class="estado verificada"><svg lucideBadgeCheck class="ico-s en-linea"></svg> Verificada por el profesor</span>
     } @else {
-      <span class="estado pendiente">⏳ Pendiente de verificar</span>
+      <span class="estado pendiente"><svg lucideHourglass class="ico-s en-linea"></svg> Pendiente de verificar</span>
     }
     @if (t.repaso) {
-      <span class="categoria">🔁 {{ textoRepaso(t) }}</span>
+      <span class="categoria"><svg lucideRepeat class="ico-s en-linea"></svg> {{ textoRepaso(t) }}</span>
     }
   </div>
 
@@ -292,7 +292,7 @@
         [title]="t.esMia ? 'No puedes votar tu propia flashcard' : 'Me ha sido útil'"
         (click)="votar(t, 'arriba')"
       >
-        👍 <span>{{ t.arriba }}</span>
+        <svg lucideThumbsUp class="ico-s"></svg> <span>{{ t.arriba }}</span>
       </button>
       <button
         type="button"
@@ -305,7 +305,7 @@
         [title]="t.esMia ? 'No puedes votar tu propia flashcard' : 'No me ha sido útil'"
         (click)="votar(t, 'abajo')"
       >
-        👎 <span>{{ t.abajo }}</span>
+        <svg lucideThumbsDown class="ico-s"></svg> <span>{{ t.abajo }}</span>
       </button>
     </div>
 
@@ -320,7 +320,7 @@
             title="Verificar"
             (click)="verificar(t)"
           >
-            ✓
+            <svg lucideCheck class="ico-s"></svg>
           </button>
         }
         <button
@@ -331,7 +331,7 @@
           title="Borrar"
           (click)="borrar(t)"
         >
-          ✕
+          <svg lucideX class="ico-s"></svg>
         </button>
       }
 

@@ -2,7 +2,7 @@
   <header class="cabecera">
     <h1>Apuntes</h1>
     <p class="marcado">
-      🔒 Cada PDF se descarga marcado con tu nombre y tu DNI. Puedes imprimirlo,
+      <svg lucideLock class="ico-s en-linea"></svg> Cada PDF se descarga marcado con tu nombre y tu DNI. Puedes imprimirlo,
       pero no lo compartas.
     </p>
   </header>
@@ -38,7 +38,11 @@
                 (click)="descargar(apunte)"
                 [disabled]="bajando() === apunte._id"
               >
-                {{ bajando() === apunte._id ? 'Preparando...' : '⬇ Descargar' }}
+                @if (bajando() === apunte._id) {
+                  Preparando...
+                } @else {
+                  <svg lucideDownload class="ico-s en-linea"></svg> Descargar
+                }
               </button>
             </li>
           }

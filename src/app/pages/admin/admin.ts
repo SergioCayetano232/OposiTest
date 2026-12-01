@@ -1,4 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
+import {
+  LucideDices,
+  LucideFileText,
+  LucideMessagesSquare,
+  LucideTriangleAlert,
+  LucideUsers,
+  LucideVideo,
+} from '@lucide/angular';
 import { FormsModule } from '@angular/forms';
 import { AdminService } from '../../services/admin.service';
 import { ErrorAuth } from '../../services/auth.service';
@@ -12,7 +20,18 @@ export type PestanaAdmin = 'alumnos' | 'clases' | 'apuntes' | 'dudas';
 
 @Component({
   selector: 'app-admin',
-  imports: [FormsModule, GestorClases, GestorDudas, GestorApuntes],
+  imports: [
+    FormsModule,
+    GestorClases,
+    GestorDudas,
+    GestorApuntes,
+    LucideUsers,
+    LucideVideo,
+    LucideFileText,
+    LucideMessagesSquare,
+    LucideTriangleAlert,
+    LucideDices,
+  ],
   templateUrl: './admin.html',
   styleUrls: ['../../componentes/gestor.css', './admin.css'],
 })

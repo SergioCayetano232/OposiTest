@@ -1,4 +1,18 @@
 import { Component, inject, signal } from '@angular/core';
+import {
+  LucideArrowRight,
+  LucideFileText,
+  LucideFolderGit2,
+  LucideGift,
+  LucideKeyRound,
+  LucideLayers,
+  LucideListChecks,
+  LucideMessagesSquare,
+  LucideMonitor,
+  LucideServer,
+  LucideVideo,
+  LucideWrench,
+} from '@lucide/angular';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService, ErrorAuth } from '../../services/auth.service';
 import { SincronizarService } from '../../services/sincronizar.service';
@@ -8,7 +22,23 @@ import { Arbol } from '../../componentes/navidad/arbol';
 
 @Component({
   selector: 'app-landing',
-  imports: [RouterLink, Gorro, Arbol],
+  imports: [
+    RouterLink,
+    Gorro,
+    Arbol,
+    LucideGift,
+    LucideArrowRight,
+    LucideListChecks,
+    LucideFileText,
+    LucideVideo,
+    LucideMessagesSquare,
+    LucideLayers,
+    LucideWrench,
+    LucideMonitor,
+    LucideServer,
+    LucideFolderGit2,
+    LucideKeyRound,
+  ],
   templateUrl: './landing.html',
   styleUrl: './landing.css',
 })

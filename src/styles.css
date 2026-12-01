@@ -193,6 +193,11 @@ svg.lucide.ico-xl {
   height: var(--icono-xl);
 }
 
+/* icono metido en una frase: baja un poco para quedar a la altura de la letra */
+svg.lucide.en-linea {
+  vertical-align: -0.2em;
+}
+
 /* texto con un icono delante */
 .con-icono {
   display: inline-flex;

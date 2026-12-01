@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { LucideClock, LucidePlay } from '@lucide/angular';
 import { ClasesService } from '../../services/clases.service';
 import { ErrorAuth } from '../../services/auth.service';
 import { Clase, agruparPorClase } from '../../models/clase';
@@ -9,6 +10,7 @@ import { Clase, agruparPorClase } from '../../models/clase';
  */
 @Component({
   selector: 'app-clases',
+  imports: [LucideClock, LucidePlay],
   templateUrl: './clases.html',
   styleUrl: './clases.css',
 })

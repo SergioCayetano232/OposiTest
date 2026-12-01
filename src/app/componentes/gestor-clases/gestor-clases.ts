@@ -1,4 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
+import { LucideClock, LucidePlay } from '@lucide/angular';
 import { FormsModule } from '@angular/forms';
 import { ClasesService } from '../../services/clases.service';
 import { ErrorAuth } from '../../services/auth.service';
@@ -12,7 +13,7 @@ import { Clase } from '../../models/clase';
  */
 @Component({
   selector: 'app-gestor-clases',
-  imports: [FormsModule],
+  imports: [FormsModule, LucideClock, LucidePlay],
   templateUrl: './gestor-clases.html',
   styleUrls: ['../gestor.css', './gestor-clases.css'],
 })

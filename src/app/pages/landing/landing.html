@@ -18,7 +18,7 @@
   <div class="env">
     <div class="hero-txt">
       @if (navidad) {
-        <span class="festivo"><span class="regalo">🎁</span> Felices fiestas · La demo también se ha puesto el gorro</span>
+        <span class="festivo"><svg lucideGift class="regalo ico-s"></svg> Felices fiestas · La demo también se ha puesto el gorro</span>
       }
       <span class="eyebrow entra e1">Proyecto personal · Demo</span>
       <h1 class="entra e2">Prepara tu oposición con <span class="subrayado">tests sin fin</span>.</h1>
@@ -29,10 +29,14 @@
       </p>
       <div class="cta entra e4">
         @if (auth.haEntrado()) {
-          <a class="btn solido con-brillo" routerLink="/tests">Ir a los tests →</a>
+          <a class="btn solido con-brillo" routerLink="/tests">Ir a los tests <svg lucideArrowRight class="ico-s en-linea"></svg></a>
         } @else {
           <button class="btn solido con-brillo" (click)="entrarDemo('alumno')" [disabled]="entrando()">
-            {{ entrando() === 'alumno' ? 'Entrando...' : 'Entrar como alumno →' }}
+            @if (entrando() === 'alumno') {
+              Entrando...
+            } @else {
+              Entrar como alumno <svg lucideArrowRight class="ico-s en-linea"></svg>
+            }
           </button>
           <button class="btn linea" (click)="entrarDemo('admin')" [disabled]="entrando()">
             {{ entrando() === 'admin' ? 'Entrando...' : 'Entrar como admin' }}
@@ -90,7 +94,7 @@
     <span class="punto"></span>
     <b>Todo lo que ves son datos de ejemplo.</b>
     <span class="txt">Puedes tocar lo que quieras: cada noche la demo vuelve a su estado inicial.</span>
-    <a href="#incluye">Ver qué incluye →</a>
+    <a href="#incluye">Ver qué incluye <svg lucideArrowRight class="ico-s en-linea"></svg></a>
   </div>
 </div>
 
@@ -104,7 +108,7 @@
     </div>
     <div class="servicios">
       <article class="ficha revela">
-        <div class="ic">✅</div>
+        <div class="ic"><svg lucideListChecks class="ico-l"></svg></div>
         <h3>Tests y simulacros</h3>
         <ul>
           <li>Tests por tema que no repiten preguntas</li>
@@ -113,7 +117,7 @@
         </ul>
       </article>
       <article class="ficha revela">
-        <div class="ic">📄</div>
+        <div class="ic"><svg lucideFileText class="ico-l"></svg></div>
         <h3>Apuntes en PDF</h3>
         <ul>
           <li>Ordenados por tema</li>
@@ -121,7 +125,7 @@
         </ul>
       </article>
       <article class="ficha revela">
-        <div class="ic">🎥</div>
+        <div class="ic"><svg lucideVideo class="ico-l"></svg></div>
         <h3>Clases grabadas</h3>
         <ul>
           <li>Enlaces a YouTube, ordenados por clase y por partes</li>
@@ -129,7 +133,7 @@
         </ul>
       </article>
       <article class="ficha revela">
-        <div class="ic">💬</div>
+        <div class="ic"><svg lucideMessagesSquare class="ico-l"></svg></div>
         <h3>Dudas comunes</h3>
         <ul>
           <li>Las preguntas que más se repiten, con su respuesta</li>
@@ -137,7 +141,7 @@
         </ul>
       </article>
       <article class="ficha revela">
-        <div class="ic">🃏</div>
+        <div class="ic"><svg lucideLayers class="ico-l"></svg></div>
         <h3>Flashcards en grupo</h3>
         <ul>
           <li>Las escriben los alumnos y las revisa el profesor</li>
@@ -145,7 +149,7 @@
         </ul>
       </article>
       <article class="ficha revela">
-        <div class="ic">🛠️</div>
+        <div class="ic"><svg lucideWrench class="ico-l"></svg></div>
         <h3>Panel de administración</h3>
         <ul>
           <li>Cuentas de alumnos</li>
@@ -172,7 +176,7 @@
           <div><b>∞</b><span>Tests</span></div>
           <div><b class="cifra">−⅓</b><span>Por fallo</span></div>
         </div>
-        <a class="btn solido con-brillo" routerLink="/tests">Entrar a los tests →</a>
+        <a class="btn solido con-brillo" routerLink="/tests">Entrar a los tests <svg lucideArrowRight class="ico-s en-linea"></svg></a>
       </div>
       <div class="demo flota">
         <div class="q">
@@ -195,7 +199,7 @@
     </div>
     <div class="recursos">
       <article class="rec revela">
-        <div class="top-ic"><span class="em">🖥️</span><h3>La web</h3></div>
+        <div class="top-ic"><svg lucideMonitor class="em ico-xl"></svg><h3>La web</h3></div>
         <span class="chip marca">Angular</span>
         <p>
           Componentes standalone, signals, rutas con guards y CSS propio, sin librerías.
@@ -203,7 +207,7 @@
         </p>
       </article>
       <article class="rec revela">
-        <div class="top-ic"><span class="em">⚙️</span><h3>La API</h3></div>
+        <div class="top-ic"><svg lucideServer class="em ico-xl"></svg><h3>La API</h3></div>
         <span class="chip acento">Vercel + MongoDB</span>
         <p>
           Funciones serverless en el mismo dominio que la web, MongoDB con Mongoose y sesión
@@ -224,11 +228,11 @@
     </div>
     <div class="vias revela">
       <a class="via" [href]="repositorio" target="_blank" rel="noopener">
-        <span class="em">📦</span>
+        <svg lucideFolderGit2 class="em ico-l"></svg>
         <span><b>Repositorio</b><span>SergioCayetano232/OposiTest</span></span>
       </a>
       <a class="via" routerLink="/login">
-        <span class="em">🔑</span>
+        <svg lucideKeyRound class="em ico-l"></svg>
         <span><b>Entrar a la demo</b><span>Con una cuenta de prueba</span></span>
       </a>
     </div>
