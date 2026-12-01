@@ -226,6 +226,7 @@ button:disabled {
   position: relative;
   background: var(--marca-boton);
   color: var(--sobre-marca);
+  --foco: var(--acento);
   border-radius: var(--radio-l);
   padding: 22px 24px;
   display: flex;
@@ -239,6 +240,7 @@ button:disabled {
 .tarjeta-simulacro.examen {
   background: var(--acento);
   color: var(--sobre-acento);
+  --foco: var(--sobre-acento);
 }
 
 .tarjeta-simulacro .icono {

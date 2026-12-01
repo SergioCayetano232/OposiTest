@@ -69,6 +69,8 @@
   --sombra-alta: 0 2px 0 rgba(7, 76, 68, 0.06), 0 22px 48px -18px rgba(7, 76, 68, 0.38);
   --sombra-tecla: 0 3px 0 var(--marca-hondo);
   --halo-foco: 0 0 0 4px rgba(11, 110, 99, 0.18);
+  /* el anillo del teclado; sobre fondos de tinta se cambia al limon */
+  --foco: var(--marca);
 
   /* letras */
   --fuente-titulo: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
@@ -163,6 +165,12 @@ h4 {
   font-family: var(--fuente-titulo);
   letter-spacing: -0.02em;
   line-height: 1.15;
+}
+
+/* Se ve donde esta el foco al ir con el teclado, y no al pulsar con el raton */
+:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
 }
 
 /* Trazo de subrayador por detras de una palabra */

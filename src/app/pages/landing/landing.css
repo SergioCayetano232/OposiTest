@@ -193,6 +193,7 @@ h3 {
   position: relative;
   background: var(--marca-boton);
   color: var(--sobre-marca);
+  --foco: var(--acento);
 }
 .alerta .env {
   display: flex;
@@ -428,6 +429,7 @@ h3 {
   border-radius: var(--radio-l);
   background: var(--marca-hondo);
   color: #fff;
+  --foco: var(--acento);
 }
 .contacto .env {
   display: grid;
