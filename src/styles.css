@@ -19,6 +19,8 @@
 }
 
 :root {
+  color-scheme: light;
+
   /* tinta: el color de la marca. "-boton" es el que lleva texto blanco encima */
   --marca: #0b6e63;
   --marca-boton: #0b6e63;
@@ -42,6 +44,8 @@
   --texto-tenue: #788a84;
   --texto-inactivo: #56645f;
   --sobre-marca: #ffffff;
+  /* para oscurecer un color en una mezcla (color-mix) */
+  --negro: #000000;
 
   /* bordes */
   --borde: #dce5e1;
@@ -50,8 +54,10 @@
   /* estados */
   --exito: #1f7a4d;
   --exito-fondo: #e6f5ec;
+  --sobre-exito: #ffffff;
   --error: #b4233c;
   --error-fondo: #fcebee;
+  --sobre-error: #ffffff;
   --error-borde: #f3c4cc;
   --aviso: #8a5a00;
   --aviso-fondo: #fff4d6;
@@ -95,6 +101,8 @@
 }
 
 :root[data-tema='oscuro'] {
+  color-scheme: dark;
+
   /* la tinta se aclara para leerse sobre el fondo; la del boton sigue oscura
      para que el texto blanco de encima se lea */
   --marca: #43cdb8;
@@ -122,8 +130,12 @@
 
   --exito: #4cc485;
   --exito-fondo: #13281d;
+  /* el verde de oscuro es claro: el blanco encima no se leia */
+  --sobre-exito: #0b1311;
   --error: #f0788d;
   --error-fondo: #2c161b;
+  /* lo mismo que con el verde: el rosa de oscuro es claro */
+  --sobre-error: #0b1311;
   --error-borde: #4a2630;
   --aviso: #f2c25b;
   --aviso-fondo: #2a2210;
@@ -171,6 +183,35 @@ h4 {
 :focus-visible {
   outline: 2px solid var(--foco);
   outline-offset: 2px;
+}
+
+/* Texto que solo leen los lectores de pantalla */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* "Saltar al contenido": escondido hasta que llega el tabulador, que es lo primero que toca */
+.saltar {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 18px;
+  border-radius: var(--radio-pastilla);
+  background: var(--marca-boton);
+  color: var(--sobre-marca);
+  font-weight: 600;
+  text-decoration: none;
+  translate: 0 -200%;
+}
+.saltar:focus-visible {
+  translate: 0 0;
 }
 
 /* Trazo de subrayador por detras de una palabra */
@@ -296,7 +337,7 @@ main.contenido > :not(router-outlet) {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.3) 50%, transparent 65%);
+  background: linear-gradient(110deg, transparent 35%, color-mix(in srgb, var(--sobre-marca) 30%, transparent) 50%, transparent 65%);
   translate: -100% 0;
   transition: translate 0.6s var(--curva);
   pointer-events: none;

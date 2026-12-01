@@ -8,3 +8,7 @@
 .contenido {
   flex: 1;
 }
+/* recibe el foco al saltar, pero sin el anillo alrededor de toda la pagina */
+.contenido:focus {
+  outline: none;
+}

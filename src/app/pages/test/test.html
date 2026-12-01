@@ -1,8 +1,10 @@
 <a routerLink="/tests" class="volver"><svg lucideArrowLeft class="ico-s en-linea"></svg> Salir del test</a>
 
+<!-- Eligiendo, el nombre del bloque es el titulo que se ve; con el test en marcha
+     o corregido, queda solo para los lectores de pantalla -->
 @if (eligiendo) {
   <section class="selector">
-    <h2>{{ nombreBloque }}</h2>
+    <h1>{{ nombreBloque }}</h1>
     @if (fuente) {
       <p class="origen">Preguntas {{ fuente === 'examen' ? 'oficiales' : 'propias' }}</p>
     }
@@ -25,7 +27,14 @@
 
       <div class="rapidas">
         @for (c of cantidadesRapidas; track c) {
-          <button type="button" [class.activa]="cantidad === c" (click)="cantidad = c">{{ c }}</button>
+          <button
+            type="button"
+            [class.activa]="cantidad === c"
+            [attr.aria-pressed]="cantidad === c"
+            (click)="cantidad = c"
+          >
+            {{ c }}
+          </button>
         }
       </div>
 
@@ -51,7 +60,12 @@
 
         <div class="rapidas">
           @for (t of tiemposPorProblema; track t) {
-            <button type="button" [class.activa]="minutosPorProblema === t" (click)="minutosPorProblema = t">
+            <button
+              type="button"
+              [class.activa]="minutosPorProblema === t"
+              [attr.aria-pressed]="minutosPorProblema === t"
+              (click)="minutosPorProblema = t"
+            >
               {{ t === 0 ? 'Sin límite' : t + ' min' }}
             </button>
           }
@@ -72,7 +86,12 @@
 
         <div class="rapidas">
           @for (t of tiemposRapidos; track t) {
-            <button type="button" [class.activa]="minutos === t" (click)="minutos = t">
+            <button
+              type="button"
+              [class.activa]="minutos === t"
+              [attr.aria-pressed]="minutos === t"
+              (click)="minutos = t"
+            >
               {{ t === 0 ? 'Sin límite' : t + ' min' }}
             </button>
           }
@@ -83,6 +102,7 @@
     }
   </section>
 } @else if (!terminado) {
+  <h1 class="solo-lector">{{ nombreBloque }}</h1>
   <header class="progreso">
     <div class="fila-progreso">
       <p>Pregunta {{ indice + 1 }} de {{ preguntas.length }}</p>
@@ -124,6 +144,7 @@
         <button
           class="opcion"
           [class.elegida]="respuestas[indice] === $index"
+          [attr.aria-pressed]="respuestas[indice] === $index"
           (click)="seleccionar($index)"
         >
           <span class="letra">{{ letra($index) }})</span> {{ opcion }}
@@ -146,6 +167,7 @@
     }
   </footer>
 } @else {
+  <h1 class="solo-lector">{{ nombreBloque }}</h1>
   <section class="resultados">
     <h2>Resultado</h2>
     <p class="nota" [class.aprobado]="nota >= 5" [class.suspenso]="nota < 5">{{ formatearNota(nota) }}</p>
@@ -179,6 +201,7 @@
       <button
         class="filtro"
         [class.activo]="filtroRepaso === 'todas'"
+        [attr.aria-pressed]="filtroRepaso === 'todas'"
         (click)="cambiarFiltro('todas')"
       >
         Todas ({{ preguntas.length }})
@@ -186,6 +209,7 @@
       <button
         class="filtro ok"
         [class.activo]="filtroRepaso === 'acierto'"
+        [attr.aria-pressed]="filtroRepaso === 'acierto'"
         (click)="cambiarFiltro('acierto')"
       >
         Acertadas ({{ aciertos }})
@@ -193,6 +217,7 @@
       <button
         class="filtro ko"
         [class.activo]="filtroRepaso === 'fallo'"
+        [attr.aria-pressed]="filtroRepaso === 'fallo'"
         (click)="cambiarFiltro('fallo')"
       >
         Falladas ({{ fallos }})
@@ -200,6 +225,7 @@
       <button
         class="filtro neutro"
         [class.activo]="filtroRepaso === 'blanco'"
+        [attr.aria-pressed]="filtroRepaso === 'blanco'"
         (click)="cambiarFiltro('blanco')"
       >
         En blanco ({{ enBlanco }})

@@ -11,7 +11,7 @@
   <div class="contenido" [class.con-sesion]="auth.haEntrado()">
     <div class="col marca-col">
       <div class="marca-f">
-        <img src="logo.svg" alt="" />
+        <img src="logo.svg" alt="" width="34" height="34" />
         <b>Oposi<span class="subrayado">Test</span></b>
       </div>
       <p>
@@ -20,7 +20,7 @@
     </div>
 
     <div class="col">
-      <h4>Navegación</h4>
+      <h2>Navegación</h2>
       <a routerLink="/">Inicio</a>
       <a routerLink="/tests">Tests</a>
       @if (auth.haEntrado()) {
@@ -36,7 +36,7 @@
 
     @if (auth.haEntrado()) {
       <div class="col">
-        <h4>Material</h4>
+        <h2>Material</h2>
         <a routerLink="/clases">Clases grabadas</a>
         <a routerLink="/apuntes">Apuntes</a>
         <a routerLink="/flashcards-grupales">Flashcards grupales</a>

@@ -1,9 +1,9 @@
 @if (error()) {
-  <p class="error">{{ error() }}</p>
+  <p class="error" role="alert">{{ error() }}</p>
 }
 
 @if (aviso()) {
-  <p class="aviso">{{ aviso() }}</p>
+  <p class="aviso" role="status">{{ aviso() }}</p>
 }
 
 <section class="alta">
@@ -60,7 +60,7 @@
           [(ngModel)]="url"
           required
           autocomplete="off"
-          placeholder="https://www.youtube.com/watch?v=..."
+          placeholder="https://www.youtube.com/watch?v=…"
         />
         <small class="pista">
           Súbelo a YouTube como <strong>No listado</strong>: así no sale en búsquedas
@@ -107,7 +107,7 @@
 
     <div class="botones">
       <button type="submit" [disabled]="guardando">
-        {{ guardando ? 'Guardando...' : editando() ? 'Guardar cambios' : 'Añadir clase' }}
+        {{ guardando ? 'Guardando…' : editando() ? 'Guardar cambios' : 'Añadir clase' }}
       </button>
 
       @if (editando()) {
@@ -121,7 +121,7 @@
   <h2>Clases subidas <span class="total">{{ clases().length }}</span></h2>
 
   @if (cargando()) {
-    <p class="vacio">Cargando las clases...</p>
+    <p class="vacio">Cargando las clases…</p>
   } @else if (clases().length === 0) {
     <p class="vacio">Todavía no hay ninguna clase. Añade la primera con el formulario de arriba.</p>
   } @else {

@@ -11,20 +11,20 @@
   }
 
   @if (error) {
-    <p class="error">{{ error }}</p>
+    <p class="error" role="alert">{{ error }}</p>
   }
 
   @if (auth.despertando()) {
-    <p class="aviso">Conectando con el servidor...</p>
+    <p class="aviso" role="status">Conectando con el servidor…</p>
   }
 
   <!-- Cuentas de prueba: se entra sin escribir nada -->
   <div class="demo">
     <button class="btn-principal" type="button" (click)="entrarDemo('alumno')" [disabled]="enviando">
-      {{ enviando === 'alumno' ? 'Entrando...' : 'Entrar como alumno' }}
+      {{ enviando === 'alumno' ? 'Entrando…' : 'Entrar como alumno' }}
     </button>
     <button class="btn-secundario" type="button" (click)="entrarDemo('admin')" [disabled]="enviando">
-      {{ enviando === 'admin' ? 'Entrando...' : 'Entrar como administrador' }}
+      {{ enviando === 'admin' ? 'Entrando…' : 'Entrar como administrador' }}
     </button>
   </div>
 
@@ -33,7 +33,16 @@
   <form (ngSubmit)="entrar()">
     <div class="campo">
       <label for="email">Usuario</label>
-      <input id="email" type="text" name="email" [(ngModel)]="email" required autocomplete="username" />
+      <input
+        id="email"
+        type="text"
+        name="email"
+        [(ngModel)]="email"
+        required
+        autocomplete="username"
+        spellcheck="false"
+        autocapitalize="none"
+      />
     </div>
 
     <div class="campo">
@@ -49,7 +58,7 @@
     </div>
 
     <button class="btn-secundario" type="submit" [disabled]="enviando || !email || !password">
-      {{ enviando === 'formulario' ? 'Entrando...' : 'Entrar' }}
+      {{ enviando === 'formulario' ? 'Entrando…' : 'Entrar' }}
     </button>
   </form>
 

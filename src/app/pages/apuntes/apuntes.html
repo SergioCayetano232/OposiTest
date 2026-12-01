@@ -8,11 +8,11 @@
   </header>
 
   @if (error()) {
-    <p class="error">{{ error() }}</p>
+    <p class="error" role="alert">{{ error() }}</p>
   }
 
   @if (cargando()) {
-    <p class="vacio">Cargando los apuntes...</p>
+    <p class="vacio">Cargando los apuntes…</p>
   } @else if (agrupados().length) {
     @for (grupo of agrupados(); track grupo.tema) {
       <section class="grupo">
@@ -38,7 +38,7 @@
                 [disabled]="bajando() === apunte._id"
               >
                 @if (bajando() === apunte._id) {
-                  Preparando...
+                  Preparando…
                 } @else {
                   <svg lucideDownload class="ico-s en-linea"></svg> Descargar
                 }

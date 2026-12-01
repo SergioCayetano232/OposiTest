@@ -51,7 +51,7 @@ module.exports = async (req, res) => {
     const passwordCorrecta = bcrypt.compareSync(password, hashAComparar);
 
     if (!usuario || !passwordCorrecta) {
-      return res.status(401).send({ codigo: 7, mensaje: 'email o contraseña incorrectos' });
+      return res.status(401).send({ codigo: 7, mensaje: 'Usuario o contraseña incorrectos. Revísalos y vuelve a intentarlo.' });
     }
 
     if (!usuario.verificado) {

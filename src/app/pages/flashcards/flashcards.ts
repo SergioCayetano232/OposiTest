@@ -16,8 +16,10 @@ import {
   Component,
   ElementRef,
   HostListener,
+  Injector,
   OnDestroy,
   OnInit,
+  afterNextRender,
   computed,
   inject,
   signal,
@@ -27,6 +29,7 @@ import { DatosFlashcard, Flashcard, MAX_DORSO, MAX_FRENTE, VotoFlashcard } from 
 import { TEMAS_DUDA, buscarTema } from '../../models/duda';
 import { AuthService } from '../../services/auth.service';
 import { FlashcardsService } from '../../services/flashcards.service';
+import { aislarDialogo } from '../../services/aislar-dialogo';
 
 type FiltroEstado = 'todas' | 'pendiente' | 'verificada';
 
@@ -103,6 +106,33 @@ export class Flashcards implements OnInit, OnDestroy {
   private dialogo = viewChild<ElementRef<HTMLElement>>('dialogo');
   private indiceAmpliada = signal<number | null>(null);
   private focoAnterior: HTMLElement | null = null;
+  private injector = inject(Injector);
+  private liberarFondo: (() => void) | null = null;
+
+  // Al abrir un dialogo: el fondo queda inerte y quieto y el foco entra en el.
+  // Se hace cuando ya esta pintado; con un setTimeout aun no existia.
+  private abrirDialogo(dialogo: () => ElementRef<HTMLElement> | undefined) {
+    this.focoAnterior = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = 'hidden';
+    afterNextRender(
+      () => {
+        const elemento = dialogo()?.nativeElement;
+        if (!elemento) return;
+        this.liberarFondo?.();
+        this.liberarFondo = aislarDialogo(elemento.parentElement ?? elemento);
+        elemento.focus();
+      },
+      { injector: this.injector }
+    );
+  }
+
+  // El fondo se libera antes de devolver el foco: a un elemento inerte no se puede volver
+  private cerrarDialogo() {
+    this.liberarFondo?.();
+    this.liberarFondo = null;
+    document.body.style.overflow = '';
+    this.focoAnterior?.focus();
+  }
 
   // Si una tarjeta desaparece de la lista, se queda en la última que exista
   posicionAmpliada = computed(() =>
@@ -114,17 +144,14 @@ export class Flashcards implements OnInit, OnDestroy {
   );
 
   ampliar(tarjeta: Flashcard) {
-    this.focoAnterior = document.activeElement as HTMLElement | null;
     this.indiceAmpliada.set(this.visibles().findIndex((t) => t._id === tarjeta._id));
-    document.body.style.overflow = 'hidden';
-    setTimeout(() => this.dialogo()?.nativeElement.focus());
+    this.abrirDialogo(this.dialogo);
   }
 
   cerrarAmpliada() {
     if (this.indiceAmpliada() === null) return;
     this.indiceAmpliada.set(null);
-    document.body.style.overflow = '';
-    this.focoAnterior?.focus();
+    this.cerrarDialogo();
   }
 
   mover(paso: number) {
@@ -197,7 +224,6 @@ export class Flashcards implements OnInit, OnDestroy {
     const ids = (modo === 'hoy' ? this.paraHoy() : this.programadas()).map((t) => t._id);
     if (!ids.length) return;
 
-    this.focoAnterior = document.activeElement as HTMLElement | null;
     this.error.set('');
     this.cola.set(ids);
     this.totalEstudio.set(ids.length);
@@ -206,8 +232,7 @@ export class Flashcards implements OnInit, OnDestroy {
     this.modoEstudio.set(modo);
     this.giradas.update((actual) => new Set([...actual].filter((id) => !ids.includes(id))));
     this.turno.update((n) => n + 1);
-    document.body.style.overflow = 'hidden';
-    setTimeout(() => this.dialogoEstudio()?.nativeElement.focus());
+    this.abrirDialogo(this.dialogoEstudio);
   }
 
   private dialogoEstudio = viewChild<ElementRef<HTMLElement>>('dialogoEstudio');
@@ -215,8 +240,7 @@ export class Flashcards implements OnInit, OnDestroy {
   cerrarEstudio() {
     if (!this.modoEstudio()) return;
     this.modoEstudio.set(null);
-    document.body.style.overflow = '';
-    this.focoAnterior?.focus();
+    this.cerrarDialogo();
   }
 
   async responder(sabe: boolean) {
@@ -267,6 +291,7 @@ export class Flashcards implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
+    this.liberarFondo?.();
     document.body.style.overflow = '';
   }
 

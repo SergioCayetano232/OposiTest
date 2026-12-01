@@ -1,6 +1,9 @@
+<!-- Con base href="/", un href="#contenido" llevaria a la portada: se salta a mano -->
+<a class="saltar" href="#contenido" (click)="saltarAlContenido($event)">Saltar al contenido</a>
+
 <app-cabecera />
 
-<main class="contenido">
+<main class="contenido" id="contenido" tabindex="-1">
   <router-outlet />
 </main>
 

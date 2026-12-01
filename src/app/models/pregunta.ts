@@ -2,7 +2,7 @@
 export interface Pregunta {
   id: number;
   tema: string; // convenio | prl | lengua | mates
-  fuente: 'ia' | 'examen'; // origen: 'ia' (generada) o 'examen' (examen oficial)
+  fuente: 'propias' | 'examen'; // origen: preguntas propias o de examen oficial
   enunciado: string;
   opciones: string[];
   correcta: number; // índice de la opción correcta (0, 1 o 2)

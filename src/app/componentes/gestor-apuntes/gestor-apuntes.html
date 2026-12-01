@@ -1,9 +1,9 @@
 @if (error()) {
-  <p class="error">{{ error() }}</p>
+  <p class="error" role="alert">{{ error() }}</p>
 }
 
 @if (aviso()) {
-  <p class="aviso">{{ aviso() }}</p>
+  <p class="aviso" role="status">{{ aviso() }}</p>
 }
 
 <section class="alta">
@@ -73,7 +73,7 @@
   <h2>Apuntes subidos <span class="total">{{ apuntes().length }}</span></h2>
 
   @if (cargando()) {
-    <p class="vacio">Cargando los apuntes...</p>
+    <p class="vacio">Cargando los apuntes…</p>
   } @else if (apuntes().length === 0) {
     <p class="vacio">Todavía no hay ningún apunte. Sube el primero con el formulario de arriba.</p>
   } @else {

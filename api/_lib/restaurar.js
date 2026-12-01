@@ -365,7 +365,7 @@ async function restaurarFlashcards(ids) {
 // Tres tests ya hechos por el alumno de prueba, para que la lista de tests no
 // salga vacia. La nota es la del examen: (aciertos - fallos / 3) / preguntas * 10.
 const INTENTOS = [
-  { tema: 'prl-ia', haceDias: 3, aciertos: 14, fallos: 4, enBlanco: 2 },
+  { tema: 'prl-propias', haceDias: 3, aciertos: 14, fallos: 4, enBlanco: 2 },
   { tema: 'lengua-examen', haceDias: 2, aciertos: 6, fallos: 3, enBlanco: 1 },
   { tema: 'ejemplo-1', haceDias: 1, aciertos: 16, fallos: 3, enBlanco: 1 },
 ];
@@ -373,7 +373,7 @@ const INTENTOS = [
 // Las preguntas que salieron en los dos tests por tema (ids del banco publico
 // de src/app/data/preguntas.ts). El simulacro no lleva memoria de vistas.
 const VISTAS = {
-  'prl-ia': [76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95],
+  'prl-propias': [76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95],
   'lengua-examen': [973, 974, 975, 976, 977, 978, 979, 980, 981, 982],
 };
 

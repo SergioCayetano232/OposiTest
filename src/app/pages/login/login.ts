@@ -5,7 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService, ErrorAuth } from '../../services/auth.service';
 import { SincronizarService } from '../../services/sincronizar.service';
 
-// Que boton esta esperando respuesta, para poner "Entrando..." solo en ese
+// Que boton esta esperando respuesta, para poner "Entrando…" solo en ese
 type Envio = 'alumno' | 'admin' | 'formulario' | null;
 
 @Component({

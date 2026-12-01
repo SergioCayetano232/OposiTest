@@ -1,6 +1,6 @@
 <div class="pagina-flashcards">
   <header class="cabecera">
-    <h1>Flashcards Grupales</h1>
+    <h1>Flashcards grupales</h1>
     <p class="mensaje">
       <svg lucideLightbulb class="ico-s en-linea"></svg> Úsalas para los <b>conceptos más liosos</b> o las <b>preguntas trampa</b> que te hayan
       hecho dudar. Lo que compartas ayuda a todos tus compañeros.
@@ -16,7 +16,12 @@
 
     <label>
       Estudiar
-      <select #tEstudio [value]="temaEstudio()" (change)="temaEstudio.set(tEstudio.value)">
+      <select
+        #tEstudio
+        name="tema-estudio"
+        [value]="temaEstudio()"
+        (change)="temaEstudio.set(tEstudio.value)"
+      >
         <option value="todos">Todas las categorías</option>
         @for (t of temas; track t.id) {
           <option [value]="t.id">{{ t.nombre }}</option>
@@ -50,7 +55,7 @@
 
     <label>
       Categoría del temario
-      <select #tema [value]="nuevoTema()" (change)="nuevoTema.set(tema.value)">
+      <select #tema name="tema" [value]="nuevoTema()" (change)="nuevoTema.set(tema.value)">
         <option value="">Elige una categoría</option>
         @for (t of temas; track t.id) {
           <option [value]="t.id">{{ t.nombre }}</option>
@@ -62,6 +67,7 @@
       Concepto o pregunta trampa
       <textarea
         #frente
+        name="frente"
         rows="2"
         [attr.maxlength]="maxFrente"
         [value]="nuevoFrente()"
@@ -74,6 +80,7 @@
       Explicación o respuesta
       <textarea
         #dorso
+        name="dorso"
         rows="4"
         [attr.maxlength]="maxDorso"
         [value]="nuevoDorso()"
@@ -83,7 +90,7 @@
     </label>
 
     <button type="submit" class="publicar" [disabled]="!puedePublicar()">
-      {{ publicando() ? 'Publicando...' : 'Publicar' }}
+      {{ publicando() ? 'Publicando…' : 'Publicar' }}
     </button>
   </form>
 
@@ -97,7 +104,12 @@
   <div class="filtros">
     <label>
       Categoría
-      <select #fTema [value]="filtroTema()" (change)="filtroTema.set(fTema.value)">
+      <select
+        #fTema
+        name="filtro-tema"
+        [value]="filtroTema()"
+        (change)="filtroTema.set(fTema.value)"
+      >
         <option value="todos">Todas</option>
         @for (t of temas; track t.id) {
           <option [value]="t.id">{{ t.nombre }}</option>
@@ -106,16 +118,35 @@
     </label>
 
     <div class="estados" role="group" aria-label="Filtrar por estado">
-      <button type="button" [class.activo]="filtroEstado() === 'todas'" (click)="filtroEstado.set('todas')">Todas</button>
-      <button type="button" [class.activo]="filtroEstado() === 'verificada'" (click)="filtroEstado.set('verificada')">Verificadas</button>
-      <button type="button" [class.activo]="filtroEstado() === 'pendiente'" (click)="filtroEstado.set('pendiente')">
+      <button
+        type="button"
+        [class.activo]="filtroEstado() === 'todas'"
+        [attr.aria-pressed]="filtroEstado() === 'todas'"
+        (click)="filtroEstado.set('todas')"
+      >
+        Todas
+      </button>
+      <button
+        type="button"
+        [class.activo]="filtroEstado() === 'verificada'"
+        [attr.aria-pressed]="filtroEstado() === 'verificada'"
+        (click)="filtroEstado.set('verificada')"
+      >
+        Verificadas
+      </button>
+      <button
+        type="button"
+        [class.activo]="filtroEstado() === 'pendiente'"
+        [attr.aria-pressed]="filtroEstado() === 'pendiente'"
+        (click)="filtroEstado.set('pendiente')"
+      >
         Pendientes ({{ numPendientes() }})
       </button>
     </div>
   </div>
 
   @if (cargando()) {
-    <p class="vacio">Cargando las flashcards...</p>
+    <p class="vacio">Cargando las flashcards…</p>
   } @else {
     <section class="rejilla">
       @for (t of visibles(); track t._id) {

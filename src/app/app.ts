@@ -15,4 +15,9 @@ import { NAVIDAD } from './config/navidad';
 })
 export class App {
   navidad = NAVIDAD;
+
+  saltarAlContenido(evento: Event) {
+    evento.preventDefault();
+    document.getElementById('contenido')?.focus();
+  }
 }

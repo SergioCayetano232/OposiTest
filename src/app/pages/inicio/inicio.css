@@ -33,8 +33,10 @@
   box-shadow: var(--sombra);
   display: grid;
   grid-template-columns: auto 1fr;
+  /* las tarjetas de una fila miden lo mismo: el sitio que sobra va antes del
+     progreso, asi las barras quedan a la misma altura en las dos columnas */
+  grid-template-rows: auto auto auto 1fr;
   column-gap: 14px;
-  align-content: start;
   transition: translate 0.25s var(--curva), box-shadow 0.25s var(--curva);
 }
 
@@ -64,6 +66,9 @@
 .accesos,
 .progreso {
   grid-column: 1 / -1;
+}
+.progreso {
+  align-self: end;
 }
 
 /* fila con los accesos: propias, oficiales y extras */
@@ -95,7 +100,7 @@
 }
 
 /* Propias en tinta, oficiales en subrayador */
-.btn-ia {
+.btn-propias {
   background: var(--marca-boton);
   color: var(--sobre-marca);
   box-shadow: var(--sombra-tecla);
@@ -108,7 +113,7 @@
 .accesos .btn-problemas {
   background: var(--texto);
   color: var(--fondo);
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--texto) 60%, #000);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--texto) 60%, var(--negro));
 }
 .accesos a[href]:hover {
   filter: brightness(1.06);
@@ -261,10 +266,10 @@
   width: 54px;
   height: 54px;
   color: inherit;
-  background: rgba(255, 255, 255, 0.14);
+  background: color-mix(in srgb, var(--sobre-marca) 14%, transparent);
 }
 .tarjeta-simulacro.examen .icono {
-  background: rgba(0, 0, 0, 0.08);
+  background: color-mix(in srgb, var(--negro) 8%, transparent);
 }
 
 /* el texto ocupa el hueco y empuja la nota y el boton a la derecha */
@@ -319,7 +324,7 @@
   box-shadow: none;
 }
 .tarjeta-simulacro > a[aria-disabled='true'] {
-  background: rgba(255, 255, 255, 0.2);
+  background: color-mix(in srgb, var(--sobre-marca) 20%, transparent);
   color: inherit;
   box-shadow: none;
 }

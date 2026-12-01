@@ -13,6 +13,12 @@ export class TemaService {
       const tema = this.tema();
       document.documentElement.dataset['tema'] = tema;
       localStorage.setItem(CLAVE_TEMA, tema);
+
+      // la barra del navegador en el movil, del mismo color que el fondo del tema
+      const fondo = getComputedStyle(document.documentElement).getPropertyValue('--fondo').trim();
+      document
+        .querySelectorAll('meta[name="theme-color"]')
+        .forEach((meta) => meta.setAttribute('content', fondo));
     });
   }
 

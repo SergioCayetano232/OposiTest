@@ -11,24 +11,30 @@
   }
 
   @if (error()) {
-    <p class="error">{{ error() }}</p>
+    <p class="error" role="alert">{{ error() }}</p>
   }
 
   @if (cargando()) {
-    <p class="vacio">Cargando las dudas...</p>
+    <p class="vacio">Cargando las dudas…</p>
   } @else if (dudas().length) {
     @if (temasConDudas().length > 1) {
       <div class="filtros">
         <button
           class="filtro"
           [class.activo]="filtro() === 'todos'"
+          [attr.aria-pressed]="filtro() === 'todos'"
           (click)="cambiarFiltro('todos')"
         >
           Todas ({{ dudas().length }})
         </button>
 
         @for (t of temasConDudas(); track t.id) {
-          <button class="filtro con-icono" [class.activo]="filtro() === t.id" (click)="cambiarFiltro(t.id)">
+          <button
+            class="filtro con-icono"
+            [class.activo]="filtro() === t.id"
+            [attr.aria-pressed]="filtro() === t.id"
+            (click)="cambiarFiltro(t.id)"
+          >
             <svg [lucideIcon]="t.icono" class="ico-s"></svg>
             {{ t.nombre }}
           </button>

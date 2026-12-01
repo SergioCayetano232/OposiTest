@@ -12,6 +12,10 @@
 .cabecera h1 {
   font-size: clamp(2rem, 5vw, 2.6rem);
 }
+.cabecera p {
+  color: var(--texto-suave);
+  margin-top: 8px;
+}
 
 .error {
   margin-bottom: 18px;

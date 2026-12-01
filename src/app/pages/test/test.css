@@ -34,7 +34,7 @@
   text-align: center;
   animation: subir 0.35s var(--curva) backwards;
 }
-.selector h2 {
+.selector h1 {
   font-size: 1.6rem;
 }
 .selector .origen {
@@ -448,12 +448,12 @@
 .filtro.ok.activo {
   background: var(--exito);
   border-color: var(--exito);
-  color: #fff;
+  color: var(--sobre-exito);
 }
 .filtro.ko.activo {
   background: var(--error);
   border-color: var(--error);
-  color: #fff;
+  color: var(--sobre-error);
 }
 
 .tarjeta-repaso {
