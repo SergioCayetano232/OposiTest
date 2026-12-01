@@ -34,12 +34,6 @@
           Oficiales
           <span class="mini">{{ numPorFuente(tema.id, 'examen') }}</span>
         </button>
-        @if (tema.id === 'lengua') {
-          <button class="btn-proximo" disabled>
-            Comprensión Lectora
-            <span class="mini">Próximamente</span>
-          </button>
-        }
         @if (tema.id === 'mates') {
           <button class="btn-problemas" routerLink="/test/problemas-mates">
             Problemas
@@ -145,19 +139,6 @@
     </article>
   }
 
-  <!-- Bloques en preparación: se ven, pero todavía no se puede entrar -->
-  @for (proximo of proximos; track proximo.id) {
-    <article class="tarjeta-tema proximo">
-      <span class="icono"><svg [lucideIcon]="proximo.icono" class="ico-l"></svg></span>
-      <h2>{{ proximo.nombre }}</h2>
-      <p>{{ proximo.descripcion }}</p>
-
-      <div class="accesos">
-        <button class="btn-examen" disabled>Próximamente</button>
-      </div>
-    </article>
-  }
-
   <!-- Test mixto: repaso con casos de todos los bloques -->
   <article class="tarjeta-tema">
     <span class="icono"><svg lucideShuffle class="ico-l"></svg></span>
@@ -184,6 +165,8 @@
     </div>
   </article>
 </section>
+
+<p class="en-preparacion">En preparación: Código Ético de Conducta, Manual de Compliance y Psicotécnicos.</p>
 
 <section class="zona-simulacro" [class.navidad]="navidad">
   <!-- Simulacro de práctica: mezcla de todos los temas -->

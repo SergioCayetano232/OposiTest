@@ -1,7 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
-  LucideBrain,
   LucideCalculator,
   LucideClipboardList,
   LucideDynamicIcon,
@@ -56,8 +55,8 @@ export class Inicio {
   // se toca para refrescar el progreso al reiniciar un bloque
   private version = signal(0);
 
-  // Todos los bloques del temario. Los que no tienen preguntas se enseñan
-  // abajo, en "Próximamente", en vez de salir con los contadores a cero.
+  // Todos los bloques del temario. Los que no tienen preguntas no salen, para
+  // no enseñar tarjetas con los contadores a cero.
   private todosLosTemas: Tema[] = [
     { id: 'convenio', nombre: 'Convenio Colectivo', descripcion: 'XI Convenio Colectivo', icono: LucideScrollText },
     { id: 'prl', nombre: 'Prevención de Riesgos', descripcion: 'Manual de prevención de riesgos', icono: LucideHardHat },
@@ -68,12 +67,6 @@ export class Inicio {
   ];
 
   temas = this.todosLosTemas.filter((t) => this.preguntasService.contarPorTema(t.id) > 0);
-
-  // Bloques que aún no tienen preguntas: se enseñan como "Próximamente".
-  proximos: Tema[] = [
-    ...this.todosLosTemas.filter((t) => this.preguntasService.contarPorTema(t.id) === 0),
-    { id: 'psicotecnicos', nombre: 'Psicotécnicos', descripcion: 'Razonamiento y aptitudes', icono: LucideBrain },
-  ];
 
   // cuántas preguntas de Plan de Igualdad hay (bloque aparte)
   numIgualdad(): number {
