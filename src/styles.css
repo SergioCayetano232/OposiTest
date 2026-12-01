@@ -88,6 +88,7 @@
 
   /* Navidad: la nieve acumulada y un mandarina para lo festivo */
   --nieve: #ffffff;
+  --nieve-tarjeta: #ffffff;
   --festivo: #ff7a59;
 }
 
@@ -130,6 +131,9 @@
   --halo-foco: 0 0 0 4px rgba(67, 205, 184, 0.22);
 
   --nieve: #dfeae7;
+  /* el gorrito de las tarjetas de tema, del color de la tarjeta: blanco
+     parecia una pestaña pegada */
+  --nieve-tarjeta: #121c19;
   --festivo: #ff8f70;
 }
 

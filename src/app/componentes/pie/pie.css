@@ -75,6 +75,10 @@
     grid-template-columns: 1fr;
     gap: 22px;
   }
+  /* sitio para el boton de la nieve, que va fijo abajo a la izquierda */
+  .pie.navidad .aviso {
+    padding-bottom: 72px;
+  }
 }
 
 /* la nieve va recortada a las esquinas redondeadas del pie */

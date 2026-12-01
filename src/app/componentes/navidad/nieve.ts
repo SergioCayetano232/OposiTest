@@ -38,7 +38,8 @@ const CLAVE = 'oposi-nieve';
       width: 100vw;
       height: 100vh;
       pointer-events: none;
-      z-index: 45;
+      /* por detras de todo: encima tapaba letras y botones */
+      z-index: -1;
       transition: opacity 0.6s ease;
     }
     .lienzo.oculto {

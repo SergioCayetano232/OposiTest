@@ -334,6 +334,9 @@ button:disabled {
   box-shadow: 0 0 0 1px var(--borde);
   pointer-events: none;
 }
+.temas.navidad .tarjeta-tema::before {
+  background: var(--nieve-tarjeta);
+}
 
 /* Los simulacros llevan una tira de luces de colores por abajo */
 .zona-simulacro.navidad .tarjeta-simulacro::after {
