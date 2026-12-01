@@ -453,7 +453,7 @@
 .filtro.ko.activo {
   background: var(--error);
   border-color: var(--error);
-  color: var(--sobre-marca);
+  color: var(--sobre-error);
 }
 
 .tarjeta-repaso {

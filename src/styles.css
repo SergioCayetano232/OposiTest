@@ -57,6 +57,7 @@
   --sobre-exito: #ffffff;
   --error: #b4233c;
   --error-fondo: #fcebee;
+  --sobre-error: #ffffff;
   --error-borde: #f3c4cc;
   --aviso: #8a5a00;
   --aviso-fondo: #fff4d6;
@@ -133,6 +134,8 @@
   --sobre-exito: #0b1311;
   --error: #f0788d;
   --error-fondo: #2c161b;
+  /* lo mismo que con el verde: el rosa de oscuro es claro */
+  --sobre-error: #0b1311;
   --error-borde: #4a2630;
   --aviso: #f2c25b;
   --aviso-fondo: #2a2210;

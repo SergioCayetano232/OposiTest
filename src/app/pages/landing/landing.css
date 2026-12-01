@@ -377,7 +377,7 @@ h3 {
 }
 .op.ok .k {
   background: var(--exito);
-  color: var(--sobre-marca);
+  color: var(--sobre-exito);
 }
 
 .recursos {
