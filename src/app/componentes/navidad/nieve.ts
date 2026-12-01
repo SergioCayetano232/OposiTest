@@ -149,7 +149,9 @@ export class Nieve implements AfterViewInit, OnDestroy {
     this.activa.set(nueva);
     try {
       localStorage.setItem(CLAVE, nueva ? 'si' : 'no');
-    } catch {}
+    } catch {
+      // Sin localStorage (modo privado) la elección dura lo que la visita
+    }
     if (nueva) this.arrancar();
     else setTimeout(() => !this.activa() && this.parar(), 650); // que se desvanezca antes de parar
   }

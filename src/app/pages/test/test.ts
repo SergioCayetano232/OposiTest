@@ -250,11 +250,14 @@ export class Test implements OnDestroy, ConAvisoAlSalir {
 
   // El guard de la ruta espera a lo que se conteste en el aviso
   private avisoSalida = viewChild<ElementRef<HTMLDialogElement>>('avisoSalida');
+  private seguirTest = viewChild<ElementRef<HTMLButtonElement>>('seguirTest');
   private responderAviso: ((salir: boolean) => void) | null = null;
 
   confirmarSalida(): boolean | Promise<boolean> {
     if (!testAMedias(this)) return true;
     this.avisoSalida()?.nativeElement.showModal();
+    // El foco a lo que no pierde nada; showModal lo pondría en «Salir sin corregir»
+    this.seguirTest()?.nativeElement.focus();
     return new Promise((resolve) => (this.responderAviso = resolve));
   }
 

@@ -307,7 +307,7 @@
   </p>
   <div class="acciones">
     <button type="button" class="secundario" (click)="cerrarAviso(true)">Salir sin corregir</button>
-    <button type="button" autofocus (click)="cerrarAviso(false)">Seguir con el test</button>
+    <button #seguirTest type="button" (click)="cerrarAviso(false)">Seguir con el test</button>
   </div>
 </dialog>
 

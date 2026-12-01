@@ -162,7 +162,9 @@
 
 <!-- Tarjeta ampliada: un carrusel con las tarjetas que dejan ver los filtros -->
 @if (tarjetaAmpliada(); as actual) {
-  <div class="fondo-carrusel" (click)="cerrarAmpliada()">
+  <!-- Pulsar fuera es un atajo del ratón; con teclado se cierra con Esc o con la X -->
+  <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+  <div class="fondo-carrusel" (click)="$event.target === $event.currentTarget && cerrarAmpliada()">
     <div
       #dialogo
       class="carrusel"
@@ -170,7 +172,6 @@
       aria-modal="true"
       aria-label="Flashcard ampliada"
       tabindex="-1"
-      (click)="$event.stopPropagation()"
     >
       <div class="barra-carrusel">
         <span class="posicion" aria-live="polite">{{ posicionAmpliada() + 1 }} de {{ visibles().length }}</span>

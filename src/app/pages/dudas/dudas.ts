@@ -82,7 +82,8 @@ export class Dudas {
     this.abiertas.update((abiertas) => {
       // Copia nueva para que el signal se entere del cambio
       const siguiente = new Set(abiertas);
-      siguiente.has(duda._id) ? siguiente.delete(duda._id) : siguiente.add(duda._id);
+      if (siguiente.has(duda._id)) siguiente.delete(duda._id);
+      else siguiente.add(duda._id);
       return siguiente;
     });
   }

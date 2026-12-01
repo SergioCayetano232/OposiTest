@@ -5,12 +5,7 @@
   </header>
 
   <!-- Con las flechas se pasa de una pestaña a otra; el tabulador entra en la elegida -->
-  <div
-    class="pestanas"
-    role="tablist"
-    aria-label="Secciones del panel"
-    (keydown)="moverPestana($event)"
-  >
+  <div class="pestanas" role="tablist" aria-label="Secciones del panel">
     <button
       type="button"
       class="pestana"
@@ -21,6 +16,7 @@
       [attr.aria-selected]="pestana() === 'alumnos'"
       [tabIndex]="pestana() === 'alumnos' ? 0 : -1"
       (click)="cambiarPestana('alumnos')"
+      (keydown)="moverPestana($event)"
     >
       <svg lucideUsers class="ico-s en-linea"></svg> Alumnos
     </button>
@@ -34,6 +30,7 @@
       [attr.aria-selected]="pestana() === 'clases'"
       [tabIndex]="pestana() === 'clases' ? 0 : -1"
       (click)="cambiarPestana('clases')"
+      (keydown)="moverPestana($event)"
     >
       <svg lucideVideo class="ico-s en-linea"></svg> Clases
     </button>
@@ -47,6 +44,7 @@
       [attr.aria-selected]="pestana() === 'apuntes'"
       [tabIndex]="pestana() === 'apuntes' ? 0 : -1"
       (click)="cambiarPestana('apuntes')"
+      (keydown)="moverPestana($event)"
     >
       <svg lucideFileText class="ico-s en-linea"></svg> Apuntes
     </button>
@@ -60,6 +58,7 @@
       [attr.aria-selected]="pestana() === 'dudas'"
       [tabIndex]="pestana() === 'dudas' ? 0 : -1"
       (click)="cambiarPestana('dudas')"
+      (keydown)="moverPestana($event)"
     >
       <svg lucideMessagesSquare class="ico-s en-linea"></svg> Dudas
     </button>
