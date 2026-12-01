@@ -109,7 +109,7 @@
   width: 40px;
 }
 .campana {
-  display: inline-block;
+  vertical-align: -3px;
   transform-origin: 50% 0;
   animation: tilin 3.2s ease-in-out infinite;
 }

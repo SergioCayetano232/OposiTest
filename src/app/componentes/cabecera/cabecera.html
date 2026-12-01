@@ -51,19 +51,22 @@
             (click)="alternarMaterial()"
             [attr.aria-expanded]="materialAbierto()"
           >
-            Material <span class="flecha">▾</span>
+            Material <svg lucideChevronDown class="flecha ico-s"></svg>
           </button>
 
           @if (materialAbierto()) {
             <div class="submenu">
               <a routerLink="/clases" routerLinkActive="activo" (click)="cerrarMenu()">
-                🎥 Clases grabadas
+                <svg lucideVideo class="ico-s"></svg>
+                Clases grabadas
               </a>
               <a routerLink="/apuntes" routerLinkActive="activo" (click)="cerrarMenu()">
-                📄 Apuntes
+                <svg lucideFileText class="ico-s"></svg>
+                Apuntes
               </a>
               <a routerLink="/flashcards-grupales" routerLinkActive="activo" (click)="cerrarMenu()">
-                🃏 Flashcards Grupales
+                <svg lucideLayers class="ico-s"></svg>
+                Flashcards Grupales
               </a>
             </div>
           }
@@ -95,7 +98,11 @@
         [attr.aria-label]="tema.tema() === 'claro' ? 'Modo oscuro' : 'Modo claro'"
         [title]="tema.tema() === 'claro' ? 'Modo oscuro' : 'Modo claro'"
       >
-        {{ tema.tema() === 'claro' ? '🌙' : '☀️' }}
+        @if (tema.tema() === 'claro') {
+          <svg lucideMoon></svg>
+        } @else {
+          <svg lucideSun></svg>
+        }
       </button>
 
       <!-- según haya sesión o no -->
@@ -106,8 +113,17 @@
       }
 
       <!-- abre el menú en móvil -->
-      <button class="menu-btn" (click)="alternarMenu()" aria-label="Menú">
-        {{ menuAbierto() ? '✕' : '☰' }}
+      <button
+        class="menu-btn"
+        (click)="alternarMenu()"
+        [attr.aria-label]="menuAbierto() ? 'Cerrar menú' : 'Abrir menú'"
+        [attr.aria-expanded]="menuAbierto()"
+      >
+        @if (menuAbierto()) {
+          <svg lucideX></svg>
+        } @else {
+          <svg lucideMenu></svg>
+        }
       </button>
     </div>
   </div>

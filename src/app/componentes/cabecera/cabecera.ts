@@ -1,5 +1,15 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import {
+  LucideChevronDown,
+  LucideFileText,
+  LucideLayers,
+  LucideMenu,
+  LucideMoon,
+  LucideSun,
+  LucideVideo,
+  LucideX,
+} from '@lucide/angular';
 import { TemaService } from '../../services/tema.service';
 import { AuthService } from '../../services/auth.service';
 import { SincronizarService } from '../../services/sincronizar.service';
@@ -9,7 +19,20 @@ import { Gorro } from '../navidad/gorro';
 
 @Component({
   selector: 'app-cabecera',
-  imports: [RouterLink, RouterLinkActive, Guirnalda, Gorro],
+  imports: [
+    RouterLink,
+    RouterLinkActive,
+    Guirnalda,
+    Gorro,
+    LucideChevronDown,
+    LucideVideo,
+    LucideFileText,
+    LucideLayers,
+    LucideMoon,
+    LucideSun,
+    LucideMenu,
+    LucideX,
+  ],
   templateUrl: './cabecera.html',
   styleUrl: './cabecera.css',
 })
