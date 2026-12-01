@@ -47,7 +47,8 @@ export class Login implements OnDestroy {
       // Nos traemos su progreso antes de enseñarle los tests, para que las
       // notas y los bloques ya salgan con sus datos aunque venga de otro movil
       await this.sincronizar.alEntrar();
-      this.router.navigate(['/tests']);
+      // Como en la portada: el boton no suelta el "Entrando…" hasta que carga
+      await this.router.navigate(['/tests']);
     } catch (fallo) {
       this.error = (fallo as ErrorAuth).message;
     } finally {
