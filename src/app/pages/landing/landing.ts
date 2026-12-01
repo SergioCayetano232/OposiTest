@@ -1,12 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import {
-  LucideArrowRight,
-  LucideFolderGit2,
-  LucideGift,
-  LucideKeyRound,
-  LucideMonitor,
-  LucideServer,
-} from '@lucide/angular';
+import { LucideArrowRight, LucideFolderGit2, LucideGift, LucideKeyRound } from '@lucide/angular';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService, ErrorAuth } from '../../services/auth.service';
 import { SincronizarService } from '../../services/sincronizar.service';
@@ -21,8 +14,6 @@ import { Arbol } from '../../componentes/navidad/arbol';
     Arbol,
     LucideGift,
     LucideArrowRight,
-    LucideMonitor,
-    LucideServer,
     LucideFolderGit2,
     LucideKeyRound,
   ],

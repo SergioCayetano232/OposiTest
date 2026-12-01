@@ -190,44 +190,13 @@ h3 {
 .recursos {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  gap: 24px 56px;
 }
-.rec {
-  background: var(--superficie);
-  border: 1px solid var(--borde);
-  border-radius: var(--radio-l);
-  padding: 30px;
-  box-shadow: var(--sombra);
-}
-.top-ic {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-.top-ic .em {
-  color: var(--marca);
-}
-.top-ic h3 {
+.recursos h3 {
   font-size: 1.3rem;
+  margin-bottom: 10px;
 }
-.chip {
-  display: inline-block;
-  padding: 3px 12px;
-  border-radius: var(--radio-pastilla);
-  font-size: 0.75rem;
-  font-weight: 700;
-  margin-bottom: 14px;
-}
-.chip.marca {
-  background: var(--marca-suave);
-  color: var(--marca);
-}
-.chip.acento {
-  background: var(--acento);
-  color: var(--sobre-acento);
-}
-.rec p {
+.recursos p {
   color: var(--texto-suave);
 }
 
