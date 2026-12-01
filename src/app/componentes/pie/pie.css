@@ -41,7 +41,8 @@
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--texto-tenue);
+  /* el tenue se queda en 3,6 sobre la superficie: en el pie va el suave */
+  color: var(--texto-suave);
   margin-bottom: 12px;
 }
 .contenido.con-sesion {
@@ -81,7 +82,7 @@
   gap: 16px;
   flex-wrap: wrap;
   font-size: 0.8rem;
-  color: var(--texto-tenue);
+  color: var(--texto-suave);
 }
 
 @media (max-width: 680px) {
