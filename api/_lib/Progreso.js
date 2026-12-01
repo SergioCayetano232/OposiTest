@@ -6,7 +6,7 @@ const mongoose = require('mongoose');
 // Un test corregido. Coincide con el modelo Intento del Angular.
 const esquemaIntento = new mongoose.Schema(
   {
-    // que bloque era: 'convenio-ia', 'igualdad', 'simulacro'...
+    // que bloque era: 'convenio-propias', 'igualdad', 'simulacro'...
     tema: { type: String, required: true },
     fecha: { type: String, required: true },
     aciertos: { type: Number, required: true },
@@ -31,7 +31,7 @@ const esquemaProgreso = new mongoose.Schema({
   // Historial de tests, del mas antiguo al mas nuevo
   intentos: { type: [esquemaIntento], default: [] },
 
-  // Preguntas ya vistas por bloque: { 'convenio-ia': [14, 15], ... }
+  // Preguntas ya vistas por bloque: { 'convenio-propias': [14, 15], ... }
   // Map en vez de objeto suelto porque las claves son dinamicas.
   vistas: { type: Map, of: [Number], default: {} },
 
