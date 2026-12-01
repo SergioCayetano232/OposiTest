@@ -87,86 +87,78 @@
       <h2>Lo que hay dentro</h2>
       <p>Seis apartados para el alumno y un panel para el profesor.</p>
     </div>
-    <div class="servicios">
-      <article class="ficha revela">
-        <div class="ic"><svg lucideListChecks class="ico-l"></svg></div>
-        <h3>Tests y simulacros</h3>
-        <ul>
-          <li>Tests por tema que no repiten preguntas</li>
-          <li>Simulacros con reloj y penalización</li>
-          <li>Repaso de las falladas con explicación</li>
-        </ul>
+    <div class="pantallas">
+      <article class="pantalla">
+        <div class="pantalla-txt">
+          <h3>Tests y simulacros</h3>
+          <p>
+            Los tests van por tema y no repiten preguntas. Cada intento baraja las preguntas y las
+            opciones, y los simulacros llevan reloj y puntúan como el examen: acierto +1, fallo −⅓
+            y en blanco ni suma ni resta.
+          </p>
+        </div>
+        <img
+          class="captura"
+          [src]="captura('simulacro')"
+          width="1400"
+          height="984"
+          alt="Un simulacro a medias, en la pregunta 24 de 50, con el reloj en marcha"
+          loading="lazy"
+        />
       </article>
-      <article class="ficha revela">
-        <div class="ic"><svg lucideFileText class="ico-l"></svg></div>
-        <h3>Apuntes en PDF</h3>
-        <ul>
-          <li>Ordenados por tema</li>
-          <li>Se descargan con una <b>marca de agua</b> con el nombre de quien los baja</li>
-        </ul>
+      <article class="pantalla">
+        <div class="pantalla-txt">
+          <h3>Repaso de las falladas</h3>
+          <p>
+            Al terminar sale la nota y puedes repasar las que has fallado, cada una con su
+            explicación.
+          </p>
+        </div>
+        <img
+          class="captura"
+          [src]="captura('resultado')"
+          width="1400"
+          height="984"
+          alt="El resultado de un test de diez preguntas, un 6,33, con el repaso de las falladas abierto"
+          loading="lazy"
+        />
       </article>
-      <article class="ficha revela">
-        <div class="ic"><svg lucideVideo class="ico-l"></svg></div>
-        <h3>Clases grabadas</h3>
-        <ul>
-          <li>Enlaces a YouTube, ordenados por clase y por partes</li>
-          <li>Con su fecha y su duración</li>
-        </ul>
+      <article class="pantalla">
+        <div class="pantalla-txt">
+          <h3>Flashcards en grupo</h3>
+          <p>Las escriben los alumnos y las revisa el profesor. Tienen votos y repaso espaciado.</p>
+        </div>
+        <img
+          class="captura"
+          [src]="captura('flashcards')"
+          width="1400"
+          height="984"
+          alt="Las flashcards del grupo, cada una con su tema, si la ha verificado el profesor y sus votos"
+          loading="lazy"
+        />
       </article>
-      <article class="ficha revela">
-        <div class="ic"><svg lucideMessagesSquare class="ico-l"></svg></div>
-        <h3>Dudas comunes</h3>
-        <ul>
-          <li>Las preguntas que más se repiten, con su respuesta</li>
-          <li>Filtradas por tema, para encontrar la tuya rápido</li>
-        </ul>
-      </article>
-      <article class="ficha revela">
-        <div class="ic"><svg lucideLayers class="ico-l"></svg></div>
-        <h3>Flashcards en grupo</h3>
-        <ul>
-          <li>Las escriben los alumnos y las revisa el profesor</li>
-          <li>Con votos y <b>repaso espaciado</b></li>
-        </ul>
-      </article>
-      <article class="ficha revela">
-        <div class="ic"><svg lucideWrench class="ico-l"></svg></div>
-        <h3>Panel de administración</h3>
-        <ul>
-          <li>Cuentas de alumnos</li>
-          <li>Clases, apuntes, dudas y revisión de flashcards</li>
-        </ul>
+      <article class="pantalla">
+        <div class="pantalla-txt">
+          <h3>Panel del profesor</h3>
+          <p>
+            Desde aquí se llevan las cuentas de los alumnos, las clases, los apuntes, las dudas y
+            la revisión de las flashcards.
+          </p>
+        </div>
+        <img
+          class="captura"
+          [src]="captura('panel')"
+          width="1400"
+          height="984"
+          alt="El panel del profesor, con el alta de alumnos y las dos cuentas de prueba"
+          loading="lazy"
+        />
       </article>
     </div>
-  </div>
-</section>
-
-<section class="bloque tests" id="tests">
-  <div class="env">
-    <div class="caja revela">
-      <div class="lado-txt">
-        <span class="eyebrow">Módulo de tests</span>
-        <h2>La nota sale como en el examen</h2>
-        <p>
-          Cada intento baraja las preguntas y las opciones. Y puntúa igual que el examen:
-          acierto +1, fallo −⅓, y en blanco ni suma ni resta.
-        </p>
-        <div class="stats">
-          <div><b class="cifra">+2.100</b><span>Preguntas</span></div>
-          <div><b>∞</b><span>Tests</span></div>
-          <div><b class="cifra">−⅓</b><span>Por fallo</span></div>
-        </div>
-        <a class="btn solido con-brillo" routerLink="/tests">Entrar a los tests <svg lucideArrowRight class="ico-s en-linea"></svg></a>
-      </div>
-      <div class="demo flota">
-        <div class="q">
-          <p>En un test con penalización, ¿cuánto suma una pregunta en blanco?</p>
-          <div class="op"><span class="k">A</span> −⅓ de punto</div>
-          <div class="op ok"><span class="k">B</span> Nada: ni suma ni resta</div>
-          <div class="op"><span class="k">C</span> Medio punto</div>
-        </div>
-      </div>
-    </div>
+    <p class="ademas">
+      Además hay apuntes en PDF, que se descargan con una marca de agua con el nombre de quien los
+      baja, clases grabadas y dudas comunes.
+    </p>
   </div>
 </section>
 
