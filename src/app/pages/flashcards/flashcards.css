@@ -81,7 +81,7 @@ textarea:focus {
 }
 .contador {
   align-self: flex-end;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 400;
   color: var(--texto-tenue);
   font-variant-numeric: tabular-nums;
@@ -230,7 +230,7 @@ textarea:focus {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
 }
 .categoria,
 .estado {
@@ -290,9 +290,9 @@ textarea:focus {
   -webkit-backface-visibility: hidden;
   text-align: center;
 }
-/* el frente es papel punteado, el dorso va en tinta */
+/* el frente es papel punteado, el dorso va en tinta. El frente va sin fondo
+   propio: con el suyo parecia una tarjeta metida dentro de otra */
 .cara.frente {
-  background-color: var(--superficie-suave);
   background-image: radial-gradient(var(--fondo-punto) 1.1px, transparent 1.2px);
   background-size: 16px 16px;
 }
@@ -313,7 +313,7 @@ textarea:focus {
   font-weight: 600;
 }
 .cara small {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   opacity: 0.65;
 }
 
