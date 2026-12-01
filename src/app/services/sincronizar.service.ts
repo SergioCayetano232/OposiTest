@@ -1,4 +1,5 @@
 import { Injectable, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { AuthService } from './auth.service';
 import { EstadisticasService } from './estadisticas.service';
 import { PreguntasService } from './preguntas.service';
@@ -12,6 +13,7 @@ export class SincronizarService {
   private estadisticas = inject(EstadisticasService);
   private preguntas = inject(PreguntasService);
   private auth = inject(AuthService);
+  private router = inject(Router);
 
   // Al entrar: baja lo que el alumno tenga guardado y lo mezcla con lo de
   // este navegador. Si falla, se sigue con lo local y ya se subira luego.
@@ -30,8 +32,12 @@ export class SincronizarService {
     this.preguntas.limpiarVistas();
   }
 
-  // El boton de Salir, que esta en la cabecera y en el pie
-  salir(): void {
+  // El boton de Salir, que esta en la cabecera y en el pie. Primero se va a la
+  // portada: si hay un test a medias y decide quedarse, la sesion sigue abierta.
+  // Ya en la portada no hay que navegar (el router lo daria por fallido).
+  async salir(): Promise<void> {
+    const enPortada = this.router.url === '/';
+    if (!enPortada && !(await this.router.navigate(['/']))) return;
     this.alSalir();
     this.auth.cerrarSesion();
   }

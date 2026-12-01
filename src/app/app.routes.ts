@@ -9,6 +9,7 @@ import { Dudas } from './pages/dudas/dudas';
 import { Flashcards } from './pages/flashcards/flashcards';
 import { Admin } from './pages/admin/admin';
 import { exigirAdmin, exigirSesion } from './services/acceso.guard';
+import { avisarAlSalir } from './services/salida.guard';
 
 export const routes: Routes = [
   // portada de la demo: siempre abierta
@@ -16,8 +17,19 @@ export const routes: Routes = [
 
   // los tests y simulacros piden sesion
   { path: 'tests', component: Inicio, canActivate: [exigirSesion] },
-  { path: 'test/:tema/:fuente', component: Test, canActivate: [exigirSesion] },
-  { path: 'test/:tema', component: Test, canActivate: [exigirSesion] },
+  // salir de un test a medias pide confirmarlo
+  {
+    path: 'test/:tema/:fuente',
+    component: Test,
+    canActivate: [exigirSesion],
+    canDeactivate: [avisarAlSalir],
+  },
+  {
+    path: 'test/:tema',
+    component: Test,
+    canActivate: [exigirSesion],
+    canDeactivate: [avisarAlSalir],
+  },
 
   // panel para las cuentas, las clases, los apuntes y las dudas: solo para el rol admin
   { path: 'admin', component: Admin, canActivate: [exigirAdmin] },

@@ -1,5 +1,12 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, OnDestroy, inject } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  OnDestroy,
+  inject,
+  viewChild,
+} from '@angular/core';
 import {
   LucideArrowLeft,
   LucideCheck,
@@ -16,6 +23,7 @@ import { Pregunta } from '../../models/pregunta';
 import { formatearNota } from '../../models/intento';
 import { Fuente, PreguntasService } from '../../services/preguntas.service';
 import { EstadisticasService } from '../../services/estadisticas.service';
+import { ConAvisoAlSalir, testAMedias } from '../../services/salida.guard';
 import { CONSTITUCION } from '../../data/constitucion';
 import { TEXTOS_LECTURA } from '../../data/textos-lectura';
 import { TEMAS_DUDA } from '../../models/duda';
@@ -53,7 +61,7 @@ export interface RepasoPregunta {
   templateUrl: './test.html',
   styleUrl: './test.css',
 })
-export class Test implements OnDestroy {
+export class Test implements OnDestroy, ConAvisoAlSalir {
   readonly formatearNota = formatearNota;
   private ruta = inject(ActivatedRoute);
   private preguntasService = inject(PreguntasService);
@@ -238,6 +246,28 @@ export class Test implements OnDestroy {
 
   get respondidas(): number {
     return this.respuestas.filter((r) => r !== null).length;
+  }
+
+  // El guard de la ruta espera a lo que se conteste en el aviso
+  private avisoSalida = viewChild<ElementRef<HTMLDialogElement>>('avisoSalida');
+  private responderAviso: ((salir: boolean) => void) | null = null;
+
+  confirmarSalida(): boolean | Promise<boolean> {
+    if (!testAMedias(this)) return true;
+    this.avisoSalida()?.nativeElement.showModal();
+    return new Promise((resolve) => (this.responderAviso = resolve));
+  }
+
+  cerrarAviso(salir: boolean) {
+    this.avisoSalida()?.nativeElement.close();
+    this.responderAviso?.(salir);
+    this.responderAviso = null;
+  }
+
+  // Recargar o cerrar la pestaña no pasa por el router: ahi solo vale el aviso del navegador
+  @HostListener('window:beforeunload', ['$event'])
+  alCerrarPestana(evento: BeforeUnloadEvent) {
+    if (testAMedias(this)) evento.preventDefault();
   }
 
   seleccionar(opcion: number) {

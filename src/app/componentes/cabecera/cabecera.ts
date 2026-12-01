@@ -110,8 +110,7 @@ export class Cabecera {
   }
 
   salir() {
-    this.sincronizar.salir();
     this.cerrarMenu();
-    this.router.navigate(['/']);
+    this.sincronizar.salir();
   }
 }

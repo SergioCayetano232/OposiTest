@@ -573,6 +573,32 @@
   border-radius: var(--radio-l);
 }
 
+/* Aviso al salir con el test a medias. Los botones son los del resultado */
+.aviso-salida {
+  margin: auto;
+  width: min(440px, calc(100% - 32px));
+  padding: 28px 26px 24px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-l);
+  background: var(--superficie);
+  color: var(--texto);
+  box-shadow: var(--sombra-alta);
+  text-align: center;
+}
+.aviso-salida[open] {
+  animation: brotar 0.2s var(--curva) backwards;
+}
+.aviso-salida::backdrop {
+  background: color-mix(in srgb, var(--marca-hondo) 45%, transparent);
+}
+.aviso-salida h2 {
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+}
+.aviso-salida p {
+  color: var(--texto-suave);
+}
+
 @media (max-width: 560px) {
   .selector,
   .pregunta,

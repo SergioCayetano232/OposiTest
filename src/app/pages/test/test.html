@@ -267,6 +267,24 @@
   </section>
 }
 
+<!-- Aviso al salir con respuestas sin corregir. Con Escape cuenta como seguir -->
+<dialog
+  #avisoSalida
+  class="aviso-salida"
+  aria-labelledby="titulo-aviso-salida"
+  (close)="cerrarAviso(false)"
+>
+  <h2 id="titulo-aviso-salida">¿Salir del test?</h2>
+  <p>
+    Has respondido {{ respondidas }} de {{ preguntas.length }} preguntas. Si sales ahora se
+    pierden tus respuestas y el intento no cuenta.
+  </p>
+  <div class="acciones">
+    <button type="button" class="secundario" (click)="cerrarAviso(true)">Salir sin corregir</button>
+    <button type="button" autofocus (click)="cerrarAviso(false)">Seguir con el test</button>
+  </div>
+</dialog>
+
 <!-- Lo de dentro de la cabecera del repaso. Va con span porque puede ir dentro de un boton -->
 <ng-template #cabeceraRepaso let-item>
   <span class="titulo-repaso">
