@@ -9,7 +9,7 @@
   }
 
   @if (cargando()) {
-    <p class="vacio">Cargando las clases...</p>
+    <p class="vacio">Cargando las clases…</p>
   } @else if (agrupadas().length) {
     <ul class="lista">
       @for (grupo of agrupadas(); track grupo.numero) {

@@ -32,13 +32,13 @@
         } @else {
           <button class="btn solido con-brillo" (click)="entrarDemo('alumno')" [disabled]="entrando()">
             @if (entrando() === 'alumno') {
-              Entrando...
+              Entrando…
             } @else {
               Entrar como alumno <svg lucideArrowRight class="ico-s en-linea"></svg>
             }
           </button>
           <button class="btn linea" (click)="entrarDemo('admin')" [disabled]="entrando()">
-            {{ entrando() === 'admin' ? 'Entrando...' : 'Entrar como admin' }}
+            {{ entrando() === 'admin' ? 'Entrando…' : 'Entrar como admin' }}
           </button>
         }
       </div>

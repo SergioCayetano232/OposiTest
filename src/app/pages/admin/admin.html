@@ -156,7 +156,7 @@
       </div>
 
       <button class="btn-principal" type="submit" [disabled]="creando || !email || !password">
-        {{ creando ? 'Creando...' : 'Crear cuenta' }}
+        {{ creando ? 'Creando…' : 'Crear cuenta' }}
       </button>
     </form>
   </section>
@@ -165,7 +165,7 @@
     <h2>Cuentas <span class="total">{{ alumnos().length }}</span></h2>
 
     @if (cargando()) {
-      <p class="vacio">Cargando cuentas...</p>
+      <p class="vacio">Cargando cuentas…</p>
     } @else if (alumnos().length === 0) {
       <p class="vacio">Todavía no hay ninguna cuenta creada.</p>
     } @else {

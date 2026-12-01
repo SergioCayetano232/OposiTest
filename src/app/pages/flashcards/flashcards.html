@@ -90,7 +90,7 @@
     </label>
 
     <button type="submit" class="publicar" [disabled]="!puedePublicar()">
-      {{ publicando() ? 'Publicando...' : 'Publicar' }}
+      {{ publicando() ? 'Publicando…' : 'Publicar' }}
     </button>
   </form>
 
@@ -146,7 +146,7 @@
   </div>
 
   @if (cargando()) {
-    <p class="vacio">Cargando las flashcards...</p>
+    <p class="vacio">Cargando las flashcards…</p>
   } @else {
     <section class="rejilla">
       @for (t of visibles(); track t._id) {

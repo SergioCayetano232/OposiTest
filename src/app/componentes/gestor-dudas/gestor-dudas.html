@@ -52,7 +52,7 @@
 
     <div class="botones">
       <button type="submit" [disabled]="guardando">
-        {{ guardando ? 'Guardando...' : editando() ? 'Guardar cambios' : 'Publicar duda' }}
+        {{ guardando ? 'Guardando…' : editando() ? 'Guardar cambios' : 'Publicar duda' }}
       </button>
 
       @if (editando()) {
@@ -66,7 +66,7 @@
   <h2>Dudas publicadas <span class="total">{{ dudas().length }}</span></h2>
 
   @if (cargando()) {
-    <p class="vacio">Cargando las dudas...</p>
+    <p class="vacio">Cargando las dudas…</p>
   } @else if (dudas().length === 0) {
     <p class="vacio">Todavía no hay ninguna duda. Añade la primera con el formulario de arriba.</p>
   } @else {
