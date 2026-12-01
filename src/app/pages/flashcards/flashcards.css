@@ -397,6 +397,8 @@ textarea:focus {
   padding: 16px;
   background: color-mix(in srgb, var(--marca-hondo) 82%, #000);
   overflow-y: auto;
+  /* al llegar al final del dialogo, la rueda no sigue moviendo la pagina de detras */
+  overscroll-behavior: contain;
 }
 .carrusel {
   width: min(900px, 100%);
