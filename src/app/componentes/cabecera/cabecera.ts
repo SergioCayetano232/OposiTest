@@ -1,5 +1,15 @@
-import { Component, inject, signal } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import {
+  Component,
+  ElementRef,
+  HostListener,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { filter, map } from 'rxjs';
 import {
   LucideChevronDown,
   LucideFileText,
@@ -43,6 +53,18 @@ export class Cabecera {
   private router = inject(Router);
   navidad = NAVIDAD;
 
+  // routerLinkActive no sirve aqui: "Material" no tiene ruta propia, y dentro
+  // de un test la ruta es /test/..., no /tests
+  private ruta = toSignal(
+    this.router.events.pipe(
+      filter((evento) => evento instanceof NavigationEnd),
+      map(() => this.router.url),
+    ),
+    { initialValue: this.router.url },
+  );
+  enMaterial = computed(() => /^\/(clases|apuntes|flashcards-grupales)\b/.test(this.ruta()));
+  enTests = computed(() => /^\/tests?(\/|\?|$)/.test(this.ruta()));
+
   menuAbierto = signal(false);
 
   // El aviso de la chapa "demo". En 'auto' sale al pasar el raton o al llegar
@@ -55,6 +77,24 @@ export class Cabecera {
 
   // El de "Material", que agrupa las clases, los apuntes y las flashcards
   materialAbierto = signal(false);
+  private conSubmenu = viewChild<ElementRef<HTMLElement>>('conSubmenu');
+  private botonMaterial = viewChild<ElementRef<HTMLButtonElement>>('botonMaterial');
+
+  @HostListener('document:click', ['$event'])
+  alPulsarFuera(evento: MouseEvent) {
+    if (!this.materialAbierto()) return;
+    if (!this.conSubmenu()?.nativeElement.contains(evento.target as Node)) {
+      this.materialAbierto.set(false);
+    }
+  }
+
+  // Con Escape el foco vuelve a "Material", para no perderse por la pagina
+  @HostListener('document:keydown.escape')
+  alPulsarEscape() {
+    if (!this.materialAbierto()) return;
+    this.materialAbierto.set(false);
+    this.botonMaterial()?.nativeElement.focus();
+  }
 
   alternarMenu() {
     this.menuAbierto.update((abierto) => !abierto);
@@ -70,10 +110,7 @@ export class Cabecera {
   }
 
   salir() {
-    // El progreso queda en el servidor; de este equipo lo borramos
-    this.sincronizar.alSalir();
-    this.auth.cerrarSesion();
     this.cerrarMenu();
-    this.router.navigate(['/']);
+    this.sincronizar.salir();
   }
 }

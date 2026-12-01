@@ -74,8 +74,11 @@
   margin-top: 16px;
 }
 
-.accesos button {
+/* son enlaces, pero con la altura que tenian de botones */
+.accesos a {
   flex: 1;
+  text-decoration: none;
+  line-height: normal;
   padding: 10px 12px;
   border: none;
   border-radius: var(--radio-pastilla);
@@ -107,10 +110,10 @@
   color: var(--fondo);
   box-shadow: 0 3px 0 color-mix(in srgb, var(--texto) 60%, #000);
 }
-.accesos button:not(:disabled):hover {
+.accesos a[href]:hover {
   filter: brightness(1.06);
 }
-.accesos button:not(:disabled):active {
+.accesos a[href]:active {
   translate: 0 3px;
   box-shadow: none;
 }
@@ -123,7 +126,7 @@
   padding: 1px 8px;
 }
 
-button:disabled {
+.accesos a[aria-disabled='true'] {
   background: var(--superficie-suave);
   color: var(--texto-tenue);
   box-shadow: none;
@@ -203,6 +206,16 @@ button:disabled {
   color: var(--marca);
   background: var(--marca-suave);
 }
+/* esperando el segundo toque: en rojo y con texto, que se vea que borra */
+.progreso .reiniciar.confirmando {
+  color: var(--error);
+  background: var(--error-fondo);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
 
 .en-preparacion {
   margin-top: 18px;
@@ -226,6 +239,7 @@ button:disabled {
   position: relative;
   background: var(--marca-boton);
   color: var(--sobre-marca);
+  --foco: var(--acento);
   border-radius: var(--radio-l);
   padding: 22px 24px;
   display: flex;
@@ -239,6 +253,7 @@ button:disabled {
 .tarjeta-simulacro.examen {
   background: var(--acento);
   color: var(--sobre-acento);
+  --foco: var(--sobre-acento);
 }
 
 .tarjeta-simulacro .icono {
@@ -279,8 +294,10 @@ button:disabled {
   opacity: 1;
 }
 
-.tarjeta-simulacro button {
+.tarjeta-simulacro > a {
   padding: 12px 26px;
+  text-decoration: none;
+  line-height: normal;
   background: var(--acento);
   color: var(--sobre-acento);
   border: none;
@@ -292,16 +309,16 @@ button:disabled {
   cursor: pointer;
   transition: translate 0.1s ease, box-shadow 0.1s ease;
 }
-.tarjeta-simulacro.examen button {
+.tarjeta-simulacro.examen > a {
   background: var(--marca-boton);
   color: var(--sobre-marca);
   box-shadow: var(--sombra-tecla);
 }
-.tarjeta-simulacro button:not(:disabled):active {
+.tarjeta-simulacro > a[href]:active {
   translate: 0 3px;
   box-shadow: none;
 }
-.tarjeta-simulacro button:disabled {
+.tarjeta-simulacro > a[aria-disabled='true'] {
   background: rgba(255, 255, 255, 0.2);
   color: inherit;
   box-shadow: none;
@@ -333,6 +350,9 @@ button:disabled {
   background: var(--nieve);
   box-shadow: 0 0 0 1px var(--borde);
   pointer-events: none;
+}
+.temas.navidad .tarjeta-tema::before {
+  background: var(--nieve-tarjeta);
 }
 
 /* Los simulacros llevan una tira de luces de colores por abajo */

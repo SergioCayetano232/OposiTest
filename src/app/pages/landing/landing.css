@@ -17,9 +17,7 @@ h3 {
 .eyebrow {
   display: inline-block;
   font-family: var(--fuente-titulo);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: 0.72rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--marca);
 }
@@ -195,6 +193,7 @@ h3 {
   position: relative;
   background: var(--marca-boton);
   color: var(--sobre-marca);
+  --foco: var(--acento);
 }
 .alerta .env {
   display: flex;
@@ -430,6 +429,7 @@ h3 {
   border-radius: var(--radio-l);
   background: var(--marca-hondo);
   color: #fff;
+  --foco: var(--acento);
 }
 .contacto .env {
   display: grid;

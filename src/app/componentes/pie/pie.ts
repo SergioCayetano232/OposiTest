@@ -1,7 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LucideBell } from '@lucide/angular';
 import { NAVIDAD } from '../../config/navidad';
+import { AuthService } from '../../services/auth.service';
+import { SincronizarService } from '../../services/sincronizar.service';
 import { Arbol } from '../navidad/arbol';
 import { Muneco } from '../navidad/muneco';
 
@@ -12,6 +14,12 @@ import { Muneco } from '../navidad/muneco';
   styleUrl: './pie.css',
 })
 export class Pie {
+  auth = inject(AuthService);
+  private sincronizar = inject(SincronizarService);
   anio = new Date().getFullYear();
   navidad = NAVIDAD;
+
+  salir() {
+    this.sincronizar.salir();
+  }
 }

@@ -168,7 +168,7 @@
       @if (!esSimulacro) {
         <button class="secundario" (click)="elegirOtraCantidad()">Elegir otra cantidad</button>
       }
-      <a routerLink="/" class="enlace-inicio">Volver al inicio</a>
+      <a routerLink="/tests" class="enlace-inicio">Volver a los tests</a>
     </div>
   </section>
 
@@ -208,31 +208,22 @@
 
     @for (item of repasoFiltrado; track item.pregunta.id) {
       <article class="tarjeta-repaso" [class]="item.estado">
-        <!-- Cabecera: en las acertadas se puede pulsar para desplegar -->
-        <div
-          class="cabecera-repaso"
-          [class.pulsable]="item.estado === 'acierto'"
-          (click)="alternarDetalle(item)"
-        >
-          <div class="titulo-repaso">
-            <span class="numero">{{ item.numero }}</span>
-            <p class="enunciado">{{ item.pregunta.enunciado }}</p>
+        <!-- Cabecera: las acertadas salen plegadas y se despliegan con un boton;
+             las falladas y en blanco ya vienen abiertas -->
+        @if (item.estado === 'acierto') {
+          <button
+            type="button"
+            class="cabecera-repaso pulsable"
+            [attr.aria-expanded]="estaDesplegada(item)"
+            (click)="alternarDetalle(item)"
+          >
+            <ng-container *ngTemplateOutlet="cabeceraRepaso; context: { $implicit: item }" />
+          </button>
+        } @else {
+          <div class="cabecera-repaso">
+            <ng-container *ngTemplateOutlet="cabeceraRepaso; context: { $implicit: item }" />
           </div>
-
-          <div class="marca-estado">
-            <span class="estado {{ item.estado }}">
-              @switch (item.estado) {
-                @case ('acierto') { <svg lucideCheck class="ico-s en-linea"></svg> }
-                @case ('fallo') { <svg lucideX class="ico-s en-linea"></svg> }
-                @default { <svg lucideMinus class="ico-s en-linea"></svg> }
-              }
-              {{ etiquetaEstado(item.estado) }}
-            </span>
-            @if (item.estado === 'acierto') {
-              <svg lucideChevronDown class="flecha ico-s" [class.abierta]="estaDesplegada(item)"></svg>
-            }
-          </div>
-        </div>
+        }
 
         @if (estaDesplegada(item)) {
           <div class="opciones-repaso">
@@ -275,3 +266,43 @@
     }
   </section>
 }
+
+<!-- Aviso al salir con respuestas sin corregir. Con Escape cuenta como seguir -->
+<dialog
+  #avisoSalida
+  class="aviso-salida"
+  aria-labelledby="titulo-aviso-salida"
+  (close)="cerrarAviso(false)"
+>
+  <h2 id="titulo-aviso-salida">¿Salir del test?</h2>
+  <p>
+    Has respondido {{ respondidas }} de {{ preguntas.length }} preguntas. Si sales ahora se
+    pierden tus respuestas y el intento no cuenta.
+  </p>
+  <div class="acciones">
+    <button type="button" class="secundario" (click)="cerrarAviso(true)">Salir sin corregir</button>
+    <button type="button" autofocus (click)="cerrarAviso(false)">Seguir con el test</button>
+  </div>
+</dialog>
+
+<!-- Lo de dentro de la cabecera del repaso. Va con span porque puede ir dentro de un boton -->
+<ng-template #cabeceraRepaso let-item>
+  <span class="titulo-repaso">
+    <span class="numero">{{ item.numero }}</span>
+    <span class="enunciado">{{ item.pregunta.enunciado }}</span>
+  </span>
+
+  <span class="marca-estado">
+    <span class="estado {{ item.estado }}">
+      @switch (item.estado) {
+        @case ('acierto') { <svg lucideCheck class="ico-s en-linea"></svg> }
+        @case ('fallo') { <svg lucideX class="ico-s en-linea"></svg> }
+        @default { <svg lucideMinus class="ico-s en-linea"></svg> }
+      }
+      {{ etiquetaEstado(item.estado) }}
+    </span>
+    @if (item.estado === 'acierto') {
+      <svg lucideChevronDown class="flecha ico-s" [class.abierta]="estaDesplegada(item)"></svg>
+    }
+  </span>
+</ng-template>

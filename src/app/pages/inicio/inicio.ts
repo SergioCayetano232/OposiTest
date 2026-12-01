@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
@@ -22,6 +23,7 @@ import { PreguntasService, Fuente } from '../../services/preguntas.service';
 import { EstadisticasService } from '../../services/estadisticas.service';
 import { NAVIDAD } from '../../config/navidad';
 import { formatearNota } from '../../models/intento';
+import { DobleToque } from '../../models/doble-toque';
 
 export interface Tema {
   id: string;
@@ -34,6 +36,7 @@ export interface Tema {
   selector: 'app-inicio',
   imports: [
     RouterLink,
+    NgTemplateOutlet,
     LucideDynamicIcon,
     LucideScale,
     LucideShuffle,
@@ -122,7 +125,11 @@ export class Inicio {
     return this.numMixto() - this.preguntasService.sinVerTestMixto();
   }
 
-  reiniciar(clave: string) {
+  // Reiniciar borra lo visto, asi que el mismo boton pide un segundo toque
+  reinicio = new DobleToque();
+
+  pulsarReiniciar(clave: string) {
+    if (!this.reinicio.tocar(clave)) return;
     this.preguntasService.reiniciarVistas(clave);
     this.version.update((v) => v + 1);
   }

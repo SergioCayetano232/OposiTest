@@ -69,6 +69,8 @@
   --sombra-alta: 0 2px 0 rgba(7, 76, 68, 0.06), 0 22px 48px -18px rgba(7, 76, 68, 0.38);
   --sombra-tecla: 0 3px 0 var(--marca-hondo);
   --halo-foco: 0 0 0 4px rgba(11, 110, 99, 0.18);
+  /* el anillo del teclado; sobre fondos de tinta se cambia al limon */
+  --foco: var(--marca);
 
   /* letras */
   --fuente-titulo: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
@@ -88,6 +90,7 @@
 
   /* Navidad: la nieve acumulada y un mandarina para lo festivo */
   --nieve: #ffffff;
+  --nieve-tarjeta: #ffffff;
   --festivo: #ff7a59;
 }
 
@@ -130,6 +133,9 @@
   --halo-foco: 0 0 0 4px rgba(67, 205, 184, 0.22);
 
   --nieve: #dfeae7;
+  /* el gorrito de las tarjetas de tema, del color de la tarjeta: blanco
+     parecia una pestaña pegada */
+  --nieve-tarjeta: #121c19;
   --festivo: #ff8f70;
 }
 
@@ -161,16 +167,26 @@ h4 {
   line-height: 1.15;
 }
 
+/* Se ve donde esta el foco al ir con el teclado, y no al pulsar con el raton */
+:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+
 /* Trazo de subrayador por detras de una palabra */
 .subrayado {
   background: linear-gradient(
     100deg,
     transparent 2%,
-    var(--acento) 4%,
-    var(--acento) 96%,
+    var(--trazo, var(--acento)) 4%,
+    var(--trazo, var(--acento)) 96%,
     transparent 98%
   ) 0 88% / 100% 0.42em no-repeat;
   padding: 0 0.08em;
+}
+/* En oscuro la letra del titular es clara y sobre el limon no se leia: alli el trazo va apagado */
+:root[data-tema='oscuro'] h1 .subrayado {
+  --trazo: color-mix(in srgb, var(--acento) 40%, transparent);
 }
 
 /* El trazo va por CSS y no en cada icono, para que no se escape ninguno */

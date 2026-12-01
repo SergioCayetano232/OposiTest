@@ -1,4 +1,4 @@
-<footer class="pie">
+<footer class="pie" [class.navidad]="navidad">
   <!-- Navidad: nieve encima del pie, con un arbolito y un muñeco -->
   @if (navidad) {
     <svg class="nieve-pie" viewBox="0 0 1440 24" preserveAspectRatio="none" aria-hidden="true">
@@ -8,7 +8,7 @@
     <app-muneco class="muneco-pie" />
   }
 
-  <div class="contenido">
+  <div class="contenido" [class.con-sesion]="auth.haEntrado()">
     <div class="col marca-col">
       <div class="marca-f">
         <img src="logo.svg" alt="" />
@@ -23,8 +23,25 @@
       <h4>Navegación</h4>
       <a routerLink="/">Inicio</a>
       <a routerLink="/tests">Tests</a>
-      <a routerLink="/login">Acceder</a>
+      @if (auth.haEntrado()) {
+        <a routerLink="/dudas">Dudas</a>
+        @if (auth.esAdmin()) {
+          <a routerLink="/admin">Panel admin</a>
+        }
+        <button type="button" (click)="salir()">Salir</button>
+      } @else {
+        <a routerLink="/login">Acceder</a>
+      }
     </div>
+
+    @if (auth.haEntrado()) {
+      <div class="col">
+        <h4>Material</h4>
+        <a routerLink="/clases">Clases grabadas</a>
+        <a routerLink="/apuntes">Apuntes</a>
+        <a routerLink="/flashcards-grupales">Flashcards grupales</a>
+      </div>
+    }
   </div>
 
   <div class="aviso">
