@@ -33,8 +33,10 @@
   box-shadow: var(--sombra);
   display: grid;
   grid-template-columns: auto 1fr;
+  /* las tarjetas de una fila miden lo mismo: el sitio que sobra va antes del
+     progreso, asi las barras quedan a la misma altura en las dos columnas */
+  grid-template-rows: auto auto auto 1fr;
   column-gap: 14px;
-  align-content: start;
   transition: translate 0.25s var(--curva), box-shadow 0.25s var(--curva);
 }
 
@@ -64,6 +66,9 @@
 .accesos,
 .progreso {
   grid-column: 1 / -1;
+}
+.progreso {
+  align-self: end;
 }
 
 /* fila con los accesos: propias, oficiales y extras */
