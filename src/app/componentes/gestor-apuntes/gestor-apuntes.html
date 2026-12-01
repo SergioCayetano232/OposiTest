@@ -27,7 +27,7 @@
         <label for="tema">Temario</label>
         <select id="tema" name="tema" [(ngModel)]="tema" required>
           @for (t of temas; track t.id) {
-            <option [value]="t.id">{{ t.icono }} {{ t.nombre }}</option>
+            <option [value]="t.id">{{ t.nombre }}</option>
           }
         </select>
       </div>
@@ -82,7 +82,7 @@
     <ul class="lista">
       @for (apunte of apuntes(); track apunte._id) {
         <li class="apunte">
-          <span class="icono">{{ buscarTema(apunte.tema).icono }}</span>
+          <span class="icono"><svg [lucideIcon]="buscarTema(apunte.tema).icono"></svg></span>
 
           <span class="datos">
             <span class="titulo">{{ apunte.titulo }}</span>

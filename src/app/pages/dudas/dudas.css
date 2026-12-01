@@ -94,7 +94,7 @@
   height: 38px;
   border-radius: var(--radio-s);
   background: var(--marca-suave);
-  font-size: 1.1rem;
+  color: var(--marca);
 }
 
 .cuantas {

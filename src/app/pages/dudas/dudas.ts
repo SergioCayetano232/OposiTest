@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { DudasService } from '../../services/dudas.service';
 import { AuthService, ErrorAuth } from '../../services/auth.service';
 import { Duda, TemaDuda, TEMAS_DUDA, buscarTema } from '../../models/duda';
@@ -23,6 +24,7 @@ interface TrozoRespuesta {
  */
 @Component({
   selector: 'app-dudas',
+  imports: [LucideDynamicIcon],
   templateUrl: './dudas.html',
   styleUrl: './dudas.css',
 })

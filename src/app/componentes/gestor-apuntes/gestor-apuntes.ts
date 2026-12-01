@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { ApuntesService } from '../../services/apuntes.service';
 import { ErrorAuth } from '../../services/auth.service';
 import { Apunte } from '../../models/apunte';
@@ -13,7 +14,7 @@ import { TEMAS_DUDA, buscarTema } from '../../models/duda';
  */
 @Component({
   selector: 'app-gestor-apuntes',
-  imports: [FormsModule],
+  imports: [FormsModule, LucideDynamicIcon],
   templateUrl: './gestor-apuntes.html',
   styleUrls: ['../gestor.css', './gestor-apuntes.css'],
 })

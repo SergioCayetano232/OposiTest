@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { DudasService } from '../../services/dudas.service';
 import { ErrorAuth } from '../../services/auth.service';
 import { Duda, TEMAS_DUDA, buscarTema } from '../../models/duda';
@@ -12,7 +13,7 @@ import { Duda, TEMAS_DUDA, buscarTema } from '../../models/duda';
  */
 @Component({
   selector: 'app-gestor-dudas',
-  imports: [FormsModule],
+  imports: [FormsModule, LucideDynamicIcon],
   templateUrl: './gestor-dudas.html',
   styleUrls: ['../gestor.css', './gestor-dudas.css'],
 })

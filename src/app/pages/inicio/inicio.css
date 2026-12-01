@@ -48,7 +48,7 @@
   height: 46px;
   border-radius: var(--radio);
   background: var(--marca-suave);
-  font-size: 22px;
+  color: var(--marca);
   transition: rotate 0.3s var(--muelle);
 }
 
@@ -197,8 +197,8 @@ button:disabled {
   border: none;
   color: var(--texto-tenue);
   cursor: pointer;
-  font-size: 14px;
-  line-height: 1;
+  display: grid;
+  place-items: center;
   padding: 3px 5px;
   border-radius: var(--radio-s);
   flex: none;
@@ -255,7 +255,7 @@ button:disabled {
   grid-row: auto;
   width: 54px;
   height: 54px;
-  font-size: 28px;
+  color: inherit;
   background: rgba(255, 255, 255, 0.14);
 }
 .tarjeta-simulacro.examen .icono {
@@ -320,9 +320,8 @@ button:disabled {
 /* ---------- NAVIDAD (se quita en config/navidad.ts) ---------- */
 
 .cabecera .copo {
-  display: inline-block;
-  font-size: 0.6em;
-  vertical-align: 0.15em;
+  vertical-align: 0.1em;
+  color: var(--marca);
   animation: girar-copo 12s linear infinite;
 }
 @keyframes girar-copo {

@@ -18,7 +18,7 @@
     @for (grupo of agrupados(); track grupo.tema) {
       <section class="grupo">
         <h2>
-          <span class="icono">{{ grupo.icono }}</span>
+          <span class="icono"><svg [lucideIcon]="grupo.icono"></svg></span>
           {{ grupo.nombre }}
         </h2>
 

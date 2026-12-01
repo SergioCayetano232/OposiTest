@@ -1,5 +1,24 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import {
+  LucideBrain,
+  LucideCalculator,
+  LucideClipboardList,
+  LucideDynamicIcon,
+  LucideHandshake,
+  LucideHardHat,
+  LucideIcon,
+  LucideListOrdered,
+  LucidePenLine,
+  LucideRotateCcw,
+  LucideScale,
+  LucideScrollText,
+  LucideShieldCheck,
+  LucideShuffle,
+  LucideSnowflake,
+  LucideTarget,
+  LucideZap,
+} from '@lucide/angular';
 import { PreguntasService, Fuente } from '../../services/preguntas.service';
 import { EstadisticasService } from '../../services/estadisticas.service';
 import { NAVIDAD } from '../../config/navidad';
@@ -8,12 +27,23 @@ export interface Tema {
   id: string;
   nombre: string;
   descripcion: string;
-  icono: string;
+  icono: LucideIcon;
 }
 
 @Component({
   selector: 'app-inicio',
-  imports: [RouterLink],
+  imports: [
+    RouterLink,
+    LucideDynamicIcon,
+    LucideScale,
+    LucideShuffle,
+    LucideClipboardList,
+    LucideTarget,
+    LucideListOrdered,
+    LucideZap,
+    LucideRotateCcw,
+    LucideSnowflake,
+  ],
   templateUrl: './inicio.html',
   styleUrl: './inicio.css',
 })
@@ -29,12 +59,12 @@ export class Inicio {
   // Todos los bloques del temario. Los que no tienen preguntas se enseñan
   // abajo, en "Próximamente", en vez de salir con los contadores a cero.
   private todosLosTemas: Tema[] = [
-    { id: 'convenio', nombre: 'Convenio Colectivo', descripcion: 'XI Convenio Colectivo', icono: '📜' },
-    { id: 'prl', nombre: 'Prevención de Riesgos', descripcion: 'Manual de prevención de riesgos', icono: '🦺' },
-    { id: 'lengua', nombre: 'Lengua', descripcion: 'Gramática, ortografía y comprensión', icono: '✍️' },
-    { id: 'mates', nombre: 'Matemáticas', descripcion: 'Cálculo, problemas y razonamiento', icono: '🔢' },
-    { id: 'conducta', nombre: 'Código Ético de Conducta', descripcion: 'Código ético y normas de conducta', icono: '🤝' },
-    { id: 'compliance', nombre: 'Manual de Compliance', descripcion: 'Manual de cumplimiento normativo', icono: '🛡️' },
+    { id: 'convenio', nombre: 'Convenio Colectivo', descripcion: 'XI Convenio Colectivo', icono: LucideScrollText },
+    { id: 'prl', nombre: 'Prevención de Riesgos', descripcion: 'Manual de prevención de riesgos', icono: LucideHardHat },
+    { id: 'lengua', nombre: 'Lengua', descripcion: 'Gramática, ortografía y comprensión', icono: LucidePenLine },
+    { id: 'mates', nombre: 'Matemáticas', descripcion: 'Cálculo, problemas y razonamiento', icono: LucideCalculator },
+    { id: 'conducta', nombre: 'Código Ético de Conducta', descripcion: 'Código ético y normas de conducta', icono: LucideHandshake },
+    { id: 'compliance', nombre: 'Manual de Compliance', descripcion: 'Manual de cumplimiento normativo', icono: LucideShieldCheck },
   ];
 
   temas = this.todosLosTemas.filter((t) => this.preguntasService.contarPorTema(t.id) > 0);
@@ -42,7 +72,7 @@ export class Inicio {
   // Bloques que aún no tienen preguntas: se enseñan como "Próximamente".
   proximos: Tema[] = [
     ...this.todosLosTemas.filter((t) => this.preguntasService.contarPorTema(t.id) === 0),
-    { id: 'psicotecnicos', nombre: 'Psicotécnicos', descripcion: 'Razonamiento y aptitudes', icono: '🎲' },
+    { id: 'psicotecnicos', nombre: 'Psicotécnicos', descripcion: 'Razonamiento y aptitudes', icono: LucideBrain },
   ];
 
   // cuántas preguntas de Plan de Igualdad hay (bloque aparte)

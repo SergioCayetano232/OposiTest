@@ -19,7 +19,7 @@
       <select #tEstudio [value]="temaEstudio()" (change)="temaEstudio.set(tEstudio.value)">
         <option value="todos">Todas las categorías</option>
         @for (t of temas; track t.id) {
-          <option [value]="t.id">{{ t.icono }} {{ t.nombre }}</option>
+          <option [value]="t.id">{{ t.nombre }}</option>
         }
       </select>
     </label>
@@ -53,7 +53,7 @@
       <select #tema [value]="nuevoTema()" (change)="nuevoTema.set(tema.value)">
         <option value="">Elige una categoría</option>
         @for (t of temas; track t.id) {
-          <option [value]="t.id">{{ t.icono }} {{ t.nombre }}</option>
+          <option [value]="t.id">{{ t.nombre }}</option>
         }
       </select>
     </label>
@@ -100,7 +100,7 @@
       <select #fTema [value]="filtroTema()" (change)="filtroTema.set(fTema.value)">
         <option value="todos">Todas</option>
         @for (t of temas; track t.id) {
-          <option [value]="t.id">{{ t.icono }} {{ t.nombre }}</option>
+          <option [value]="t.id">{{ t.nombre }}</option>
         }
       </select>
     </label>
@@ -248,7 +248,7 @@
 <!-- Lo de dentro de una tarjeta: es igual en la lista, el carrusel y el estudio -->
 <ng-template #contenido let-t let-ampliada="ampliada" let-estudio="estudio">
   <div class="etiquetas">
-    <span class="categoria">{{ buscarTema(t.tema).icono }} {{ buscarTema(t.tema).nombre }}</span>
+    <span class="categoria con-icono"><svg [lucideIcon]="buscarTema(t.tema).icono" class="ico-s"></svg>{{ buscarTema(t.tema).nombre }}</span>
     @if (t.estado === 'verificada') {
       <span class="estado verificada">✓ Verificada por el profesor</span>
     } @else {

@@ -30,8 +30,9 @@
         </button>
 
         @for (t of temasConDudas(); track t.id) {
-          <button class="filtro" [class.activo]="filtro() === t.id" (click)="cambiarFiltro(t.id)">
-            {{ t.icono }} {{ t.nombre }}
+          <button class="filtro con-icono" [class.activo]="filtro() === t.id" (click)="cambiarFiltro(t.id)">
+            <svg [lucideIcon]="t.icono" class="ico-s"></svg>
+            {{ t.nombre }}
           </button>
         }
       </div>
@@ -40,7 +41,7 @@
     @for (grupo of grupos(); track grupo.tema.id) {
       <section class="grupo">
         <h2 class="titulo-grupo">
-          <span class="icono">{{ grupo.tema.icono }}</span>
+          <span class="icono"><svg [lucideIcon]="grupo.tema.icono"></svg></span>
           {{ grupo.tema.nombre }}
           <span class="cuantas">{{ grupo.dudas.length }}</span>
         </h2>

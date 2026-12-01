@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { LucideDynamicIcon, LucideIcon } from '@lucide/angular';
 import { ApuntesService } from '../../services/apuntes.service';
 import { ErrorAuth } from '../../services/auth.service';
 import { Apunte } from '../../models/apunte';
@@ -8,7 +9,7 @@ import { TEMAS_DUDA, buscarTema } from '../../models/duda';
 interface GrupoApuntes {
   tema: string;
   nombre: string;
-  icono: string;
+  icono: LucideIcon;
   apuntes: Apunte[];
 }
 
@@ -20,6 +21,7 @@ interface GrupoApuntes {
  */
 @Component({
   selector: 'app-apuntes',
+  imports: [LucideDynamicIcon],
   templateUrl: './apuntes.html',
   styleUrl: './apuntes.css',
 })
