@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, Injector, afterNextRender, inject, signal } from '@angular/core';
 import {
   LucideDices,
   LucideFileText,
@@ -10,7 +10,12 @@ import {
 import { FormsModule } from '@angular/forms';
 import { AdminService } from '../../services/admin.service';
 import { ErrorAuth } from '../../services/auth.service';
-import { Alumno } from '../../models/usuario';
+import {
+  Alumno,
+  ErroresAlumno,
+  generarPassword,
+  revisarCambiosAlumno,
+} from '../../models/usuario';
 import { GestorClases } from '../../componentes/gestor-clases/gestor-clases';
 import { GestorDudas } from '../../componentes/gestor-dudas/gestor-dudas';
 import { GestorApuntes } from '../../componentes/gestor-apuntes/gestor-apuntes';
@@ -72,19 +77,8 @@ export class Admin {
     }
   }
 
-  // Contraseña facil de leer y dictar, con letras y numeros. Sin la l ni la o,
-  // ni el 0 ni el 1, que se confunden entre si.
   generarPassword() {
-    const letras = 'abcdefghijkmnpqrstuvwxyz';
-    const numeros = '23456789';
-    let clave = '';
-    for (let i = 0; i < 6; i++) {
-      clave += letras[Math.floor(Math.random() * letras.length)];
-    }
-    for (let i = 0; i < 3; i++) {
-      clave += numeros[Math.floor(Math.random() * numeros.length)];
-    }
-    this.password = clave;
+    this.password = generarPassword();
   }
 
   async crear() {
@@ -113,55 +107,71 @@ export class Admin {
     }
   }
 
-  async cambiarPassword(alumno: Alumno) {
-    const nueva = prompt(`Nueva contraseña para ${alumno.email}:`);
-    if (!nueva) return;
+  // Edicion de una cuenta, en un formulario debajo de su fila. El nombre y el
+  // DNI salen en la marca de agua de sus apuntes; la contraseña vacia no se toca.
+  editando = signal<string | null>(null);
+  edicion = { nombre: '', dni: '', password: '' };
+  erroresEdicion = signal<ErroresAlumno>({});
+  errorEdicion = signal('');
+  guardandoEdicion = false;
 
-    this.error.set('');
-    this.aviso.set('');
-    try {
-      await this.adminService.cambiarPassword(alumno._id, nueva);
-      this.aviso.set(`Contraseña de ${alumno.email} cambiada a: ${nueva}`);
-    } catch (fallo) {
-      this.error.set((fallo as ErrorAuth).message);
-    }
+  empezarEdicion(alumno: Alumno) {
+    this.edicion = { nombre: alumno.nombre ?? '', dni: alumno.dni ?? '', password: '' };
+    this.erroresEdicion.set({});
+    this.errorEdicion.set('');
+    this.editando.set(alumno._id);
+    this.enfocar('editar-nombre');
   }
 
-  // Para poner o corregir el nombre. Es el que sale en la marca de agua de
-  // sus apuntes, asi que conviene que este completo.
-  async cambiarNombre(alumno: Alumno) {
-    const nuevo = prompt(`Nombre y apellidos de ${alumno.email}:`, alumno.nombre ?? '');
-    if (nuevo === null) return;
-
-    this.error.set('');
-    this.aviso.set('');
-    try {
-      const actualizado = await this.adminService.cambiarNombre(alumno._id, nuevo);
-      this.alumnos.update((lista) =>
-        lista.map((a) => (a._id === alumno._id ? actualizado : a))
-      );
-      this.aviso.set(`Nombre de ${alumno.email} guardado`);
-    } catch (fallo) {
-      this.error.set((fallo as ErrorAuth).message);
-    }
+  cancelarEdicion() {
+    const id = this.editando();
+    this.editando.set(null);
+    // el foco vuelve al boton que abrio el formulario
+    this.enfocar(`editar-${id}`);
   }
 
-  // Para ponerle el DNI a los alumnos que se dieron de alta antes de que
-  // existiera este campo. Solo cambia el DNI, lo demas se queda igual.
-  async cambiarDni(alumno: Alumno) {
-    const nuevo = prompt(`DNI tapado de ${alumno.email} (***12345X):`, alumno.dni ?? '');
-    if (nuevo === null) return;
+  // Se enfoca cuando Angular ya lo ha pintado: con un setTimeout llegaba antes
+  private injector = inject(Injector);
+  private enfocar(id: string) {
+    afterNextRender(() => document.getElementById(id)?.focus(), { injector: this.injector });
+  }
+
+  generarPasswordEdicion() {
+    this.edicion.password = generarPassword();
+  }
+
+  async guardarEdicion(alumno: Alumno) {
+    const { cambios, errores } = revisarCambiosAlumno(alumno, this.edicion);
+    this.erroresEdicion.set(errores);
+    this.errorEdicion.set('');
+
+    const conError = (['nombre', 'dni', 'password'] as const).find((campo) => errores[campo]);
+    if (conError) {
+      this.enfocar(`editar-${conError}`);
+      return;
+    }
+    if (!Object.keys(cambios).length) {
+      this.errorEdicion.set('No has cambiado nada.');
+      return;
+    }
 
     this.error.set('');
     this.aviso.set('');
+    this.guardandoEdicion = true;
     try {
-      const actualizado = await this.adminService.cambiarDni(alumno._id, nuevo);
-      this.alumnos.update((lista) =>
-        lista.map((a) => (a._id === alumno._id ? actualizado : a))
+      const actualizado = await this.adminService.editarAlumno(alumno._id, cambios);
+      this.alumnos.update((lista) => lista.map((a) => (a._id === alumno._id ? actualizado : a)));
+      // si cambia la contraseña va en el aviso, que es lo que hay que mandarle al alumno
+      this.aviso.set(
+        cambios.password
+          ? `Datos de ${alumno.email} guardados · contraseña: ${cambios.password}`
+          : `Datos de ${alumno.email} guardados`
       );
-      this.aviso.set(`DNI de ${alumno.email} guardado`);
+      this.cancelarEdicion();
     } catch (fallo) {
-      this.error.set((fallo as ErrorAuth).message);
+      this.errorEdicion.set((fallo as ErrorAuth).message);
+    } finally {
+      this.guardandoEdicion = false;
     }
   }
 

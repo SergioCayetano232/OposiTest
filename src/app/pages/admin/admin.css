@@ -165,6 +165,24 @@
   background: var(--error-fondo);
 }
 
+/* El formulario de editar se abre debajo de su fila, a todo lo ancho */
+.edicion {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--borde);
+}
+.edicion .error {
+  margin: 14px 0 0;
+}
+.campo input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+.error-campo {
+  font-size: 0.8rem;
+  color: var(--error);
+}
+
 @media (max-width: 720px) {
   .fila {
     grid-template-columns: 1fr;

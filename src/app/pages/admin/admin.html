@@ -174,11 +174,106 @@
             <!-- Las cuentas de prueba no se tocan (la API tampoco lo deja) -->
             @if (!alumno.demo) {
               <div class="acciones">
-                <button class="btn-mini" (click)="cambiarNombre(alumno)">Nombre</button>
-                <button class="btn-mini" (click)="cambiarDni(alumno)">DNI</button>
-                <button class="btn-mini" (click)="cambiarPassword(alumno)">Cambiar clave</button>
-                <button class="btn-mini borrar" (click)="borrar(alumno)">Borrar</button>
+                <button
+                  type="button"
+                  class="btn-mini"
+                  [id]="'editar-' + alumno._id"
+                  [attr.aria-expanded]="editando() === alumno._id"
+                  (click)="editando() === alumno._id ? cancelarEdicion() : empezarEdicion(alumno)"
+                >
+                  Editar
+                </button>
+                <button type="button" class="btn-mini borrar" (click)="borrar(alumno)">Borrar</button>
               </div>
+            }
+
+            @if (editando() === alumno._id) {
+              <form
+                class="edicion"
+                novalidate
+                [attr.aria-label]="'Editar la cuenta de ' + alumno.email"
+                (ngSubmit)="guardarEdicion(alumno)"
+                (keydown.escape)="cancelarEdicion()"
+              >
+                <div class="campos">
+                  <div class="campo">
+                    <label for="editar-nombre">Nombre y apellidos</label>
+                    <input
+                      id="editar-nombre"
+                      name="editar-nombre"
+                      type="text"
+                      [(ngModel)]="edicion.nombre"
+                      autocomplete="off"
+                      maxlength="80"
+                      [attr.aria-invalid]="!!erroresEdicion().nombre"
+                      [attr.aria-describedby]="erroresEdicion().nombre ? 'error-editar-nombre' : null"
+                    />
+                    @if (erroresEdicion().nombre) {
+                      <small class="error-campo" id="error-editar-nombre">{{ erroresEdicion().nombre }}</small>
+                    }
+                  </div>
+
+                  <div class="campo">
+                    <label for="editar-dni">DNI tapado <span class="opcional">(opcional)</span></label>
+                    <input
+                      id="editar-dni"
+                      name="editar-dni"
+                      type="text"
+                      [(ngModel)]="edicion.dni"
+                      autocomplete="off"
+                      spellcheck="false"
+                      placeholder="***12345X"
+                      [attr.aria-invalid]="!!erroresEdicion().dni"
+                      [attr.aria-describedby]="erroresEdicion().dni ? 'error-editar-dni' : null"
+                    />
+                    @if (erroresEdicion().dni) {
+                      <small class="error-campo" id="error-editar-dni">{{ erroresEdicion().dni }}</small>
+                    }
+                  </div>
+
+                  <div class="campo ancho">
+                    <label for="editar-password">
+                      Contraseña nueva <span class="opcional">(vacía, se queda la que tiene)</span>
+                    </label>
+                    <div class="con-boton">
+                      <input
+                        id="editar-password"
+                        name="editar-password"
+                        type="text"
+                        [(ngModel)]="edicion.password"
+                        autocomplete="new-password"
+                        spellcheck="false"
+                        autocapitalize="none"
+                        [attr.aria-invalid]="!!erroresEdicion().password"
+                        [attr.aria-describedby]="erroresEdicion().password ? 'error-editar-password' : null"
+                      />
+                      <button
+                        type="button"
+                        class="btn-generar"
+                        title="Generar"
+                        aria-label="Generar contraseña"
+                        (click)="generarPasswordEdicion()"
+                      >
+                        <svg lucideDices></svg>
+                      </button>
+                    </div>
+                    @if (erroresEdicion().password) {
+                      <small class="error-campo" id="error-editar-password">{{ erroresEdicion().password }}</small>
+                    }
+                  </div>
+                </div>
+
+                @if (errorEdicion()) {
+                  <p class="error" role="alert">{{ errorEdicion() }}</p>
+                }
+
+                <div class="botones">
+                  <button type="submit" [disabled]="guardandoEdicion">
+                    {{ guardandoEdicion ? 'Guardando…' : 'Guardar cambios' }}
+                  </button>
+                  <button type="button" class="secundario" (click)="cancelarEdicion()">Cancelar</button>
+                </div>
+              </form>
             }
           </article>
         }

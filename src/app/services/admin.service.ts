@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { Alumno } from '../models/usuario';
+import { Alumno, CambiosAlumno } from '../models/usuario';
 import { AuthService, ErrorAuth } from './auth.service';
 
 // Respuestas que devuelve el panel de admin
@@ -71,48 +71,13 @@ export class AdminService {
     }
   }
 
-  async cambiarPassword(id: string, password: string): Promise<string> {
+  // Solo viaja lo que cambia: lo que no se manda se queda como estaba
+  async editarAlumno(id: string, cambios: CambiosAlumno): Promise<Alumno> {
     try {
       const respuesta = await firstValueFrom(
-        this.http.patch<RespuestaAlumno>(
-          `${this.url}/alumno/${id}`,
-          { password },
-          { headers: this.cabeceras }
-        )
-      );
-      return respuesta.mensaje;
-    } catch (error) {
-      throw this.convertirError(error);
-    }
-  }
-
-  // Para poner o corregir el nombre de un alumno. Solo viaja el nombre, asi
-  // que su contraseña y su DNI se quedan como estaban.
-  async cambiarNombre(id: string, nombre: string): Promise<Alumno> {
-    try {
-      const respuesta = await firstValueFrom(
-        this.http.patch<RespuestaAlumno>(
-          `${this.url}/alumno/${id}`,
-          { nombre },
-          { headers: this.cabeceras }
-        )
-      );
-      return respuesta.alumno;
-    } catch (error) {
-      throw this.convertirError(error);
-    }
-  }
-
-  // Para rellenar el DNI de los alumnos que ya existian. Solo viaja el DNI,
-  // asi que su contraseña y su nombre se quedan como estaban.
-  async cambiarDni(id: string, dni: string): Promise<Alumno> {
-    try {
-      const respuesta = await firstValueFrom(
-        this.http.patch<RespuestaAlumno>(
-          `${this.url}/alumno/${id}`,
-          { dni },
-          { headers: this.cabeceras }
-        )
+        this.http.patch<RespuestaAlumno>(`${this.url}/alumno/${id}`, cambios, {
+          headers: this.cabeceras,
+        })
       );
       return respuesta.alumno;
     } catch (error) {
