@@ -21,6 +21,7 @@ import {
 import { PreguntasService, Fuente } from '../../services/preguntas.service';
 import { EstadisticasService } from '../../services/estadisticas.service';
 import { NAVIDAD } from '../../config/navidad';
+import { formatearNota } from '../../models/intento';
 
 export interface Tema {
   id: string;
@@ -130,7 +131,13 @@ export class Inicio {
     return this.estadisticasService.numIntentos(temaId);
   }
 
-  mejorNota(temaId: string): number | null {
-    return this.estadisticasService.mejorNota(temaId);
+  textoIntentos(temaId: string): string {
+    const n = this.intentos(temaId);
+    return n === 1 ? '1 intento' : `${n} intentos`;
+  }
+
+  mejorNota(temaId: string): string {
+    const nota = this.estadisticasService.mejorNota(temaId);
+    return nota === null ? '' : formatearNota(nota);
   }
 }

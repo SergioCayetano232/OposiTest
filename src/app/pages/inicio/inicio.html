@@ -175,7 +175,7 @@
     </div>
     @if (intentos('simulacro') > 0) {
       <p class="stats">
-        Mejor: <strong>{{ mejorNota('simulacro') }}</strong> · {{ intentos('simulacro') }} intentos
+        Mejor: <strong>{{ mejorNota('simulacro') }}</strong> · {{ textoIntentos('simulacro') }}
       </p>
     }
     <button routerLink="/test/simulacro">Empezar</button>
@@ -190,7 +190,7 @@
     </div>
     @if (intentos('examen') > 0) {
       <p class="stats">
-        Mejor: <strong>{{ mejorNota('examen') }}</strong> · {{ intentos('examen') }} intentos
+        Mejor: <strong>{{ mejorNota('examen') }}</strong> · {{ textoIntentos('examen') }}
       </p>
     }
     <button routerLink="/test/examen" [disabled]="numExamen() === 0">Empezar</button>
@@ -204,7 +204,7 @@
     </div>
     @if (intentos('ejemplo-1') > 0) {
       <p class="stats">
-        Mejor: <strong>{{ mejorNota('ejemplo-1') }}</strong> · {{ intentos('ejemplo-1') }} intentos
+        Mejor: <strong>{{ mejorNota('ejemplo-1') }}</strong> · {{ textoIntentos('ejemplo-1') }}
       </p>
     }
     <button routerLink="/test/ejemplo-1">Empezar</button>
@@ -218,7 +218,7 @@
     </div>
     @if (intentos('ejemplo-2') > 0) {
       <p class="stats">
-        Mejor: <strong>{{ mejorNota('ejemplo-2') }}</strong> · {{ intentos('ejemplo-2') }} intentos
+        Mejor: <strong>{{ mejorNota('ejemplo-2') }}</strong> · {{ textoIntentos('ejemplo-2') }}
       </p>
     }
     <button routerLink="/test/ejemplo-2">Empezar</button>

@@ -12,6 +12,7 @@ import {
 } from '@lucide/angular';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Pregunta } from '../../models/pregunta';
+import { formatearNota } from '../../models/intento';
 import { Fuente, PreguntasService } from '../../services/preguntas.service';
 import { EstadisticasService } from '../../services/estadisticas.service';
 import { CONSTITUCION } from '../../data/constitucion';
@@ -51,6 +52,7 @@ export interface RepasoPregunta {
   styleUrl: './test.css',
 })
 export class Test implements OnDestroy {
+  readonly formatearNota = formatearNota;
   private ruta = inject(ActivatedRoute);
   private preguntasService = inject(PreguntasService);
   private estadisticasService = inject(EstadisticasService);

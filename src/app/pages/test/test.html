@@ -148,7 +148,7 @@
 } @else {
   <section class="resultados">
     <h2>Resultado</h2>
-    <p class="nota" [class.aprobado]="nota >= 5" [class.suspenso]="nota < 5">{{ nota }}</p>
+    <p class="nota" [class.aprobado]="nota >= 5" [class.suspenso]="nota < 5">{{ formatearNota(nota) }}</p>
     <p class="sobre">sobre 10</p>
 
     <ul class="desglose">
@@ -159,7 +159,7 @@
 
     <p class="formula">
       Puntuación real: {{ aciertos }} − ({{ fallos }} ÷ 3) =
-      <strong>{{ puntos }}</strong> puntos de {{ preguntas.length }}
+      <strong>{{ formatearNota(puntos) }}</strong> puntos de {{ preguntas.length }}
     </p>
 
     <div class="acciones">
