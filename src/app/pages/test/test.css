@@ -472,7 +472,15 @@
   align-items: flex-start;
   gap: 12px;
 }
+/* el boton de las acertadas, que se vea igual que la cabecera de las demas */
 .cabecera-repaso.pulsable {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
   cursor: pointer;
 }
 .titulo-repaso {
@@ -536,6 +544,7 @@
   background: var(--error-fondo);
 }
 .etiqueta {
+  white-space: nowrap;
   margin-left: 6px;
   font-size: 0.75rem;
   font-weight: 700;

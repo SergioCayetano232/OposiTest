@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, OnDestroy, inject } from '@angular/core';
 import {
   LucideArrowLeft,
@@ -38,6 +39,7 @@ export interface RepasoPregunta {
   selector: 'app-test',
   imports: [
     RouterLink,
+    NgTemplateOutlet,
     LucideArrowLeft,
     LucideTimer,
     LucideScrollText,
