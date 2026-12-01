@@ -21,6 +21,7 @@ import {
 } from '@lucide/angular';
 import { PreguntasService, Fuente } from '../../services/preguntas.service';
 import { EstadisticasService } from '../../services/estadisticas.service';
+import { VistasService } from '../../services/vistas.service';
 import { NAVIDAD } from '../../config/navidad';
 import { formatearNota } from '../../models/intento';
 import { DobleToque } from '../../models/doble-toque';
@@ -53,6 +54,7 @@ export interface Tema {
 export class Inicio {
   private preguntasService = inject(PreguntasService);
   private estadisticasService = inject(EstadisticasService);
+  private vistasService = inject(VistasService);
 
   navidad = NAVIDAD;
 
@@ -130,7 +132,7 @@ export class Inicio {
 
   pulsarReiniciar(clave: string) {
     if (!this.reinicio.tocar(clave)) return;
-    this.preguntasService.reiniciarVistas(clave);
+    this.vistasService.reiniciar(clave);
     this.version.update((v) => v + 1);
   }
 
