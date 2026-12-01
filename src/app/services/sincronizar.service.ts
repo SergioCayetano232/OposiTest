@@ -2,8 +2,8 @@ import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from './auth.service';
 import { EstadisticasService } from './estadisticas.service';
-import { PreguntasService } from './preguntas.service';
 import { ProgresoService } from './progreso.service';
+import { VistasService } from './vistas.service';
 
 // Vive aparte de AuthService a proposito: ProgresoService ya inyecta AuthService,
 // y si AuthService inyectase el de progreso habria una dependencia circular.
@@ -11,7 +11,7 @@ import { ProgresoService } from './progreso.service';
 export class SincronizarService {
   private progreso = inject(ProgresoService);
   private estadisticas = inject(EstadisticasService);
-  private preguntas = inject(PreguntasService);
+  private vistas = inject(VistasService);
   private auth = inject(AuthService);
   private router = inject(Router);
 
@@ -22,14 +22,14 @@ export class SincronizarService {
     if (!guardado) return;
 
     this.estadisticas.fusionar(guardado.intentos);
-    this.preguntas.fusionarVistas(guardado.vistas);
+    this.vistas.fusionar(guardado.vistas);
   }
 
   // Al salir: borramos su progreso de este equipo. Esta a salvo en el
   // servidor, y asi el siguiente que entre no ve los tests del anterior.
   alSalir(): void {
     this.estadisticas.limpiar();
-    this.preguntas.limpiarVistas();
+    this.vistas.limpiar();
   }
 
   // El boton de Salir, que esta en la cabecera y en el pie. Primero se va a la

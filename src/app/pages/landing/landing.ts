@@ -48,7 +48,9 @@ export class Landing {
       // Nos traemos su progreso antes de enseñarle los tests, para que las
       // notas y los bloques ya salgan con sus datos aunque venga de otro movil
       await this.sincronizar.alEntrar();
-      this.router.navigate(['/tests']);
+      // Con await: la pantalla de tests se baja ahora y el boton sigue en
+      // "Entrando…" hasta que llega.
+      await this.router.navigate(['/tests']);
     } catch (fallo) {
       this.error.set((fallo as ErrorAuth).message);
     } finally {

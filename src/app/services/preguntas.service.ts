@@ -5,12 +5,10 @@ import { SIMULACRO_EJEMPLO_1 } from '../data/simulacro-ejemplo-1';
 import { SIMULACRO_EJEMPLO_2 } from '../data/simulacro-ejemplo-2';
 import { PROBLEMAS_MATES } from '../data/problemas-mates';
 import { TEST_MIXTO } from '../data/test-mixto';
-import { ProgresoService } from './progreso.service';
+import { VistasService } from './vistas.service';
 
 const CLAVE_PROBLEMAS = 'problemas-mates';
 const CLAVE_MIXTO = 'mixto';
-
-const CLAVE_VISTAS = 'oposi-test-vistas';
 
 // 'propias' = redactadas para el temario, 'examen' = de examen oficial
 export type Fuente = 'propias' | 'examen';
@@ -25,7 +23,7 @@ export interface ConfigSimulacro {
 
 @Injectable({ providedIn: 'root' })
 export class PreguntasService {
-  private progreso = inject(ProgresoService);
+  private vistas = inject(VistasService);
 
   // Devuelve una copia de la pregunta con las 3 opciones desordenadas
   // y el índice de la correcta recalculado a su nueva posición.
@@ -44,56 +42,6 @@ export class PreguntasService {
       opciones: opcionesConMarca.map((o) => o.texto),
       correcta: opcionesConMarca.findIndex((o) => o.esCorrecta),
     };
-  }
-
-  // Lee del navegador los ids ya vistos, agrupados por tema
-  private getVistas(): Record<string, number[]> {
-    try {
-      const guardado = localStorage.getItem(CLAVE_VISTAS);
-      return guardado ? JSON.parse(guardado) : {};
-    } catch {
-      return {};
-    }
-  }
-
-  private guardarVistas(vistas: Record<string, number[]>) {
-    localStorage.setItem(CLAVE_VISTAS, JSON.stringify(vistas));
-  }
-
-  private marcarVistas(tema: string, ids: number[]) {
-    const vistas = this.getVistas();
-    const previas = vistas[tema] ?? [];
-    vistas[tema] = [...previas, ...ids];
-    this.guardarVistas(vistas);
-    // Al servidor solo el bloque que ha cambiado, no todo el historial
-    this.progreso.subir({ vistas: { [tema]: vistas[tema] } });
-  }
-
-  reiniciarVistas(tema: string) {
-    const vistas = this.getVistas();
-    vistas[tema] = [];
-    this.guardarVistas(vistas);
-    // El array vacio tambien viaja: asi el reinicio le vale en todos sus equipos
-    this.progreso.subir({ vistas: { [tema]: [] } });
-  }
-
-  // Mete las vistas que vienen del servidor, uniendolas con las de aqui.
-  // Se unen (y no se sustituyen) para no "desver" preguntas que este
-  // navegador ya habia sacado y aun no habia podido subir.
-  fusionarVistas(delServidor: Record<string, number[]>) {
-    const vistas = this.getVistas();
-
-    for (const [clave, ids] of Object.entries(delServidor)) {
-      const juntas = new Set([...(vistas[clave] ?? []), ...ids]);
-      vistas[clave] = [...juntas];
-    }
-
-    this.guardarVistas(vistas);
-  }
-
-  // Al cerrar sesion, para que el siguiente alumno de este equipo empiece limpio
-  limpiarVistas() {
-    localStorage.removeItem(CLAVE_VISTAS);
   }
 
   getTodas(): Pregunta[] {
@@ -142,26 +90,26 @@ export class PreguntasService {
   // Núcleo común: elige "cantidad" preguntas de un conjunto, recordando las vistas
   // bajo "clave" y reiniciando el ciclo cuando ya casi no quedan sin ver.
   private elegirConMemoria(todas: Pregunta[], cantidad: number, clave: string): Pregunta[] {
-    const vistas = this.getVistas()[clave] ?? [];
+    const vistas = this.vistas.leer()[clave] ?? [];
     const sinVer = todas
       .filter((p) => !vistas.includes(p.id))
       .sort(() => Math.random() - 0.5);
     let elegidas = sinVer.slice(0, cantidad);
 
     if (elegidas.length === cantidad) {
-      this.marcarVistas(
+      this.vistas.marcar(
         clave,
         elegidas.map((p) => p.id)
       );
     } else {
       // No llegan las que quedan sin ver: salen todas y el ciclo vuelve a empezar
       // completando con otras, para no perder las que faltaban por ver.
-      this.reiniciarVistas(clave);
+      this.vistas.reiniciar(clave);
       const relleno = todas
         .filter((p) => !elegidas.includes(p))
         .sort(() => Math.random() - 0.5)
         .slice(0, cantidad - elegidas.length);
-      this.marcarVistas(
+      this.vistas.marcar(
         clave,
         relleno.map((p) => p.id)
       );
@@ -208,7 +156,7 @@ export class PreguntasService {
   }
 
   private contarSinVer(todas: Pregunta[], clave: string): number {
-    const vistas = this.getVistas()[clave] ?? [];
+    const vistas = this.vistas.leer()[clave] ?? [];
     return todas.filter((p) => !vistas.includes(p.id)).length;
   }
 

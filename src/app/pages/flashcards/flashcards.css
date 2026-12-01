@@ -153,6 +153,7 @@ textarea:focus {
 .publicar:disabled {
   background: var(--superficie-suave);
   color: var(--texto-tenue);
+  opacity: var(--opacidad-desactivado);
   border-color: transparent;
   box-shadow: none;
   cursor: not-allowed;

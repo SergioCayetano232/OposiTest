@@ -41,7 +41,8 @@
   /* textos */
   --texto: #15211e;
   --texto-suave: #4b5c57;
-  --texto-tenue: #788a84;
+  /* 4,6 sobre el fondo de la pagina, que es mas oscuro que el de las tarjetas */
+  --texto-tenue: #62726d;
   --texto-inactivo: #56645f;
   --sobre-marca: #ffffff;
   /* para oscurecer un color en una mezcla (color-mix) */
@@ -82,6 +83,9 @@
   --fuente-titulo: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
   --fuente-texto: 'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
 
+  /* Con el tenue a 4,5 un boton desactivado ya no se distinguia por el color */
+  --opacidad-desactivado: 0.55;
+
   /* movimiento */
   --transicion: 0.18s ease;
   --curva: cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -121,7 +125,7 @@
 
   --texto: #e5eeeb;
   --texto-suave: #9db0aa;
-  --texto-tenue: #6d817b;
+  --texto-tenue: #7a8f88;
   --texto-inactivo: #b4c2bd;
   --sobre-marca: #ffffff;
 

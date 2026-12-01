@@ -70,7 +70,7 @@
 }
 .chapa {
   font-family: inherit;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -336,17 +336,28 @@
 }
 
 @media (max-width: 420px) {
+  /* a 320 el boton del menu se salia de la pastilla, y mas con la chapa a 12px */
+  .cabecera {
+    padding-inline: 6px;
+  }
+  .contenido {
+    padding-left: 10px;
+  }
+  .acciones {
+    gap: 4px;
+  }
   .demo {
     margin-left: -6px;
   }
-  /* en pantallas muy estrechas el globo se pega a la izquierda para no salirse */
+  /* en pantallas muy estrechas el globo se pega a la izquierda para no salirse.
+     Oculto tambien cuenta para el scroll: con 60px se salia 27px a 320 */
   .globo {
-    left: -60px;
+    left: -140px;
     translate: 0 0;
   }
-  /* la flecha sigue apuntando al centro de la chapa: 60px del desplazamiento
+  /* la flecha sigue apuntando al centro de la chapa: 140px del desplazamiento
      mas la mitad de lo que mide la chapa */
   .globo::before {
-    left: calc(60px + 26px);
+    left: calc(140px + 28px);
   }
 }
