@@ -166,11 +166,15 @@ h4 {
   background: linear-gradient(
     100deg,
     transparent 2%,
-    var(--acento) 4%,
-    var(--acento) 96%,
+    var(--trazo, var(--acento)) 4%,
+    var(--trazo, var(--acento)) 96%,
     transparent 98%
   ) 0 88% / 100% 0.42em no-repeat;
   padding: 0 0.08em;
+}
+/* En oscuro la letra del titular es clara y sobre el limon no se leia: alli el trazo va apagado */
+:root[data-tema='oscuro'] h1 .subrayado {
+  --trazo: color-mix(in srgb, var(--acento) 40%, transparent);
 }
 
 /* El trazo va por CSS y no en cada icono, para que no se escape ninguno */
