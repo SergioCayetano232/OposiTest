@@ -6,7 +6,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9101,
     tema: 'lengua',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Qué palabra está bien escrita?',
     opciones: ['Exhuberante', 'Exuberante', 'Exsuberante'],
     correcta: 1,
@@ -15,7 +15,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9102,
     tema: 'lengua',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Cuál es el plural de "el análisis"?',
     opciones: ['Los análisis', 'Los análisises', 'Los analises'],
     correcta: 0,
@@ -24,7 +24,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9103,
     tema: 'lengua',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Cuál es un sinónimo de "efímero"?',
     opciones: ['Duradero', 'Pasajero', 'Enorme'],
     correcta: 1,
@@ -33,7 +33,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9104,
     tema: 'lengua',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Cuál es el antónimo de "escaso"?',
     opciones: ['Abundante', 'Limitado', 'Raro'],
     correcta: 0,
@@ -42,7 +42,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9105,
     tema: 'lengua',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Qué pregunta está bien acentuada?',
     opciones: ['¿Cuando vienes?', '¿Cuándo vienes?', '¿Cuándo vienés?'],
     correcta: 1,
@@ -52,7 +52,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9106,
     tema: 'lengua',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: 'Completa: "Vamos ___ qué ha pasado".',
     opciones: ['a ver', 'haber', 'aber'],
     correcta: 0,
@@ -61,7 +61,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9107,
     tema: 'lengua',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Qué clase de palabra es "rápidamente"?',
     opciones: ['Adjetivo', 'Adverbio', 'Sustantivo'],
     correcta: 1,
@@ -70,7 +70,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9108,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Cuánto es el 15 % de 240?',
     opciones: ['32', '36', '40'],
     correcta: 1,
@@ -79,7 +79,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9109,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Cuánto es 3/4 + 1/8?',
     opciones: ['4/12', '7/8', '1'],
     correcta: 1,
@@ -88,7 +88,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9110,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: 'Un producto de 80 € se rebaja un 25 %. ¿Cuánto cuesta ahora?',
     opciones: ['55 €', '60 €', '65 €'],
     correcta: 1,
@@ -97,7 +97,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9111,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Cuánto es 2 elevado a 5?',
     opciones: ['10', '25', '32'],
     correcta: 2,
@@ -106,7 +106,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9112,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado:
       'Cuatro personas hacen un trabajo en 6 horas. ¿Cuánto tardarían ocho personas al mismo ritmo?',
     opciones: ['3 horas', '4 horas', '12 horas'],
@@ -116,7 +116,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9113,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Cuál es la media de 4, 7 y 10?',
     opciones: ['6', '7', '8'],
     correcta: 1,
@@ -125,7 +125,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9114,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Qué fracción es igual a 0,25?',
     opciones: ['1/4', '2/5', '1/25'],
     correcta: 0,
@@ -134,7 +134,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9115,
     tema: 'general',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: 'Continúa la serie: 2, 4, 8, 16, …',
     opciones: ['24', '30', '32'],
     correcta: 2,
@@ -143,7 +143,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9116,
     tema: 'general',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: 'Continúa la serie: 3, 6, 9, 12, …',
     opciones: ['14', '15', '18'],
     correcta: 1,
@@ -152,7 +152,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9117,
     tema: 'general',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: 'Si todos los A son B y ningún B es C, ¿qué se puede asegurar?',
     opciones: ['Algún A es C', 'Ningún A es C', 'Todos los C son A'],
     correcta: 1,
@@ -161,7 +161,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9118,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Cuál es el perímetro de un rectángulo de 5 m por 3 m?',
     opciones: ['15 m', '16 m', '8 m'],
     correcta: 1,
@@ -170,7 +170,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9119,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Cuántos minutos son hora y media?',
     opciones: ['90 minutos', '150 minutos', '75 minutos'],
     correcta: 0,
@@ -179,7 +179,7 @@ export const SIMULACRO_EJEMPLO_1: Pregunta[] = [
   {
     id: 9120,
     tema: 'general',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: 'A las tres en punto, ¿qué ángulo forman las agujas del reloj?',
     opciones: ['45º', '90º', '180º'],
     correcta: 1,

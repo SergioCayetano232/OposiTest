@@ -20,12 +20,12 @@
       <div class="accesos">
         <!-- Sin preguntas el enlace se queda sin href: no se puede pulsar ni enfocar -->
         <a
-          class="btn-ia"
-          [routerLink]="numPorFuente(tema.id, 'ia') === 0 ? null : ['/test', tema.id, 'ia']"
-          [attr.aria-disabled]="numPorFuente(tema.id, 'ia') === 0 || null"
+          class="btn-propias"
+          [routerLink]="numPorFuente(tema.id, 'propias') === 0 ? null : ['/test', tema.id, 'propias']"
+          [attr.aria-disabled]="numPorFuente(tema.id, 'propias') === 0 || null"
         >
           Propias
-          <span class="mini">{{ numPorFuente(tema.id, 'ia') }}</span>
+          <span class="mini">{{ numPorFuente(tema.id, 'propias') }}</span>
         </a>
         <a
           class="btn-examen"
@@ -44,15 +44,15 @@
       </div>
 
       <div class="progreso">
-        @let vistasIa = vistasPorFuente(tema.id, 'ia');
-        @let totalIa = numPorFuente(tema.id, 'ia');
-        @if (totalIa > 0) {
+        @let vistasPropias = vistasPorFuente(tema.id, 'propias');
+        @let totalPropias = numPorFuente(tema.id, 'propias');
+        @if (totalPropias > 0) {
           <div class="linea">
             <span class="etq">Propias</span>
-            <div class="barra"><span [style.width.%]="(vistasIa / totalIa) * 100"></span></div>
-            <span class="num">{{ vistasIa }}/{{ totalIa }}</span>
-            @if (vistasIa > 0) {
-              <ng-container *ngTemplateOutlet="botonReiniciar; context: { $implicit: tema.id + '-ia' }" />
+            <div class="barra"><span [style.width.%]="(vistasPropias / totalPropias) * 100"></span></div>
+            <span class="num">{{ vistasPropias }}/{{ totalPropias }}</span>
+            @if (vistasPropias > 0) {
+              <ng-container *ngTemplateOutlet="botonReiniciar; context: { $implicit: tema.id + '-propias' }" />
             }
           </div>
         }

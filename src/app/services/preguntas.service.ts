@@ -12,8 +12,8 @@ const CLAVE_MIXTO = 'mixto';
 
 const CLAVE_VISTAS = 'oposi-test-vistas';
 
-// 'ia' = generada, 'examen' = de examen oficial
-export type Fuente = 'ia' | 'examen';
+// 'propias' = redactadas para el temario, 'examen' = de examen oficial
+export type Fuente = 'propias' | 'examen';
 
 // Datos que la pantalla necesita para montar un simulacro
 export interface ConfigSimulacro {

@@ -100,7 +100,7 @@
 }
 
 /* Propias en tinta, oficiales en subrayador */
-.btn-ia {
+.btn-propias {
   background: var(--marca-boton);
   color: var(--sobre-marca);
   box-shadow: var(--sombra-tecla);

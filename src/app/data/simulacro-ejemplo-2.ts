@@ -6,7 +6,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9201,
     tema: 'lengua',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Qué forma del verbo "ir" está bien escrita?',
     opciones: ['Hiba', 'Iba', 'Hiva'],
     correcta: 1,
@@ -15,7 +15,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9202,
     tema: 'lengua',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Cuál es un sinónimo de "obsoleto"?',
     opciones: ['Anticuado', 'Moderno', 'Útil'],
     correcta: 0,
@@ -24,7 +24,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9203,
     tema: 'lengua',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Qué palabra es aguda?',
     opciones: ['Árbol', 'Canción', 'Música'],
     correcta: 1,
@@ -33,7 +33,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9204,
     tema: 'lengua',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Cuál es el sujeto de "Llegaron tarde los invitados"?',
     opciones: ['Tarde', 'Los invitados', 'Llegaron'],
     correcta: 1,
@@ -42,7 +42,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9205,
     tema: 'lengua',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Qué expresión es correcta?',
     opciones: ['Te echo de menos', 'Te hecho de menos', 'Te echo de menso'],
     correcta: 0,
@@ -51,7 +51,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9206,
     tema: 'lengua',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Cuál es el antónimo de "generoso"?',
     opciones: ['Tacaño', 'Amable', 'Rico'],
     correcta: 0,
@@ -60,7 +60,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9207,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Cuánto es 12 × 15?',
     opciones: ['170', '180', '190'],
     correcta: 1,
@@ -69,7 +69,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9208,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Cuánto es el 20 % de 350?',
     opciones: ['60', '70', '75'],
     correcta: 1,
@@ -78,7 +78,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9209,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Cuánto es la mitad de un cuarto?',
     opciones: ['1/6', '1/8', '2/4'],
     correcta: 1,
@@ -87,7 +87,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9210,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: 'Un coche recorre 120 km en hora y media. ¿A qué velocidad media va?',
     opciones: ['60 km/h', '80 km/h', '90 km/h'],
     correcta: 1,
@@ -96,7 +96,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9211,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Cuál es la raíz cuadrada de 144?',
     opciones: ['12', '14', '72'],
     correcta: 0,
@@ -105,7 +105,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9212,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: 'Un depósito de 200 litros está al 30 %. ¿Cuántos litros faltan para llenarlo?',
     opciones: ['60', '140', '170'],
     correcta: 1,
@@ -114,7 +114,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9213,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: 'Tres kilos de manzanas cuestan 4,50 €. ¿Cuánto cuestan cinco kilos?',
     opciones: ['6,50 €', '7,50 €', '9,00 €'],
     correcta: 1,
@@ -123,7 +123,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9214,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Cuánto es 0,6 × 0,5?',
     opciones: ['0,3', '3', '0,03'],
     correcta: 0,
@@ -132,7 +132,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9215,
     tema: 'general',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: 'Continúa la serie: 1, 1, 2, 3, 5, 8, …',
     opciones: ['11', '12', '13'],
     correcta: 2,
@@ -141,7 +141,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9216,
     tema: 'general',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Qué número falta? 50, 45, 40, …, 30',
     opciones: ['35', '36', '38'],
     correcta: 0,
@@ -150,7 +150,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9217,
     tema: 'general',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '"Libro" es a "leer" como "cuchara" es a…',
     opciones: ['Cocinar', 'Comer', 'Plato'],
     correcta: 1,
@@ -159,7 +159,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9218,
     tema: 'general',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: 'Si hoy es miércoles, ¿qué día será dentro de 10 días?',
     opciones: ['Viernes', 'Sábado', 'Domingo'],
     correcta: 1,
@@ -168,7 +168,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9219,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: '¿Cuántos segundos tiene una hora?',
     opciones: ['360', '3.600', '6.000'],
     correcta: 1,
@@ -177,7 +177,7 @@ export const SIMULACRO_EJEMPLO_2: Pregunta[] = [
   {
     id: 9220,
     tema: 'mates',
-    fuente: 'ia',
+    fuente: 'propias',
     enunciado: 'El triple de un número es 45. ¿Qué número es?',
     opciones: ['12', '15', '18'],
     correcta: 1,
