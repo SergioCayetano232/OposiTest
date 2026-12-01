@@ -52,7 +52,7 @@
             <div class="barra"><span [style.width.%]="(vistasIa / totalIa) * 100"></span></div>
             <span class="num">{{ vistasIa }}/{{ totalIa }}</span>
             @if (vistasIa > 0) {
-              <button class="reiniciar" (click)="reiniciar(tema.id + '-ia')" title="Reiniciar progreso" aria-label="Reiniciar progreso"><svg lucideRotateCcw class="ico-s"></svg></button>
+              <ng-container *ngTemplateOutlet="botonReiniciar; context: { $implicit: tema.id + '-ia' }" />
             }
           </div>
         }
@@ -64,7 +64,7 @@
             <div class="barra"><span [style.width.%]="(vistasEx / totalEx) * 100"></span></div>
             <span class="num">{{ vistasEx }}/{{ totalEx }}</span>
             @if (vistasEx > 0) {
-              <button class="reiniciar" (click)="reiniciar(tema.id + '-examen')" title="Reiniciar progreso" aria-label="Reiniciar progreso"><svg lucideRotateCcw class="ico-s"></svg></button>
+              <ng-container *ngTemplateOutlet="botonReiniciar; context: { $implicit: tema.id + '-examen' }" />
             }
           </div>
         }
@@ -75,7 +75,7 @@
             <div class="barra"><span [style.width.%]="(vistasPr / numProblemas()) * 100"></span></div>
             <span class="num">{{ vistasPr }}/{{ numProblemas() }}</span>
             @if (vistasPr > 0) {
-              <button class="reiniciar" (click)="reiniciar('problemas-mates')" title="Reiniciar progreso" aria-label="Reiniciar progreso"><svg lucideRotateCcw class="ico-s"></svg></button>
+              <ng-container *ngTemplateOutlet="botonReiniciar; context: { $implicit: 'problemas-mates' }" />
             }
           </div>
         }
@@ -104,7 +104,7 @@
           <div class="barra"><span [style.width.%]="(vistasIg / numIgualdad()) * 100"></span></div>
           <span class="num">{{ vistasIg }}/{{ numIgualdad() }}</span>
           @if (vistasIg > 0) {
-            <button class="reiniciar" (click)="reiniciar('etq-igualdad')" title="Reiniciar progreso" aria-label="Reiniciar progreso"><svg lucideRotateCcw class="ico-s"></svg></button>
+            <ng-container *ngTemplateOutlet="botonReiniciar; context: { $implicit: 'etq-igualdad' }" />
           }
         </div>
       </div>
@@ -132,7 +132,7 @@
           <div class="barra"><span [style.width.%]="(vistasIgIV / numIgualdadIV()) * 100"></span></div>
           <span class="num">{{ vistasIgIV }}/{{ numIgualdadIV() }}</span>
           @if (vistasIgIV > 0) {
-            <button class="reiniciar" (click)="reiniciar('etq-iv-plan')" title="Reiniciar progreso" aria-label="Reiniciar progreso"><svg lucideRotateCcw class="ico-s"></svg></button>
+            <ng-container *ngTemplateOutlet="botonReiniciar; context: { $implicit: 'etq-iv-plan' }" />
           }
         </div>
       </div>
@@ -158,7 +158,7 @@
         <div class="barra"><span [style.width.%]="(vistasMix / numMixto()) * 100"></span></div>
         <span class="num">{{ vistasMix }}/{{ numMixto() }}</span>
         @if (vistasMix > 0) {
-          <button class="reiniciar" (click)="reiniciar('mixto')" title="Reiniciar progreso" aria-label="Reiniciar progreso"><svg lucideRotateCcw class="ico-s"></svg></button>
+          <ng-container *ngTemplateOutlet="botonReiniciar; context: { $implicit: 'mixto' }" />
         }
       </div>
     </div>
@@ -231,3 +231,23 @@
   </article>
 </section>
 </div>
+<!-- Reiniciar borra lo visto del bloque: el primer toque pide confirmarlo en el mismo boton -->
+<ng-template #botonReiniciar let-clave>
+  @let confirmando = reinicio.pendiente() === clave;
+  <button
+    type="button"
+    class="reiniciar"
+    [class.confirmando]="confirmando"
+    [attr.aria-label]="confirmando ? 'Pulsa otra vez para borrar el progreso' : 'Reiniciar progreso'"
+    [title]="confirmando ? 'Pulsa otra vez para borrar el progreso' : 'Reiniciar progreso'"
+    (click)="pulsarReiniciar(clave)"
+    (blur)="reinicio.cancelar()"
+    (keydown.escape)="reinicio.cancelar()"
+  >
+    @if (confirmando) {
+      ¿Reiniciar?
+    } @else {
+      <svg lucideRotateCcw class="ico-s"></svg>
+    }
+  </button>
+</ng-template>
