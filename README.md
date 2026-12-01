@@ -42,6 +42,14 @@ lo que se crea tiene un tope y desaparece por la noche.
   pdf-lib para la marca de agua.
 - **Restauración:** un cron de Vercel que llama a `api/restaurar.js`.
 
+## Decisiones
+
+- **Doce funciones, ni una más.** En el plan gratuito de Vercel cada archivo de `api/` es una función y solo caben doce por despliegue. La API está repartida para caber justa: el código común va en `api/_lib`, que no cuenta, y todo lo de las flashcards se resuelve en una sola función.
+- **Sesión de 30 días que se comprueba en cada llamada.** Es una app de estudio, y tener que entrar cada pocas horas era lo que más molestaba. A cambio, el servidor no se fía solo del token: mira que la cuenta siga existiendo y toma el rol de la base de datos.
+- **La marca de agua se pinta al descargar.** El apunte se guarda limpio y no hay una copia por alumno. Probé a proteger el PDF con contraseña y Acrobat lo daba por dañado, así que lo quité: lo que protege es que el apunte lleva escrito de quién salió. El DNI se guarda tapado, nunca entero.
+- **Una demo que se puede romper.** Cualquiera entra como administrador, así que lo que se crea tiene un tope, las dos cuentas de prueba no se pueden cambiar y cada noche un cron lo deja todo como al principio. La restauración se niega a ejecutarse si la base de datos no lleva «demo» en el nombre.
+- **El banco de preguntas no se descarga en la portada.** Son más de 2.100 preguntas y van en el propio código, así que se cargan al entrar a los tests y no antes.
+
 ## Ejecutarla en local
 
 Hace falta Node 20.19 o superior, una base de datos de MongoDB que lleve «demo» en el nombre
