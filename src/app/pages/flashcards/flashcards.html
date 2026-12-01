@@ -25,9 +25,9 @@
     </label>
 
     <div class="cifras">
-      <p class="cifra-estudio"><b>{{ numNoSabidas() }}</b> no te las sabes</p>
+      <p class="cifra-estudio"><b>{{ numNoSabidas() }}</b> {{ numNoSabidas() === 1 ? 'no te la sabes' : 'no te las sabes' }}</p>
       <p class="cifra-estudio"><b>{{ numRepasos() }}</b> para repasar hoy</p>
-      <p class="cifra-estudio"><b>{{ numNuevas() }}</b> nuevas</p>
+      <p class="cifra-estudio"><b>{{ numNuevas() }}</b> {{ numNuevas() === 1 ? 'nueva' : 'nuevas' }}</p>
     </div>
 
     <div class="botones-estudio">
@@ -200,7 +200,7 @@
           @if (estudioTerminado()) {
             Terminado
           } @else {
-            Quedan {{ quedanEstudio() }}
+            {{ quedanEstudio() === 1 ? 'Queda' : 'Quedan' }} {{ quedanEstudio() }}
           }
         </span>
         <button type="button" class="cerrar" aria-label="Cerrar" title="Cerrar (Esc)" (click)="cerrarEstudio()"><svg lucideX></svg></button>
@@ -210,7 +210,7 @@
         <section class="tarjeta ampliada resumen">
           <h2>Ya está. Por hoy no quedan más.</h2>
           <p class="resumen-cifras">
-            <span class="bien"><b>{{ numSabidasEstudio() }}</b> te las sabes</span>
+            <span class="bien"><b>{{ numSabidasEstudio() }}</b> {{ numSabidasEstudio() === 1 ? 'te la sabes' : 'te las sabes' }}</span>
             <span class="mal"><b>{{ numFalladasEstudio() }}</b> para mañana</span>
           </p>
           <button type="button" class="estudiar" (click)="cerrarEstudio()">Cerrar</button>

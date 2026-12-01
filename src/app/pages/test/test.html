@@ -29,7 +29,7 @@
         }
       </div>
 
-      <p class="disponibles">Te quedan {{ sinVer }} de {{ totalBanco }} sin ver</p>
+      <p class="disponibles">Te {{ sinVer === 1 ? 'queda' : 'quedan' }} {{ sinVer }} de {{ totalBanco }} sin ver</p>
       @if (sinVer > 0 && cantidad > sinVer) {
         <p class="aviso-selector">
           Saldrán las {{ sinVer }} que te quedan y el resto serán preguntas que ya has hecho.
@@ -46,7 +46,7 @@
         <p class="pregunta-selector">¿Cuánto tiempo por problema?</p>
         <p class="cifra tiempo">{{ minutosPorProblema === 0 ? 'Sin límite' : minutosPorProblema + ' min' }}</p>
         @if (minutosPorProblema > 0) {
-          <p class="disponibles">{{ minutosTest }} minutos en total</p>
+          <p class="disponibles">{{ minutosTest }} {{ minutosTest === 1 ? 'minuto' : 'minutos' }} en total</p>
         }
 
         <div class="rapidas">
@@ -152,14 +152,15 @@
     <p class="sobre">sobre 10</p>
 
     <ul class="desglose">
-      <li class="ok"><strong>{{ aciertos }}</strong> aciertos</li>
-      <li class="ko"><strong>{{ fallos }}</strong> fallos</li>
+      <li class="ok"><strong>{{ aciertos }}</strong> {{ aciertos === 1 ? 'acierto' : 'aciertos' }}</li>
+      <li class="ko"><strong>{{ fallos }}</strong> {{ fallos === 1 ? 'fallo' : 'fallos' }}</li>
       <li class="blanco"><strong>{{ enBlanco }}</strong> en blanco</li>
     </ul>
 
     <p class="formula">
       Puntuación real: {{ aciertos }} − ({{ fallos }} ÷ 3) =
-      <strong>{{ formatearNota(puntos) }}</strong> puntos de {{ preguntas.length }}
+      <strong>{{ formatearNota(puntos) }}</strong>
+      {{ puntos === 1 || puntos === -1 ? 'punto' : 'puntos' }} de {{ preguntas.length }}
     </p>
 
     <div class="acciones">

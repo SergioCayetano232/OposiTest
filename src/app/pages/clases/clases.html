@@ -19,7 +19,7 @@
             <span class="titular-datos">
               <span class="rotulo">Clase {{ grupo.numero }}</span>
               @if (grupo.partes.length > 1) {
-                <span class="cuantas">{{ grupo.partes.length }} vídeos</span>
+                <span class="cuantas">{{ grupo.partes.length }} {{ grupo.partes.length === 1 ? 'vídeo' : 'vídeos' }}</span>
               }
             </span>
           </div>
