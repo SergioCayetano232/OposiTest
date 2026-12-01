@@ -47,30 +47,14 @@
       }
     </div>
 
-    <!-- Una hoja de examen ya corregida, con el logo arriba -->
-    <div class="sello entra-sello" aria-hidden="true">
-      <div class="hoja">
-        <div class="hoja-cab">
-          <span class="logo">
-            <img src="logo.svg" alt="" width="48" height="48" />
-            @if (navidad) {
-              <app-gorro class="gorro" />
-            }
-          </span>
-          <span class="renglon corto"></span>
-        </div>
-        @for (fila of filas; track fila.n) {
-          <div class="fila">
-            <span class="num">{{ fila.n }}</span>
-            @for (letra of ['A', 'B', 'C']; track letra; let i = $index) {
-              <span class="burbuja" [class.marcada]="i === fila.marcada">{{ letra }}</span>
-            }
-            <span class="renglon"></span>
-          </div>
-        }
-        <span class="nota">9,5</span>
-      </div>
-    </div>
+    <img
+      class="captura"
+      [src]="captura('tests')"
+      width="1400"
+      height="984"
+      alt="La pantalla de tests: cada tema con sus preguntas propias y oficiales y lo que lleva hecho el alumno"
+      fetchpriority="high"
+    />
   </div>
 
   <!-- Navidad: nieve acumulada sobre la banda de abajo, con dos arbolitos -->

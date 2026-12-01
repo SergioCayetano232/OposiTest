@@ -66,13 +66,13 @@ h3 {
 .hero {
   position: relative;
   overflow: hidden;
+  /* sin el punteado del cuaderno: detras de la captura se confundia con el de dentro */
+  background: var(--fondo);
 }
 .hero .env {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  align-items: center;
   gap: 48px;
   padding-block: 72px 96px;
 }
@@ -98,95 +98,14 @@ h3 {
   font-size: 0.9rem;
 }
 
-/* La hoja de examen corregida */
-.sello {
-  position: relative;
-  justify-self: center;
+/* La captura de Tests, debajo del texto y a todo el ancho */
+.captura {
+  display: block;
   width: 100%;
-  max-width: 340px;
-}
-.hoja {
-  position: relative;
-  rotate: 3deg;
+  height: auto;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radio);
   background: var(--superficie);
-  border: 1px solid var(--borde);
-  border-radius: var(--radio-l);
-  box-shadow: var(--sombra-alta);
-  padding: 26px 26px 30px;
-  display: grid;
-  gap: 14px;
-}
-.hoja-cab {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding-bottom: 14px;
-  border-bottom: 1px dashed var(--borde-fuerte);
-}
-.hoja .logo {
-  position: relative;
-  width: 48px;
-  height: 48px;
-  flex: none;
-}
-.hoja .logo img {
-  width: 100%;
-  height: 100%;
-}
-.fila {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.num {
-  width: 18px;
-  font-family: var(--fuente-titulo);
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: var(--texto-tenue);
-}
-.burbuja {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: 1.5px solid var(--borde-fuerte);
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--texto-tenue);
-}
-.burbuja.marcada {
-  background: var(--acento);
-  border-color: var(--acento-hondo);
-  color: var(--sobre-acento);
-}
-.renglon {
-  flex: 1;
-  height: 8px;
-  border-radius: 4px;
-  background: var(--superficie-suave);
-}
-.renglon.corto {
-  max-width: 60%;
-}
-/* la nota, puesta a mano en la esquina */
-.nota {
-  position: absolute;
-  right: -18px;
-  bottom: -18px;
-  display: grid;
-  place-items: center;
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  background: var(--marca-boton);
-  color: var(--sobre-marca);
-  font-family: var(--fuente-titulo);
-  font-size: 1.5rem;
-  font-weight: 700;
-  rotate: -10deg;
-  box-shadow: var(--sombra-tecla), var(--sombra);
 }
 
 .alerta {
@@ -544,25 +463,6 @@ h3 {
   }
 }
 
-/* Gorro sobre el logo de la hoja */
-.hoja .gorro {
-  position: absolute;
-  width: 38px;
-  top: -18px;
-  left: 6px;
-  transform-origin: 50% 85%;
-  animation: balanceo-gorro 5s ease-in-out infinite;
-}
-@keyframes balanceo-gorro {
-  0%,
-  100% {
-    transform: rotate(-14deg);
-  }
-  50% {
-    transform: rotate(-8deg);
-  }
-}
-
 /* Bolas planas colgando del techo, cada una con su hilo y su vaiven */
 .adornos {
   position: absolute;
@@ -662,13 +562,9 @@ h3 {
 }
 @media (max-width: 820px) {
   .hero .env {
-    grid-template-columns: 1fr;
     padding-block: 48px 80px;
   }
-  .sello {
-    max-width: 280px;
-  }
-  /* en movil las bolas chocan con la hoja y el texto */
+  /* en movil las bolas chocan con la captura y el texto */
   .adornos {
     display: none;
   }

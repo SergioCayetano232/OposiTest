@@ -16,15 +16,14 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { AuthService, ErrorAuth } from '../../services/auth.service';
 import { SincronizarService } from '../../services/sincronizar.service';
+import { TemaService } from '../../services/tema.service';
 import { NAVIDAD } from '../../config/navidad';
-import { Gorro } from '../../componentes/navidad/gorro';
 import { Arbol } from '../../componentes/navidad/arbol';
 
 @Component({
   selector: 'app-landing',
   imports: [
     RouterLink,
-    Gorro,
     Arbol,
     LucideGift,
     LucideArrowRight,
@@ -46,18 +45,16 @@ export class Landing {
   auth = inject(AuthService);
   private sincronizar = inject(SincronizarService);
   private router = inject(Router);
+  private tema = inject(TemaService);
   navidad = NAVIDAD;
 
   repositorio = 'https://github.com/SergioCayetano232/OposiTest';
 
-  // Las filas de la hoja de examen del dibujo: que respuesta lleva marcada cada una
-  filas = [
-    { n: 1, marcada: 1 },
-    { n: 2, marcada: 0 },
-    { n: 3, marcada: 2 },
-    { n: 4, marcada: -1 },
-    { n: 5, marcada: 1 },
-  ];
+  // El tema se elige con el boton de la cabecera, no con el del sistema, asi que
+  // un <picture> con media no valdria: elijo aqui la del tema y solo baja esa.
+  captura(pantalla: string) {
+    return `capturas/${pantalla}-${this.tema.tema()}.webp`;
+  }
 
   // Que boton de prueba esta esperando respuesta
   entrando = signal<'alumno' | 'admin' | null>(null);
