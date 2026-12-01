@@ -1,4 +1,4 @@
-<a routerLink="/tests" class="volver">← Salir del test</a>
+<a routerLink="/tests" class="volver"><svg lucideArrowLeft class="ico-s en-linea"></svg> Salir del test</a>
 
 @if (eligiendo) {
   <section class="selector">
@@ -29,7 +29,7 @@
         }
       </div>
 
-      <p class="disponibles">Te quedan {{ sinVer }} de {{ totalBanco }} sin ver</p>
+      <p class="disponibles">Te {{ sinVer === 1 ? 'queda' : 'quedan' }} {{ sinVer }} de {{ totalBanco }} sin ver</p>
       @if (sinVer > 0 && cantidad > sinVer) {
         <p class="aviso-selector">
           Saldrán las {{ sinVer }} que te quedan y el resto serán preguntas que ya has hecho.
@@ -46,7 +46,7 @@
         <p class="pregunta-selector">¿Cuánto tiempo por problema?</p>
         <p class="cifra tiempo">{{ minutosPorProblema === 0 ? 'Sin límite' : minutosPorProblema + ' min' }}</p>
         @if (minutosPorProblema > 0) {
-          <p class="disponibles">{{ minutosTest }} minutos en total</p>
+          <p class="disponibles">{{ minutosTest }} {{ minutosTest === 1 ? 'minuto' : 'minutos' }} en total</p>
         }
 
         <div class="rapidas">
@@ -87,7 +87,7 @@
     <div class="fila-progreso">
       <p>Pregunta {{ indice + 1 }} de {{ preguntas.length }}</p>
       @if (conReloj) {
-        <p class="reloj" [class.apurado]="tiempoApurado">⏱ {{ tiempo }}</p>
+        <p class="reloj" [class.apurado]="tiempoApurado"><svg lucideTimer class="ico-s en-linea"></svg> {{ tiempo }}</p>
       }
     </div>
     <div class="barra">
@@ -101,20 +101,18 @@
   <section class="pregunta">
     <h2>{{ preguntaActual.enunciado }}</h2>
 
-    <!-- Solo en las preguntas de comprensión lectora de la Constitución -->
     @if (esConstitucion) {
       <button class="ver-texto" (click)="verConstitucion = !verConstitucion">
-        📜 {{ verConstitucion ? 'Ocultar' : 'Ver' }} texto de la Constitución
+        <svg lucideScrollText class="ico-s en-linea"></svg> {{ verConstitucion ? 'Ocultar' : 'Ver' }} texto de la Constitución
       </button>
       @if (verConstitucion) {
         <pre class="texto-constitucion">{{ textoConstitucion }}</pre>
       }
     }
 
-    <!-- Preguntas de comprensión lectora con texto adjunto -->
     @if (esLectura) {
       <button class="ver-texto" (click)="verConstitucion = !verConstitucion">
-        📄 {{ verConstitucion ? 'Ocultar' : 'Ver' }} texto de lectura
+        <svg lucideFileText class="ico-s en-linea"></svg> {{ verConstitucion ? 'Ocultar' : 'Ver' }} texto de lectura
       </button>
       @if (verConstitucion) {
         <pre class="texto-constitucion">{{ textoLectura }}</pre>
@@ -150,18 +148,19 @@
 } @else {
   <section class="resultados">
     <h2>Resultado</h2>
-    <p class="nota" [class.aprobado]="nota >= 5" [class.suspenso]="nota < 5">{{ nota }}</p>
+    <p class="nota" [class.aprobado]="nota >= 5" [class.suspenso]="nota < 5">{{ formatearNota(nota) }}</p>
     <p class="sobre">sobre 10</p>
 
     <ul class="desglose">
-      <li class="ok"><strong>{{ aciertos }}</strong> aciertos</li>
-      <li class="ko"><strong>{{ fallos }}</strong> fallos</li>
+      <li class="ok"><strong>{{ aciertos }}</strong> {{ aciertos === 1 ? 'acierto' : 'aciertos' }}</li>
+      <li class="ko"><strong>{{ fallos }}</strong> {{ fallos === 1 ? 'fallo' : 'fallos' }}</li>
       <li class="blanco"><strong>{{ enBlanco }}</strong> en blanco</li>
     </ul>
 
     <p class="formula">
       Puntuación real: {{ aciertos }} − ({{ fallos }} ÷ 3) =
-      <strong>{{ puntos }}</strong> puntos de {{ preguntas.length }}
+      <strong>{{ formatearNota(puntos) }}</strong>
+      {{ puntos === 1 || puntos === -1 ? 'punto' : 'puntos' }} de {{ preguntas.length }}
     </p>
 
     <div class="acciones">
@@ -176,7 +175,6 @@
   <section class="repaso">
     <h3>Repaso del test</h3>
 
-    <!-- Pestañas para ver solo un tipo de pregunta -->
     <div class="filtros" role="group" aria-label="Filtrar el repaso">
       <button
         class="filtro"
@@ -222,9 +220,16 @@
           </div>
 
           <div class="marca-estado">
-            <span class="estado {{ item.estado }}">{{ etiquetaEstado(item.estado) }}</span>
+            <span class="estado {{ item.estado }}">
+              @switch (item.estado) {
+                @case ('acierto') { <svg lucideCheck class="ico-s en-linea"></svg> }
+                @case ('fallo') { <svg lucideX class="ico-s en-linea"></svg> }
+                @default { <svg lucideMinus class="ico-s en-linea"></svg> }
+              }
+              {{ etiquetaEstado(item.estado) }}
+            </span>
             @if (item.estado === 'acierto') {
-              <span class="flecha">{{ estaDesplegada(item) ? '▲' : '▼' }}</span>
+              <svg lucideChevronDown class="flecha ico-s" [class.abierta]="estaDesplegada(item)"></svg>
             }
           </div>
         </div>
@@ -239,7 +244,7 @@
               >
                 <span class="letra">{{ letra($index) }})</span> {{ opcion }}
                 @if ($index === item.pregunta.correcta) {
-                  <span class="etiqueta ok">✓ correcta</span>
+                  <span class="etiqueta ok"><svg lucideCheck class="ico-s en-linea"></svg> correcta</span>
                 }
                 @if ($index === item.marcada) {
                   <span class="etiqueta" [class.ok]="item.estado === 'acierto'" [class.ko]="item.estado === 'fallo'">
@@ -254,7 +259,7 @@
             <p class="sin-responder">No la contestaste, así que no te ha restado.</p>
           }
 
-          <p class="explicacion">💡 {{ item.pregunta.explicacion }}</p>
+          <p class="explicacion"><svg lucideLightbulb class="ico-s en-linea"></svg> {{ item.pregunta.explicacion }}</p>
         }
       </article>
     } @empty {

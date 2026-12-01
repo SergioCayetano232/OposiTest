@@ -21,7 +21,6 @@ const MAX_CUENTAS_CREADAS = 10;
 module.exports = async (req, res) => {
   if (prepararCors(req, res)) return;
 
-  // Solo el admin pasa de aqui
   if (!await exigirAdmin(req, res)) return;
 
   try {
@@ -37,7 +36,6 @@ module.exports = async (req, res) => {
   }
 };
 
-// Las cuentas, la mas nueva primero
 async function listar(res) {
   const alumnos = await Usuario.find({}, CAMPOS_VISIBLES).sort({ fechaCreacion: -1 });
   res.status(200).send({ codigo: 0, mensaje: 'listado de alumnos', alumnos });

@@ -1,5 +1,18 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  LucideArrowLeft,
+  LucideArrowRight,
+  LucideBadgeCheck,
+  LucideCheck,
+  LucideDynamicIcon,
+  LucideHourglass,
+  LucideLightbulb,
+  LucideRepeat,
+  LucideThumbsDown,
+  LucideThumbsUp,
+  LucideX,
+} from '@lucide/angular';
+import {
   Component,
   ElementRef,
   HostListener,
@@ -19,7 +32,20 @@ type FiltroEstado = 'todas' | 'pendiente' | 'verificada';
 
 @Component({
   selector: 'app-flashcards',
-  imports: [NgTemplateOutlet],
+  imports: [
+    NgTemplateOutlet,
+    LucideDynamicIcon,
+    LucideLightbulb,
+    LucideX,
+    LucideArrowLeft,
+    LucideArrowRight,
+    LucideCheck,
+    LucideBadgeCheck,
+    LucideHourglass,
+    LucideRepeat,
+    LucideThumbsUp,
+    LucideThumbsDown,
+  ],
   templateUrl: './flashcards.html',
   styleUrl: './flashcards.css',
 })
@@ -43,7 +69,6 @@ export class Flashcards implements OnInit, OnDestroy {
   nuevoFrente = signal('');
   nuevoDorso = signal('');
 
-  // Filtros
   filtroTema = signal('todos');
   filtroEstado = signal<FiltroEstado>('todas');
 
@@ -74,8 +99,6 @@ export class Flashcards implements OnInit, OnDestroy {
       this.cargando.set(false);
     }
   }
-
-  // --- Tarjeta ampliada (carrusel) ------------------------------------------
 
   private dialogo = viewChild<ElementRef<HTMLElement>>('dialogo');
   private indiceAmpliada = signal<number | null>(null);
@@ -117,8 +140,6 @@ export class Flashcards implements OnInit, OnDestroy {
     });
     this.indiceAmpliada.set(destino);
   }
-
-  // --- Estudio: me la sé / no me la sé ---------------------------------------
 
   temaEstudio = signal('todos');
   modoEstudio = signal<'hoy' | 'repaso' | null>(null);

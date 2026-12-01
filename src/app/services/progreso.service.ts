@@ -17,14 +17,8 @@ interface RespuestaProgreso {
   vistas: Record<string, number[]>;
 }
 
-/**
- * Habla con /api/progreso.
- *
- * Es la parte "de servidor" del progreso. Quien lo usa son EstadisticasService
- * y PreguntasService, que siguen guardando en el navegador y ademas llaman
- * aqui: asi el alumno no pierde nada si falla la red, y al entrar desde otro
- * dispositivo se le baja lo que tenia.
- */
+// Estadisticas y Preguntas siguen guardando en el navegador y ademas llaman
+// aqui: asi no se pierde nada si falla la red y se recupera desde otro equipo.
 @Injectable({ providedIn: 'root' })
 export class ProgresoService {
   private http = inject(HttpClient);

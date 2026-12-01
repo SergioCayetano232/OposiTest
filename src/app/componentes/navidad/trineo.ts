@@ -6,13 +6,7 @@ import { Subscription, filter } from 'rxjs';
 const PRIMERA_VEZ = Number(new URLSearchParams(location.search).get('trineo') ?? 4000);
 const CADA = 45000;
 
-/**
- * Papa Noel en su trineo con cuatro renos, cruzando la pantalla de izquierda
- * a derecha cada cierto tiempo y dejando detras un trazo de subrayador. Va en
- * formas planas con los colores de la web, y el reno de delante lleva la nariz
- * encendida. No recoge clics. Con "reducir movimiento" no sale, y solo aparece
- * en la portada, para no molestar mientras se estudia.
- */
+// Solo aparece en la portada, para no molestar mientras se estudia.
 @Component({
   selector: 'app-trineo',
   template: `
@@ -21,7 +15,6 @@ const CADA = 45000;
         <div class="balanceo">
           <span class="estela"></span>
           <svg viewBox="0 -6 300 62" aria-hidden="true">
-            <!-- riendas -->
             <path class="riendas" d="M56 24 Q90 31 112 25 Q140 21 167 25 Q195 30 222 25 Q250 21 276 19" />
 
             <!-- el trineo con Papa Noel y el saco -->

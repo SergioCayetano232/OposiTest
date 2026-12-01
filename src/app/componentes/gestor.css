@@ -30,7 +30,6 @@
   color: var(--aviso);
 }
 
-/* ---------- FORMULARIO ---------- */
 .alta,
 .listado {
   background: var(--superficie);
@@ -154,7 +153,6 @@
   cursor: not-allowed;
 }
 
-/* ---------- LISTADO ---------- */
 .total {
   padding: 1px 10px;
   border-radius: var(--radio-pastilla);

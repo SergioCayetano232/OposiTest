@@ -19,7 +19,6 @@
   color: var(--texto-suave);
 }
 
-/* ---------- PESTAÑAS ---------- */
 .pestanas {
   display: flex;
   justify-content: center;
@@ -55,7 +54,6 @@
   color: var(--sobre-marca);
 }
 
-/* ---------- ALTA ---------- */
 .con-boton {
   display: flex;
   gap: 8px;
@@ -66,7 +64,9 @@
   border: none;
   border-radius: var(--radio);
   background: var(--acento);
-  font-size: 1.1rem;
+  color: var(--sobre-acento);
+  display: grid;
+  place-items: center;
   cursor: pointer;
   transition: rotate 0.3s var(--muelle);
 }
@@ -77,7 +77,6 @@
   margin-top: 18px;
 }
 
-/* ---------- CUENTAS ---------- */
 .tabla {
   display: grid;
   gap: 10px;

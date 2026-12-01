@@ -1,9 +1,9 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { LucideDynamicIcon, LucidePenLine } from '@lucide/angular';
 import { DudasService } from '../../services/dudas.service';
 import { AuthService, ErrorAuth } from '../../services/auth.service';
 import { Duda, TemaDuda, TEMAS_DUDA, buscarTema } from '../../models/duda';
 
-// Las dudas de un mismo bloque, ya juntas para pintarlas
 interface GrupoDudas {
   tema: TemaDuda;
   dudas: Duda[];
@@ -16,13 +16,10 @@ interface TrozoRespuesta {
   puntos?: string[];
 }
 
-/**
- * Las dudas comunes tal y como las ve el alumno: agrupadas por bloque y
- * plegadas, para poder buscar la suya de un vistazo. Escribirlas es cosa
- * del panel de admin.
- */
+// Escribirlas es cosa del panel de admin.
 @Component({
   selector: 'app-dudas',
+  imports: [LucideDynamicIcon, LucidePenLine],
   templateUrl: './dudas.html',
   styleUrl: './dudas.css',
 })
@@ -97,7 +94,6 @@ export class Dudas {
     const trozos: TrozoRespuesta[] = [];
     let lista: string[] = [];
 
-    // Cierra la lista que se estuviera montando, si habia alguna
     const cerrarLista = () => {
       if (lista.length) {
         trozos.push({ tipo: 'lista', puntos: lista });

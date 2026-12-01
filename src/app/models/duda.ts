@@ -1,3 +1,16 @@
+import {
+  LucideBrain,
+  LucideCalculator,
+  LucideHandshake,
+  LucideHardHat,
+  LucideIcon,
+  LucideMessageCircle,
+  LucidePenLine,
+  LucideScale,
+  LucideScrollText,
+  LucideShieldCheck,
+} from '@lucide/angular';
+
 // Una duda comun, tal y como la devuelve el servidor
 export interface Duda {
   _id: string;
@@ -16,21 +29,21 @@ export type DatosDuda = Pick<Duda, 'tema' | 'asunto' | 'respuesta'>;
 export interface TemaDuda {
   id: string;
   nombre: string;
-  icono: string;
+  icono: LucideIcon;
 }
 
 export const TEMAS_DUDA: TemaDuda[] = [
-  { id: 'convenio', nombre: 'Convenio Colectivo', icono: '📜' },
-  { id: 'prl', nombre: 'Prevención de Riesgos', icono: '🦺' },
-  { id: 'lengua', nombre: 'Lengua', icono: '✍️' },
-  { id: 'mates', nombre: 'Matemáticas', icono: '🔢' },
-  { id: 'igualdad', nombre: 'Plan de Igualdad', icono: '⚖️' },
-  { id: 'conducta', nombre: 'Código de Conducta', icono: '🤝' },
-  { id: 'compliance', nombre: 'Manual de Compliance', icono: '🛡️' },
-  { id: 'general', nombre: 'Psicotécnico', icono: '🎲' },
+  { id: 'convenio', nombre: 'Convenio Colectivo', icono: LucideScrollText },
+  { id: 'prl', nombre: 'Prevención de Riesgos', icono: LucideHardHat },
+  { id: 'lengua', nombre: 'Lengua', icono: LucidePenLine },
+  { id: 'mates', nombre: 'Matemáticas', icono: LucideCalculator },
+  { id: 'igualdad', nombre: 'Plan de Igualdad', icono: LucideScale },
+  { id: 'conducta', nombre: 'Código de Conducta', icono: LucideHandshake },
+  { id: 'compliance', nombre: 'Manual de Compliance', icono: LucideShieldCheck },
+  { id: 'general', nombre: 'Psicotécnico', icono: LucideBrain },
 ];
 
 // Busca un tema por su id; si no lo encuentra, devuelve uno generico para que
 // la pantalla no se quede en blanco por una duda con un tema raro.
 export const buscarTema = (id: string): TemaDuda =>
-  TEMAS_DUDA.find((t) => t.id === id) ?? { id, nombre: id, icono: '💬' };
+  TEMAS_DUDA.find((t) => t.id === id) ?? { id, nombre: id, icono: LucideMessageCircle };

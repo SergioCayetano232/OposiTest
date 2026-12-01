@@ -3,16 +3,16 @@
   <h1>
     Tests y simulacros
     @if (navidad) {
-      <span class="copo" aria-hidden="true">❄️</span>
+      <svg lucideSnowflake class="copo ico-l"></svg>
     }
   </h1>
-  <p>Practica por bloques o ponte a prueba con un simulacro cronometrado.</p>
+  <p>Elige un bloque y haz las preguntas que quieras. O prueba un simulacro, con reloj y penalización.</p>
 </header>
 
 <section class="temas" [class.navidad]="navidad">
   @for (tema of temas; track tema.id) {
     <article class="tarjeta-tema">
-      <span class="icono">{{ tema.icono }}</span>
+      <span class="icono"><svg [lucideIcon]="tema.icono" class="ico-l"></svg></span>
       <h2>{{ tema.nombre }}</h2>
       <p>{{ tema.descripcion }}</p>
 
@@ -34,12 +34,6 @@
           Oficiales
           <span class="mini">{{ numPorFuente(tema.id, 'examen') }}</span>
         </button>
-        @if (tema.id === 'lengua') {
-          <button class="btn-proximo" disabled>
-            Comprensión Lectora
-            <span class="mini">Próximamente</span>
-          </button>
-        }
         @if (tema.id === 'mates') {
           <button class="btn-problemas" routerLink="/test/problemas-mates">
             Problemas
@@ -48,7 +42,6 @@
         }
       </div>
 
-      <!-- Progreso: cuántas preguntas del bloque llevas vistas -->
       <div class="progreso">
         @let vistasIa = vistasPorFuente(tema.id, 'ia');
         @let totalIa = numPorFuente(tema.id, 'ia');
@@ -58,7 +51,7 @@
             <div class="barra"><span [style.width.%]="(vistasIa / totalIa) * 100"></span></div>
             <span class="num">{{ vistasIa }}/{{ totalIa }}</span>
             @if (vistasIa > 0) {
-              <button class="reiniciar" (click)="reiniciar(tema.id + '-ia')" title="Reiniciar progreso">↺</button>
+              <button class="reiniciar" (click)="reiniciar(tema.id + '-ia')" title="Reiniciar progreso" aria-label="Reiniciar progreso"><svg lucideRotateCcw class="ico-s"></svg></button>
             }
           </div>
         }
@@ -70,7 +63,7 @@
             <div class="barra"><span [style.width.%]="(vistasEx / totalEx) * 100"></span></div>
             <span class="num">{{ vistasEx }}/{{ totalEx }}</span>
             @if (vistasEx > 0) {
-              <button class="reiniciar" (click)="reiniciar(tema.id + '-examen')" title="Reiniciar progreso">↺</button>
+              <button class="reiniciar" (click)="reiniciar(tema.id + '-examen')" title="Reiniciar progreso" aria-label="Reiniciar progreso"><svg lucideRotateCcw class="ico-s"></svg></button>
             }
           </div>
         }
@@ -81,7 +74,7 @@
             <div class="barra"><span [style.width.%]="(vistasPr / numProblemas()) * 100"></span></div>
             <span class="num">{{ vistasPr }}/{{ numProblemas() }}</span>
             @if (vistasPr > 0) {
-              <button class="reiniciar" (click)="reiniciar('problemas-mates')" title="Reiniciar progreso">↺</button>
+              <button class="reiniciar" (click)="reiniciar('problemas-mates')" title="Reiniciar progreso" aria-label="Reiniciar progreso"><svg lucideRotateCcw class="ico-s"></svg></button>
             }
           </div>
         }
@@ -92,7 +85,7 @@
   <!-- Bloque de Plan de Igualdad: preguntas etiquetadas 'igualdad' -->
   @if (numIgualdad() > 0) {
     <article class="tarjeta-tema igualdad">
-      <span class="icono">⚖️</span>
+      <span class="icono"><svg lucideScale class="ico-l"></svg></span>
       <h2>Plan de Igualdad</h2>
       <p>III Plan de Igualdad</p>
 
@@ -110,7 +103,7 @@
           <div class="barra"><span [style.width.%]="(vistasIg / numIgualdad()) * 100"></span></div>
           <span class="num">{{ vistasIg }}/{{ numIgualdad() }}</span>
           @if (vistasIg > 0) {
-            <button class="reiniciar" (click)="reiniciar('etq-igualdad')" title="Reiniciar progreso">↺</button>
+            <button class="reiniciar" (click)="reiniciar('etq-igualdad')" title="Reiniciar progreso" aria-label="Reiniciar progreso"><svg lucideRotateCcw class="ico-s"></svg></button>
           }
         </div>
       </div>
@@ -120,7 +113,7 @@
   <!-- IV Plan de Igualdad: test independiente, preguntas etiquetadas 'iv-plan' -->
   @if (numIgualdadIV() > 0) {
     <article class="tarjeta-tema igualdad">
-      <span class="icono">⚖️</span>
+      <span class="icono"><svg lucideScale class="ico-l"></svg></span>
       <h2>IV Plan de Igualdad</h2>
       <p>IV Plan de Igualdad</p>
 
@@ -138,29 +131,15 @@
           <div class="barra"><span [style.width.%]="(vistasIgIV / numIgualdadIV()) * 100"></span></div>
           <span class="num">{{ vistasIgIV }}/{{ numIgualdadIV() }}</span>
           @if (vistasIgIV > 0) {
-            <button class="reiniciar" (click)="reiniciar('etq-iv-plan')" title="Reiniciar progreso">↺</button>
+            <button class="reiniciar" (click)="reiniciar('etq-iv-plan')" title="Reiniciar progreso" aria-label="Reiniciar progreso"><svg lucideRotateCcw class="ico-s"></svg></button>
           }
         </div>
       </div>
     </article>
   }
 
-  <!-- Bloques en preparación: se ven, pero todavía no se puede entrar -->
-  @for (proximo of proximos; track proximo.id) {
-    <article class="tarjeta-tema proximo">
-      <span class="icono">{{ proximo.icono }}</span>
-      <h2>{{ proximo.nombre }}</h2>
-      <p>{{ proximo.descripcion }}</p>
-
-      <div class="accesos">
-        <button class="btn-examen" disabled>Próximamente</button>
-      </div>
-    </article>
-  }
-
-  <!-- Test mixto: repaso con casos de todos los bloques -->
   <article class="tarjeta-tema">
-    <span class="icono">🧩</span>
+    <span class="icono"><svg lucideShuffle class="ico-l"></svg></span>
     <h2>Test mixto de ejemplo</h2>
     <p>Casos prácticos de todos los bloques · penaliza 1/3</p>
 
@@ -178,70 +157,70 @@
         <div class="barra"><span [style.width.%]="(vistasMix / numMixto()) * 100"></span></div>
         <span class="num">{{ vistasMix }}/{{ numMixto() }}</span>
         @if (vistasMix > 0) {
-          <button class="reiniciar" (click)="reiniciar('mixto')" title="Reiniciar progreso">↺</button>
+          <button class="reiniciar" (click)="reiniciar('mixto')" title="Reiniciar progreso" aria-label="Reiniciar progreso"><svg lucideRotateCcw class="ico-s"></svg></button>
         }
       </div>
     </div>
   </article>
 </section>
 
+<p class="en-preparacion">En preparación: Código Ético de Conducta, Manual de Compliance y Psicotécnicos.</p>
+
 <section class="zona-simulacro" [class.navidad]="navidad">
-  <!-- Simulacro de práctica: mezcla de todos los temas -->
   <article class="tarjeta-simulacro">
-    <span class="icono">📝</span>
+    <span class="icono"><svg lucideClipboardList class="ico-xl"></svg></span>
     <div>
       <h2>Simulacro de práctica</h2>
       <p>50 preguntas de todos los temas · 60 minutos</p>
     </div>
     @if (intentos('simulacro') > 0) {
       <p class="stats">
-        Mejor: <strong>{{ mejorNota('simulacro') }}</strong> · {{ intentos('simulacro') }} intentos
+        Mejor: <strong>{{ mejorNota('simulacro') }}</strong> · {{ textoIntentos('simulacro') }}
       </p>
     }
     <button routerLink="/test/simulacro">Empezar</button>
   </article>
 
-  <!-- Simulacro de examen real: solo preguntas de examen -->
   <article class="tarjeta-simulacro examen">
-    <span class="icono">🎯</span>
+    <span class="icono"><svg lucideTarget class="ico-xl"></svg></span>
     <div>
       <h2>Simulacro de examen real</h2>
       <p>100 preguntas de examen · 1 h 30 min · penaliza 1/3</p>
-      <p class="disponibles">{{ numExamen() }} preguntas de examen disponibles</p>
+      <p class="disponibles">
+        {{ numExamen() }} {{ numExamen() === 1 ? 'pregunta' : 'preguntas' }} de examen disponibles
+      </p>
     </div>
     @if (intentos('examen') > 0) {
       <p class="stats">
-        Mejor: <strong>{{ mejorNota('examen') }}</strong> · {{ intentos('examen') }} intentos
+        Mejor: <strong>{{ mejorNota('examen') }}</strong> · {{ textoIntentos('examen') }}
       </p>
     }
     <button routerLink="/test/examen" [disabled]="numExamen() === 0">Empezar</button>
   </article>
 
-  <!-- Simulacro de ejemplo 1: modelo cerrado, en un orden fijo -->
   <article class="tarjeta-simulacro">
-    <span class="icono">🗂️</span>
+    <span class="icono"><svg lucideListOrdered class="ico-xl"></svg></span>
     <div>
       <h2>Simulacro de ejemplo 1</h2>
       <p>20 preguntas en orden fijo · 18 minutos · penaliza 1/3</p>
     </div>
     @if (intentos('ejemplo-1') > 0) {
       <p class="stats">
-        Mejor: <strong>{{ mejorNota('ejemplo-1') }}</strong> · {{ intentos('ejemplo-1') }} intentos
+        Mejor: <strong>{{ mejorNota('ejemplo-1') }}</strong> · {{ textoIntentos('ejemplo-1') }}
       </p>
     }
     <button routerLink="/test/ejemplo-1">Empezar</button>
   </article>
 
-  <!-- Simulacro de ejemplo 2: modelo cerrado y rápido -->
   <article class="tarjeta-simulacro">
-    <span class="icono">⚡</span>
+    <span class="icono"><svg lucideZap class="ico-xl"></svg></span>
     <div>
       <h2>Simulacro de ejemplo 2</h2>
       <p>20 preguntas en orden fijo · 9 minutos · penaliza 1/3</p>
     </div>
     @if (intentos('ejemplo-2') > 0) {
       <p class="stats">
-        Mejor: <strong>{{ mejorNota('ejemplo-2') }}</strong> · {{ intentos('ejemplo-2') }} intentos
+        Mejor: <strong>{{ mejorNota('ejemplo-2') }}</strong> · {{ textoIntentos('ejemplo-2') }}
       </p>
     }
     <button routerLink="/test/ejemplo-2">Empezar</button>

@@ -4,10 +4,9 @@
     <p>Las preguntas que más se repiten, respondidas por el profesor.</p>
   </header>
 
-  <!-- Recordatorio para el admin de donde se escriben -->
   @if (auth.esAdmin()) {
     <p class="solo-admin">
-      ✏️ Las dudas se escriben desde el <b>Panel admin</b>, en la pestaña Dudas.
+      <svg lucidePenLine class="ico-s en-linea"></svg> Las dudas se escriben desde el <b>Panel admin</b>, en la pestaña Dudas.
     </p>
   }
 
@@ -18,7 +17,6 @@
   @if (cargando()) {
     <p class="vacio">Cargando las dudas...</p>
   } @else if (dudas().length) {
-    <!-- Filtro por bloque, solo con los que tienen dudas -->
     @if (temasConDudas().length > 1) {
       <div class="filtros">
         <button
@@ -30,8 +28,9 @@
         </button>
 
         @for (t of temasConDudas(); track t.id) {
-          <button class="filtro" [class.activo]="filtro() === t.id" (click)="cambiarFiltro(t.id)">
-            {{ t.icono }} {{ t.nombre }}
+          <button class="filtro con-icono" [class.activo]="filtro() === t.id" (click)="cambiarFiltro(t.id)">
+            <svg [lucideIcon]="t.icono" class="ico-s"></svg>
+            {{ t.nombre }}
           </button>
         }
       </div>
@@ -40,7 +39,7 @@
     @for (grupo of grupos(); track grupo.tema.id) {
       <section class="grupo">
         <h2 class="titulo-grupo">
-          <span class="icono">{{ grupo.tema.icono }}</span>
+          <span class="icono"><svg [lucideIcon]="grupo.tema.icono"></svg></span>
           {{ grupo.tema.nombre }}
           <span class="cuantas">{{ grupo.dudas.length }}</span>
         </h2>

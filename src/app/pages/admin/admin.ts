@@ -1,4 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
+import {
+  LucideDices,
+  LucideFileText,
+  LucideMessagesSquare,
+  LucideTriangleAlert,
+  LucideUsers,
+  LucideVideo,
+} from '@lucide/angular';
 import { FormsModule } from '@angular/forms';
 import { AdminService } from '../../services/admin.service';
 import { ErrorAuth } from '../../services/auth.service';
@@ -7,12 +15,22 @@ import { GestorClases } from '../../componentes/gestor-clases/gestor-clases';
 import { GestorDudas } from '../../componentes/gestor-dudas/gestor-dudas';
 import { GestorApuntes } from '../../componentes/gestor-apuntes/gestor-apuntes';
 
-// Las pestañas del panel
 export type PestanaAdmin = 'alumnos' | 'clases' | 'apuntes' | 'dudas';
 
 @Component({
   selector: 'app-admin',
-  imports: [FormsModule, GestorClases, GestorDudas, GestorApuntes],
+  imports: [
+    FormsModule,
+    GestorClases,
+    GestorDudas,
+    GestorApuntes,
+    LucideUsers,
+    LucideVideo,
+    LucideFileText,
+    LucideMessagesSquare,
+    LucideTriangleAlert,
+    LucideDices,
+  ],
   templateUrl: './admin.html',
   styleUrls: ['../../componentes/gestor.css', './admin.css'],
 })
@@ -161,7 +179,6 @@ export class Admin {
     }
   }
 
-  // fecha corta para la tabla
   fechaCorta(fecha: string): string {
     return new Date(fecha).toLocaleDateString('es-ES');
   }

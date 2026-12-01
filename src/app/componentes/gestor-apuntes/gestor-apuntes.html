@@ -6,7 +6,6 @@
   <p class="aviso">{{ aviso() }}</p>
 }
 
-<!-- Subida de un apunte -->
 <section class="alta">
   <h2>Nuevo apunte</h2>
 
@@ -16,7 +15,7 @@
   </p>
 
   <p class="aviso-demo">
-    🔒 En la demo no se pueden subir PDF: el apunte de ejemplo se genera con la
+    <svg lucideLock class="ico-s en-linea"></svg> En la demo no se pueden subir PDF: el apunte de ejemplo se genera con la
     restauración de cada noche.
   </p>
 
@@ -27,7 +26,7 @@
         <label for="tema">Temario</label>
         <select id="tema" name="tema" [(ngModel)]="tema" required>
           @for (t of temas; track t.id) {
-            <option [value]="t.id">{{ t.icono }} {{ t.nombre }}</option>
+            <option [value]="t.id">{{ t.nombre }}</option>
           }
         </select>
       </div>
@@ -70,7 +69,6 @@
   </form>
 </section>
 
-<!-- Listado de apuntes -->
 <section class="listado">
   <h2>Apuntes subidos <span class="total">{{ apuntes().length }}</span></h2>
 
@@ -82,7 +80,7 @@
     <ul class="lista">
       @for (apunte of apuntes(); track apunte._id) {
         <li class="apunte">
-          <span class="icono">{{ buscarTema(apunte.tema).icono }}</span>
+          <span class="icono"><svg [lucideIcon]="buscarTema(apunte.tema).icono"></svg></span>
 
           <span class="datos">
             <span class="titulo">{{ apunte.titulo }}</span>

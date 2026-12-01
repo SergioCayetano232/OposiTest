@@ -165,8 +165,11 @@
 }
 
 .flecha {
-  font-size: 10px;
-  vertical-align: 1px;
+  vertical-align: -3px;
+  transition: rotate var(--transicion);
+}
+.abre-submenu[aria-expanded='true'] .flecha {
+  rotate: 180deg;
 }
 
 .submenu {
@@ -187,6 +190,9 @@
 }
 
 .enlaces .submenu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   border-radius: var(--radio-s);
 }
 
@@ -202,8 +208,9 @@
   border-radius: 50%;
   width: 40px;
   height: 40px;
-  font-size: 15px;
-  line-height: 1;
+  display: grid;
+  place-items: center;
+  color: var(--texto);
   cursor: pointer;
   transition: rotate 0.4s var(--muelle), background-color var(--transicion);
 }
@@ -239,7 +246,7 @@
   border-radius: 50%;
   width: 40px;
   height: 40px;
-  font-size: 1.05rem;
+  place-items: center;
   cursor: pointer;
   color: var(--texto);
 }
@@ -258,7 +265,7 @@
     gap: 10px;
   }
   .menu-btn {
-    display: block;
+    display: grid;
   }
   .enlaces {
     position: absolute;

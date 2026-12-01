@@ -9,7 +9,6 @@ export class TemaService {
   tema = signal<Tema>(this.temaInicial());
 
   constructor() {
-    // Cada vez que cambia el tema, lo pintamos y lo guardamos
     effect(() => {
       const tema = this.tema();
       document.documentElement.dataset['tema'] = tema;

@@ -58,7 +58,7 @@ export class AuthService {
   // que sabemos que ya no vale.
   private tokenCaducado(): boolean {
     const token = localStorage.getItem(CLAVE_TOKEN);
-    if (!token) return false; // sin token no hay nada que caducar
+    if (!token) return false;
 
     try {
       // Un JWT son tres partes separadas por puntos; la de en medio son datos

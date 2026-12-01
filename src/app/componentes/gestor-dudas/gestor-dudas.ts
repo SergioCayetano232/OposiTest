@@ -1,18 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { LucideDynamicIcon } from '@lucide/angular';
 import { DudasService } from '../../services/dudas.service';
 import { ErrorAuth } from '../../services/auth.service';
 import { Duda, TEMAS_DUDA, buscarTema } from '../../models/duda';
 
-/**
- * Alta, edicion y borrado de las dudas comunes.
- *
- * Vive en el panel de admin, en su pestaña. La pantalla que ven los alumnos
- * (/dudas) es otra: solo las lee, agrupadas por tema.
- */
+// La pantalla que ven los alumnos (/dudas) es otra: solo las lee, agrupadas por tema.
 @Component({
   selector: 'app-gestor-dudas',
-  imports: [FormsModule],
+  imports: [FormsModule, LucideDynamicIcon],
   templateUrl: './gestor-dudas.html',
   styleUrls: ['../gestor.css', './gestor-dudas.css'],
 })

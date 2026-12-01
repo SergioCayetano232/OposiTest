@@ -17,12 +17,7 @@ interface RespuestaClase {
   clase: Clase;
 }
 
-/**
- * Habla con /api/clases y /api/clase/:id.
- *
- * Listar lo puede hacer cualquier alumno con sesion; crear, editar y borrar
- * solo el admin (eso lo comprueba el servidor, no aqui).
- */
+// Crear, editar y borrar es solo del admin, pero eso lo mira el servidor.
 @Injectable({ providedIn: 'root' })
 export class ClasesService {
   private http = inject(HttpClient);

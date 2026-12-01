@@ -10,12 +10,8 @@ import { SincronizarService } from './sincronizar.service';
 // esos no cierran sesion ni mandan a ningun sitio.
 const RUTA_LOGIN = `${environment.urlApi}/auth/login`;
 
-/**
- * Si la API contesta 401 es que la sesion ya no vale: el token ha caducado o
- * la cuenta se ha borrado (desde el panel o en la restauracion de la noche).
- * En vez de dejar a la persona viendo errores en cada pantalla, se cierra la
- * sesion y se la lleva a la pantalla de acceso con un aviso.
- */
+// Un 401 es que la sesion ya no vale (token caducado o cuenta borrada, tambien
+// en la restauracion de la noche): mejor llevarle al acceso que dejarle viendo errores.
 export const sesionInterceptor: HttpInterceptorFn = (peticion, siguiente) => {
   const auth = inject(AuthService);
   const sincronizar = inject(SincronizarService);

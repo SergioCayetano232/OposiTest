@@ -99,7 +99,6 @@ module.exports = async (req, res) => {
   }
 };
 
-// Las mas nuevas primero
 async function listar(res, usuario) {
   const [tarjetas, repasos] = await Promise.all([
     Flashcard.find({}).sort({ fechaCreacion: -1 }).lean(),

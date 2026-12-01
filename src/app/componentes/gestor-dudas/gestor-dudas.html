@@ -6,7 +6,6 @@
   <p class="aviso">{{ aviso() }}</p>
 }
 
-<!-- Alta y edicion de una duda -->
 <section class="alta">
   <h2>{{ editando() ? 'Editar duda' : 'Nueva duda' }}</h2>
 
@@ -16,7 +15,7 @@
         <label for="tema">Tema</label>
         <select id="tema" name="tema" [(ngModel)]="tema" required>
           @for (t of temas; track t.id) {
-            <option [value]="t.id">{{ t.icono }} {{ t.nombre }}</option>
+            <option [value]="t.id">{{ t.nombre }}</option>
           }
         </select>
       </div>
@@ -63,7 +62,6 @@
   </form>
 </section>
 
-<!-- Listado de dudas con editar y borrar -->
 <section class="listado">
   <h2>Dudas publicadas <span class="total">{{ dudas().length }}</span></h2>
 
@@ -76,8 +74,9 @@
       @for (duda of dudas(); track duda._id) {
         <li class="duda">
           <div class="cabecera-duda">
-            <span class="chip-tema">
-              {{ buscarTema(duda.tema).icono }} {{ buscarTema(duda.tema).nombre }}
+            <span class="chip-tema con-icono">
+              <svg [lucideIcon]="buscarTema(duda.tema).icono" class="ico-s"></svg>
+              {{ buscarTema(duda.tema).nombre }}
             </span>
           </div>
 

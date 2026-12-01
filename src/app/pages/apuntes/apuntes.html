@@ -2,7 +2,7 @@
   <header class="cabecera">
     <h1>Apuntes</h1>
     <p class="marcado">
-      🔒 Cada PDF se descarga marcado con tu nombre y tu DNI. Puedes imprimirlo,
+      <svg lucideLock class="ico-s en-linea"></svg> Cada PDF se descarga marcado con tu nombre y tu DNI. Puedes imprimirlo,
       pero no lo compartas.
     </p>
   </header>
@@ -14,11 +14,10 @@
   @if (cargando()) {
     <p class="vacio">Cargando los apuntes...</p>
   } @else if (agrupados().length) {
-    <!-- Un bloque por temario, con sus apuntes dentro -->
     @for (grupo of agrupados(); track grupo.tema) {
       <section class="grupo">
         <h2>
-          <span class="icono">{{ grupo.icono }}</span>
+          <span class="icono"><svg [lucideIcon]="grupo.icono"></svg></span>
           {{ grupo.nombre }}
         </h2>
 
@@ -38,7 +37,11 @@
                 (click)="descargar(apunte)"
                 [disabled]="bajando() === apunte._id"
               >
-                {{ bajando() === apunte._id ? 'Preparando...' : '⬇ Descargar' }}
+                @if (bajando() === apunte._id) {
+                  Preparando...
+                } @else {
+                  <svg lucideDownload class="ico-s en-linea"></svg> Descargar
+                }
               </button>
             </li>
           }

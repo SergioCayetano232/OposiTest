@@ -15,12 +15,6 @@ interface Copo {
 
 const CLAVE = 'oposi-nieve';
 
-/**
- * Nieve cayendo por encima de toda la web. Es un canvas fijo que no recoge
- * clics, asi que no estorba. Lleva un boton abajo a la izquierda para quitarla
- * (y se recuerda en este navegador). Si el sistema pide menos movimiento,
- * no nieva.
- */
 @Component({
   selector: 'app-nieve',
   template: `

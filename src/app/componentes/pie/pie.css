@@ -77,7 +77,6 @@
   }
 }
 
-/* ---------- NAVIDAD ---------- */
 /* la nieve va recortada a las esquinas redondeadas del pie */
 .nieve-pie {
   position: absolute;
@@ -91,6 +90,15 @@
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
   pointer-events: none;
+}
+.aviso .autor {
+  color: inherit;
+  font-weight: 600;
+  text-decoration-color: var(--acento-hondo);
+  text-underline-offset: 3px;
+}
+.aviso .autor:hover {
+  color: var(--marca);
 }
 .aviso .fiestas {
   color: var(--marca);
@@ -109,7 +117,7 @@
   width: 40px;
 }
 .campana {
-  display: inline-block;
+  vertical-align: -3px;
   transform-origin: 50% 0;
   animation: tilin 3.2s ease-in-out infinite;
 }

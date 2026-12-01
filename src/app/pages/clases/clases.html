@@ -11,7 +11,6 @@
     <p class="vacio">Cargando las clases...</p>
   } @else if (agrupadas().length) {
     <ul class="lista">
-      <!-- Una tarjeta por clase, con sus videos dentro -->
       @for (grupo of agrupadas(); track grupo.numero) {
         <li class="grupo">
           <div class="titular">
@@ -20,7 +19,7 @@
             <span class="titular-datos">
               <span class="rotulo">Clase {{ grupo.numero }}</span>
               @if (grupo.partes.length > 1) {
-                <span class="cuantas">{{ grupo.partes.length }} vídeos</span>
+                <span class="cuantas">{{ grupo.partes.length }} {{ grupo.partes.length === 1 ? 'vídeo' : 'vídeos' }}</span>
               }
             </span>
           </div>
@@ -51,13 +50,13 @@
                           <span class="separador">·</span>
                         }
                         @if (parte.duracion) {
-                          <span>⏱ {{ parte.duracion }}</span>
+                          <span><svg lucideClock class="ico-s en-linea"></svg> {{ parte.duracion }}</span>
                         }
                       </span>
                     }
                   </span>
 
-                  <span class="ver">▶ Ver</span>
+                  <span class="ver"><svg lucidePlay class="ico-s en-linea"></svg> Ver</span>
                 </a>
               </li>
             }

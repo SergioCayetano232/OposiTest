@@ -4,7 +4,6 @@
   padding: 44px 20px 20px;
 }
 
-/* ---------- CABECERA ---------- */
 .cabecera {
   max-width: 680px;
   margin: 0 auto 28px;
@@ -26,7 +25,6 @@
   font-size: 0.88rem;
 }
 
-/* ---------- BLOQUES DE ARRIBA ---------- */
 .estudio,
 .nueva {
   background: var(--superficie);
@@ -119,7 +117,6 @@ textarea:focus {
   color: var(--texto-suave);
 }
 
-/* ---------- BOTONES ---------- */
 .estudiar,
 .repasar,
 .publicar {
@@ -178,7 +175,6 @@ textarea:focus {
   color: var(--exito);
 }
 
-/* ---------- FILTROS ---------- */
 .filtros {
   display: flex;
   flex-wrap: wrap;
@@ -212,7 +208,6 @@ textarea:focus {
   color: var(--sobre-acento);
 }
 
-/* ---------- TARJETAS ---------- */
 .rejilla {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -392,7 +387,6 @@ textarea:focus {
   stroke-linejoin: round;
 }
 
-/* ---------- CARRUSEL Y ESTUDIO ---------- */
 .fondo-carrusel {
   position: fixed;
   inset: 0;
@@ -432,6 +426,8 @@ textarea:focus {
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+  display: grid;
+  place-items: center;
 }
 .cerrar {
   width: 40px;
@@ -440,7 +436,6 @@ textarea:focus {
 .flecha {
   width: 52px;
   height: 52px;
-  font-size: 1.3rem;
 }
 .cerrar:hover,
 .flecha:hover:not(:disabled) {

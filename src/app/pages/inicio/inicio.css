@@ -18,7 +18,6 @@
   margin-top: 8px;
 }
 
-/* ---------- BLOQUES ---------- */
 .temas {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -48,7 +47,7 @@
   height: 46px;
   border-radius: var(--radio);
   background: var(--marca-suave);
-  font-size: 22px;
+  color: var(--marca);
   transition: rotate 0.3s var(--muelle);
 }
 
@@ -107,9 +106,6 @@
   background: var(--texto);
   color: var(--fondo);
   box-shadow: 0 3px 0 color-mix(in srgb, var(--texto) 60%, #000);
-}
-.accesos .btn-proximo {
-  flex-basis: 100%;
 }
 .accesos button:not(:disabled):hover {
   filter: brightness(1.06);
@@ -197,8 +193,8 @@ button:disabled {
   border: none;
   color: var(--texto-tenue);
   cursor: pointer;
-  font-size: 14px;
-  line-height: 1;
+  display: grid;
+  place-items: center;
   padding: 3px 5px;
   border-radius: var(--radio-s);
   flex: none;
@@ -208,23 +204,17 @@ button:disabled {
   background: var(--marca-suave);
 }
 
-/* los bloques que aún no están: papel sin rellenar */
-.tarjeta-tema.proximo {
-  background: transparent;
-  border-style: dashed;
-  border-color: var(--borde-fuerte);
-  box-shadow: none;
-}
-.tarjeta-tema.proximo .icono {
-  background: var(--superficie-suave);
-  filter: grayscale(1);
+.en-preparacion {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--texto-tenue);
 }
 
 .stats {
   font-size: 0.82rem;
 }
 
-/* ---------- SIMULACROS ---------- */
 .zona-simulacro {
   margin-top: 34px;
   display: flex;
@@ -255,7 +245,7 @@ button:disabled {
   grid-row: auto;
   width: 54px;
   height: 54px;
-  font-size: 28px;
+  color: inherit;
   background: rgba(255, 255, 255, 0.14);
 }
 .tarjeta-simulacro.examen .icono {
@@ -317,12 +307,11 @@ button:disabled {
   box-shadow: none;
 }
 
-/* ---------- NAVIDAD (se quita en config/navidad.ts) ---------- */
+/* Navidad: se quita en config/navidad.ts */
 
 .cabecera .copo {
-  display: inline-block;
-  font-size: 0.6em;
-  vertical-align: 0.15em;
+  vertical-align: 0.1em;
+  color: var(--marca);
   animation: girar-copo 12s linear infinite;
 }
 @keyframes girar-copo {
@@ -332,7 +321,7 @@ button:disabled {
 }
 
 /* Un gorrito de nieve encima de cada tarjeta */
-.temas.navidad .tarjeta-tema:not(.proximo)::before,
+.temas.navidad .tarjeta-tema::before,
 .zona-simulacro.navidad .tarjeta-simulacro::before {
   content: '';
   position: absolute;
@@ -367,8 +356,6 @@ button:disabled {
   }
 }
 
-/* ---------- EFECTOS ---------- */
-
 .tarjeta-tema,
 .tarjeta-simulacro {
   animation: subir 0.5s var(--curva) backwards;
@@ -384,11 +371,11 @@ button:disabled {
 .temas > :nth-child(10) { animation-delay: 0.45s; }
 
 @media (hover: hover) {
-  .tarjeta-tema:not(.proximo):hover {
+  .tarjeta-tema:hover {
     translate: 0 -4px;
     box-shadow: var(--sombra-alta);
   }
-  .tarjeta-tema:not(.proximo):hover .icono {
+  .tarjeta-tema:hover .icono {
     rotate: -8deg;
   }
 }

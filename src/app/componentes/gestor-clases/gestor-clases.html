@@ -6,7 +6,6 @@
   <p class="aviso">{{ aviso() }}</p>
 }
 
-<!-- Alta y edicion de una clase -->
 <section class="alta">
   <h2>{{ editando() ? 'Editar clase' : 'Nueva clase' }}</h2>
 
@@ -118,7 +117,6 @@
   </form>
 </section>
 
-<!-- Listado de clases con editar y borrar -->
 <section class="listado">
   <h2>Clases subidas <span class="total">{{ clases().length }}</span></h2>
 
@@ -151,13 +149,13 @@
                     <span class="separador">·</span>
                   }
                   @if (clase.duracion) {
-                    <span>⏱ {{ clase.duracion }}</span>
+                    <span><svg lucideClock class="ico-s en-linea"></svg> {{ clase.duracion }}</span>
                   }
                 </span>
               }
             </span>
 
-            <span class="ver">▶ Ver</span>
+            <span class="ver"><svg lucidePlay class="ico-s en-linea"></svg> Ver</span>
           </a>
 
           <div class="acciones-clase">

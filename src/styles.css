@@ -79,6 +79,13 @@
   --curva: cubic-bezier(0.22, 0.61, 0.36, 1);
   --muelle: cubic-bezier(0.34, 1.56, 0.64, 1);
 
+  /* iconos: todos con el mismo trazo, y cuatro tamaños */
+  --icono-trazo: 1.75;
+  --icono-s: 16px;
+  --icono-m: 20px;
+  --icono-l: 24px;
+  --icono-xl: 28px;
+
   /* Navidad: la nieve acumulada y un mandarina para lo festivo */
   --nieve: #ffffff;
   --festivo: #ff7a59;
@@ -166,13 +173,44 @@ h4 {
   padding: 0 0.08em;
 }
 
+/* El trazo va por CSS y no en cada icono, para que no se escape ninguno */
+svg.lucide {
+  width: var(--icono-m);
+  height: var(--icono-m);
+  stroke-width: var(--icono-trazo);
+  flex: none;
+}
+svg.lucide.ico-s {
+  width: var(--icono-s);
+  height: var(--icono-s);
+}
+svg.lucide.ico-l {
+  width: var(--icono-l);
+  height: var(--icono-l);
+}
+svg.lucide.ico-xl {
+  width: var(--icono-xl);
+  height: var(--icono-xl);
+}
+
+/* icono metido en una frase: baja un poco para quedar a la altura de la letra */
+svg.lucide.en-linea {
+  vertical-align: -0.2em;
+}
+
+/* texto con un icono delante */
+.con-icono {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
 /* Las cifras no deben bailar al cambiar: todos los digitos miden igual */
 .cifra {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- EFECTOS ----------
-   Solo opacidad y desplazamientos, que no recolocan la pagina. Se usa 'translate'
+/* Efectos: solo opacidad y desplazamientos, que no recolocan la pagina. Se usa 'translate'
    y no 'transform' para no pisar los efectos al pasar el raton. Las animaciones
    acaban sin dejar rastro ('backwards'): asi las ventanas fijas siguen funcionando. */
 

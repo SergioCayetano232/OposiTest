@@ -32,16 +32,13 @@ export class PreguntasService {
   private barajarOpciones(pregunta: Pregunta): Pregunta {
     if (pregunta.noBarajar) return pregunta;
 
-    // Emparejamos cada opción con si era o no la correcta
     const opcionesConMarca = pregunta.opciones.map((texto, i) => ({
       texto,
       esCorrecta: i === pregunta.correcta,
     }));
 
-    // Barajamos ese array
     opcionesConMarca.sort(() => Math.random() - 0.5);
 
-    // Reconstruimos la pregunta con el nuevo orden
     return {
       ...pregunta,
       opciones: opcionesConMarca.map((o) => o.texto),
@@ -63,7 +60,6 @@ export class PreguntasService {
     localStorage.setItem(CLAVE_VISTAS, JSON.stringify(vistas));
   }
 
-  // Marca como vistas las preguntas de este tema
   private marcarVistas(tema: string, ids: number[]) {
     const vistas = this.getVistas();
     const previas = vistas[tema] ?? [];
@@ -73,7 +69,6 @@ export class PreguntasService {
     this.progreso.subir({ vistas: { [tema]: vistas[tema] } });
   }
 
-  // Reinicia el ciclo de un tema (olvida lo visto)
   reiniciarVistas(tema: string) {
     const vistas = this.getVistas();
     vistas[tema] = [];
@@ -113,7 +108,6 @@ export class PreguntasService {
     return this.getPorTema(tema).length;
   }
 
-  // Igual que getPorTema pero acotando también por origen
   getPorTemaYFuente(tema: string, fuente: Fuente): Pregunta[] {
     return PREGUNTAS.filter((p) => p.tema === tema && p.fuente === fuente);
   }
@@ -122,7 +116,6 @@ export class PreguntasService {
     return this.getPorTemaYFuente(tema, fuente).length;
   }
 
-  // Preguntas de una etiqueta concreta (p. ej. 'igualdad' para el Plan de Igualdad)
   // El test 'igualdad' es el del III Plan: une las 32 oficiales y las 18 con etiqueta 'iii-plan'.
   getPorEtiqueta(etiqueta: string): Pregunta[] {
     return PREGUNTAS.filter(
@@ -142,7 +135,6 @@ export class PreguntasService {
     return this.elegirConMemoria(todas, cantidad, clave);
   }
 
-  // Igual que getAleatorias pero para un bloque por etiqueta (Plan de Igualdad, etc.)
   getAleatoriasPorEtiqueta(etiqueta: string, cantidad: number): Pregunta[] {
     return this.elegirConMemoria(this.getPorEtiqueta(etiqueta), cantidad, `etq-${etiqueta}`);
   }
@@ -220,7 +212,6 @@ export class PreguntasService {
     return todas.filter((p) => !vistas.includes(p.id)).length;
   }
 
-  // baraja todo el banco y devuelve "cantidad" preguntas
   getSimulacro(cantidad: number): Pregunta[] {
     const copia = [...PREGUNTAS];
     copia.sort(() => Math.random() - 0.5);

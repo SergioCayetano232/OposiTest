@@ -3,11 +3,7 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, computed, inject, sign
 // Separacion entre bombilla y bombilla, en px
 const PASO = 56;
 
-/**
- * Tira de luces que cuelga por debajo de la barra de la cabecera. El cable va
- * en curvas y en lo mas bajo de cada curva cuelga una luz que parpadea.
- * Mide su propio ancho, porque la barra no ocupa toda la pantalla.
- */
+// Mide su propio ancho, porque la barra no ocupa toda la pantalla.
 @Component({
   selector: 'app-guirnalda',
   template: `
