@@ -40,12 +40,18 @@
 
     <nav class="enlaces" [class.abierto]="menuAbierto()">
       <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }" (click)="cerrarMenu()">Inicio</a>
-      <a routerLink="/tests" routerLinkActive="activo" (click)="cerrarMenu()">Tests</a>
+      <a
+        routerLink="/tests"
+        [class.activo]="enTests()"
+        [attr.aria-current]="enTests() ? 'page' : null"
+        (click)="cerrarMenu()"
+      >Tests</a>
       <!-- Clases, apuntes y flashcards van juntos en un desplegable: sueltos no cabian -->
       @if (auth.haEntrado()) {
         <div class="con-submenu">
           <button
             class="abre-submenu"
+            [class.activo]="enMaterial()"
             (click)="alternarMaterial()"
             [attr.aria-expanded]="materialAbierto()"
           >

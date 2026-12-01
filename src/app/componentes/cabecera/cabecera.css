@@ -154,7 +154,8 @@
   color: var(--texto);
   background: var(--superficie-suave);
 }
-.enlaces a.activo {
+.enlaces a.activo,
+.abre-submenu.activo {
   color: var(--marca);
   background: var(--marca-suave);
   font-weight: 600;

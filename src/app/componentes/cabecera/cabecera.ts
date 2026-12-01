@@ -1,5 +1,7 @@
-import { Component, inject, signal } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { filter, map } from 'rxjs';
 import {
   LucideChevronDown,
   LucideFileText,
@@ -42,6 +44,18 @@ export class Cabecera {
   private sincronizar = inject(SincronizarService);
   private router = inject(Router);
   navidad = NAVIDAD;
+
+  // routerLinkActive no sirve aqui: "Material" no tiene ruta propia, y dentro
+  // de un test la ruta es /test/..., no /tests
+  private ruta = toSignal(
+    this.router.events.pipe(
+      filter((evento) => evento instanceof NavigationEnd),
+      map(() => this.router.url),
+    ),
+    { initialValue: this.router.url },
+  );
+  enMaterial = computed(() => /^\/(clases|apuntes|flashcards-grupales)\b/.test(this.ruta()));
+  enTests = computed(() => /^\/tests?(\/|\?|$)/.test(this.ruta()));
 
   menuAbierto = signal(false);
 
