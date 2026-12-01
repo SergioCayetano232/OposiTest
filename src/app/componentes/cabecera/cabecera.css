@@ -339,14 +339,15 @@
   .demo {
     margin-left: -6px;
   }
-  /* en pantallas muy estrechas el globo se pega a la izquierda para no salirse */
+  /* en pantallas muy estrechas el globo se pega a la izquierda para no salirse.
+     Oculto tambien cuenta para el scroll: con 60px se salia 27px a 320 */
   .globo {
-    left: -60px;
+    left: -140px;
     translate: 0 0;
   }
-  /* la flecha sigue apuntando al centro de la chapa: 60px del desplazamiento
+  /* la flecha sigue apuntando al centro de la chapa: 140px del desplazamiento
      mas la mitad de lo que mide la chapa */
   .globo::before {
-    left: calc(60px + 26px);
+    left: calc(140px + 26px);
   }
 }
