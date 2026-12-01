@@ -48,8 +48,9 @@
       >Tests</a>
       <!-- Clases, apuntes y flashcards van juntos en un desplegable: sueltos no cabian -->
       @if (auth.haEntrado()) {
-        <div class="con-submenu">
+        <div class="con-submenu" #conSubmenu>
           <button
+            #botonMaterial
             class="abre-submenu"
             [class.activo]="enMaterial()"
             (click)="alternarMaterial()"
