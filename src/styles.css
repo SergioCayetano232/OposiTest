@@ -41,7 +41,8 @@
   /* textos */
   --texto: #15211e;
   --texto-suave: #4b5c57;
-  --texto-tenue: #788a84;
+  /* 4,6 sobre el fondo de la pagina, que es mas oscuro que el de las tarjetas */
+  --texto-tenue: #62726d;
   --texto-inactivo: #56645f;
   --sobre-marca: #ffffff;
   /* para oscurecer un color en una mezcla (color-mix) */
@@ -121,7 +122,7 @@
 
   --texto: #e5eeeb;
   --texto-suave: #9db0aa;
-  --texto-tenue: #6d817b;
+  --texto-tenue: #7a8f88;
   --texto-inactivo: #b4c2bd;
   --sobre-marca: #ffffff;
 
