@@ -362,19 +362,40 @@ async function restaurarFlashcards(ids) {
   );
 }
 
-// Tres tests ya hechos por el alumno de prueba, para que la lista de tests no
-// salga vacia. La nota es la del examen: (aciertos - fallos / 3) / preguntas * 10.
+// Tests ya hechos por el alumno de prueba, para que la lista de tests salga con
+// progreso en varios temas. La nota es la del examen: (aciertos - fallos / 3) / preguntas * 10.
 const INTENTOS = [
+  { tema: 'convenio-propias', haceDias: 10, aciertos: 21, fallos: 6, enBlanco: 3 },
+  { tema: 'prl-propias', haceDias: 8, aciertos: 16, fallos: 2, enBlanco: 2 },
+  { tema: 'lengua-propias', haceDias: 7, aciertos: 19, fallos: 7, enBlanco: 4 },
+  { tema: 'convenio-propias', haceDias: 6, aciertos: 15, fallos: 3, enBlanco: 2 },
+  { tema: 'prl-examen', haceDias: 5, aciertos: 9, fallos: 4, enBlanco: 2 },
+  { tema: 'mates-propias', haceDias: 4, aciertos: 6, fallos: 2, enBlanco: 2 },
   { tema: 'prl-propias', haceDias: 3, aciertos: 14, fallos: 4, enBlanco: 2 },
   { tema: 'lengua-examen', haceDias: 2, aciertos: 6, fallos: 3, enBlanco: 1 },
   { tema: 'ejemplo-1', haceDias: 1, aciertos: 16, fallos: 3, enBlanco: 1 },
 ];
 
-// Las preguntas que salieron en los dos tests por tema (ids del banco publico
-// de src/app/data/preguntas.ts). El simulacro no lleva memoria de vistas.
+// Las preguntas que salieron en esos tests (ids del banco publico de
+// src/app/data/preguntas.ts): tantas por bloque como suman sus intentos.
+// El simulacro no lleva memoria de vistas.
 const VISTAS = {
-  'prl-propias': [76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95],
+  'convenio-propias': [
+    14, 15, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537,
+    538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554, 555,
+    556, 557, 558, 559, 560, 561, 562, 563, 564, 565, 566, 567, 568,
+  ],
+  'prl-propias': [
+    76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98,
+    99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115,
+  ],
+  'prl-examen': [862, 863, 864, 865, 866, 867, 868, 869, 870, 871, 872, 873, 874, 875, 876],
+  'lengua-propias': [
+    26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49,
+    50, 1860, 1861, 1862, 1863, 1864, 1865,
+  ],
   'lengua-examen': [973, 974, 975, 976, 977, 978, 979, 980, 981, 982],
+  'mates-propias': [51, 52, 53, 54, 55, 56, 57, 58, 59, 60],
 };
 
 // Redondea igual que la pantalla del test: primero los puntos y luego la nota
