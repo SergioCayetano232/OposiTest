@@ -33,7 +33,16 @@
   <form (ngSubmit)="entrar()">
     <div class="campo">
       <label for="email">Usuario</label>
-      <input id="email" type="text" name="email" [(ngModel)]="email" required autocomplete="username" />
+      <input
+        id="email"
+        type="text"
+        name="email"
+        [(ngModel)]="email"
+        required
+        autocomplete="username"
+        spellcheck="false"
+        autocapitalize="none"
+      />
     </div>
 
     <div class="campo">

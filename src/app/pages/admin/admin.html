@@ -99,6 +99,8 @@
             [(ngModel)]="email"
             required
             autocomplete="off"
+            spellcheck="false"
+            autocapitalize="none"
             placeholder="alumno&#64;example.com"
           />
         </div>
@@ -141,7 +143,9 @@
               name="password"
               [(ngModel)]="password"
               required
-              autocomplete="off"
+              autocomplete="new-password"
+              spellcheck="false"
+              autocapitalize="none"
               placeholder="mínimo 8, con letra y número"
             />
             <button type="button" class="btn-generar" (click)="generarPassword()" title="Generar" aria-label="Generar contraseña">
