@@ -306,58 +306,6 @@ main.contenido > :not(router-outlet) {
   75% { translate: -3px 0; }
 }
 
-/* Portada: los textos entran escalonados */
-.entra {
-  animation: subir 0.6s var(--curva) backwards;
-}
-.entra.e1 { animation-delay: 0.06s; }
-.entra.e2 { animation-delay: 0.14s; }
-.entra.e3 { animation-delay: 0.24s; }
-.entra.e4 { animation-delay: 0.34s; }
-.entra.e5 { animation-delay: 0.44s; }
-.entra-sello {
-  animation: brotar 0.7s var(--muelle) 0.2s backwards;
-}
-
-/* Lo que aparece al bajar. Donde el navegador no lo soporta, se ve sin animar */
-@supports (animation-timeline: view()) {
-  .revela {
-    animation: subir linear backwards;
-    animation-timeline: view();
-    animation-range: entry 0% entry 38%;
-  }
-}
-
-/* Un brillo cruza el boton al pasar el raton */
-.con-brillo {
-  position: relative;
-  overflow: hidden;
-}
-.con-brillo::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 35%, color-mix(in srgb, var(--sobre-marca) 30%, transparent) 50%, transparent 65%);
-  translate: -100% 0;
-  transition: translate 0.6s var(--curva);
-  pointer-events: none;
-}
-
-@keyframes flotar {
-  50% {
-    translate: 0 -8px;
-  }
-}
-.flota {
-  animation: flotar 6s ease-in-out infinite;
-}
-
-@media (hover: hover) {
-  .con-brillo:hover::after {
-    translate: 100% 0;
-  }
-}
-
 /* Quien prefiera que no se mueva nada, que no se mueva */
 @media (prefers-reduced-motion: reduce) {
   * {

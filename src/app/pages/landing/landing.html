@@ -19,18 +19,18 @@
       @if (navidad) {
         <span class="festivo"><svg lucideGift class="regalo ico-s"></svg> Felices fiestas · La demo también se ha puesto el gorro</span>
       }
-      <span class="eyebrow entra e1">Demo · datos de ejemplo</span>
-      <h1 class="entra e2">Prepara la oposición <span class="subrayado">a&nbsp;base de tests</span>.</h1>
-      <p class="lead entra e3">
+      <span class="eyebrow">Demo · datos de ejemplo</span>
+      <h1>Prepara la oposición <span class="subrayado">a&nbsp;base de tests</span>.</h1>
+      <p class="lead">
         Esta es la demo de una plataforma que hice para una academia. Tiene más de 2.100
         preguntas, simulacros con reloj, apuntes, clases y flashcards. Entra con una cuenta de
         prueba y trastea.
       </p>
-      <div class="cta entra e4">
+      <div class="cta">
         @if (auth.haEntrado()) {
-          <a class="btn solido con-brillo" routerLink="/tests">Ir a los tests <svg lucideArrowRight class="ico-s en-linea"></svg></a>
+          <a class="btn solido" routerLink="/tests">Ir a los tests <svg lucideArrowRight class="ico-s en-linea"></svg></a>
         } @else {
-          <button class="btn solido con-brillo" (click)="entrarDemo('alumno')" [disabled]="entrando()">
+          <button class="btn solido" (click)="entrarDemo('alumno')" [disabled]="entrando()">
             @if (entrando() === 'alumno') {
               Entrando…
             } @else {
@@ -43,7 +43,7 @@
         }
       </div>
       @if (error()) {
-        <p class="error-demo entra" role="alert">{{ error() }}</p>
+        <p class="error-demo" role="alert">{{ error() }}</p>
       }
     </div>
 
@@ -82,7 +82,7 @@
 
 <section class="bloque" id="incluye">
   <div class="env">
-    <div class="cab revela">
+    <div class="cab">
       <h2>Lo que hay dentro</h2>
       <p>Seis apartados para el alumno y un panel para el profesor.</p>
     </div>
@@ -163,7 +163,7 @@
 
 <section class="bloque" id="tecnica">
   <div class="env">
-    <div class="cab revela">
+    <div class="cab">
       <h2>Cómo está hecha</h2>
     </div>
     <div class="recursos">
@@ -192,7 +192,7 @@
       <h2>Está en GitHub</h2>
       <p>Puedes ver cómo está hecha por dentro. Lo publico como muestra de mi trabajo; no tiene licencia de uso.</p>
     </div>
-    <div class="vias revela">
+    <div class="vias">
       <a class="via" [href]="repositorio" target="_blank" rel="noopener">
         <svg lucideFolderGit2 class="em ico-l"></svg>
         <span><b>Repositorio</b><span>SergioCayetano232/OposiTest</span></span>
