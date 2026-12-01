@@ -30,9 +30,9 @@ export class Landing {
   repositorio = 'https://github.com/SergioCayetano232/OposiTest';
 
   // El tema se elige con el boton de la cabecera, no con el del sistema, asi que
-  // un <picture> con media no valdria: elijo aqui la del tema y solo baja esa.
-  captura(pantalla: string) {
-    return `capturas/${pantalla}-${this.tema.tema()}.webp`;
+  // el media del <picture> solo decide el tamaño; el tema lo pongo aqui.
+  captura(pantalla: string, movil = false) {
+    return `capturas/${pantalla}${movil ? '-movil' : ''}-${this.tema.tema()}.webp`;
   }
 
   // Que boton de prueba esta esperando respuesta

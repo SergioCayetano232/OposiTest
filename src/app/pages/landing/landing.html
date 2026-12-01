@@ -47,14 +47,22 @@
       }
     </div>
 
-    <img
-      class="captura"
-      [src]="captura('tests')"
-      width="1400"
-      height="957"
-      alt="La pantalla de tests: cada tema con sus preguntas propias y oficiales y lo que lleva hecho el alumno"
-      fetchpriority="high"
-    />
+    <picture>
+      <source
+        media="(max-width: 600px)"
+        [srcset]="captura('tests', true)"
+        width="780"
+        height="1334"
+      />
+      <img
+        class="captura"
+        [src]="captura('tests')"
+        width="1400"
+        height="957"
+        alt="La pantalla de tests: cada tema con sus preguntas propias y oficiales y lo que lleva hecho el alumno"
+        fetchpriority="high"
+      />
+    </picture>
   </div>
 
   <!-- Navidad: nieve acumulada sobre la banda de abajo, con dos arbolitos -->
@@ -96,14 +104,22 @@
             y en blanco ni suma ni resta.
           </p>
         </div>
-        <img
-          class="captura"
-          [src]="captura('simulacro')"
-          width="1400"
-          height="753"
-          alt="Un simulacro a medias, en la pregunta 24 de 50, con el reloj en marcha"
-          loading="lazy"
-        />
+        <picture>
+          <source
+            media="(max-width: 600px)"
+            [srcset]="captura('simulacro', true)"
+            width="780"
+            height="1168"
+          />
+          <img
+            class="captura"
+            [src]="captura('simulacro')"
+            width="1400"
+            height="753"
+            alt="Un simulacro a medias, en la pregunta 24 de 50, con el reloj en marcha"
+            loading="lazy"
+          />
+        </picture>
       </article>
       <article class="pantalla">
         <div class="pantalla-txt">
@@ -113,28 +129,44 @@
             explicación.
           </p>
         </div>
-        <img
-          class="captura"
-          [src]="captura('resultado')"
-          width="1400"
-          height="984"
-          alt="El resultado de un test de diez preguntas, un 6,33, con el repaso de las falladas abierto"
-          loading="lazy"
-        />
+        <picture>
+          <source
+            media="(max-width: 600px)"
+            [srcset]="captura('resultado', true)"
+            width="780"
+            height="1440"
+          />
+          <img
+            class="captura"
+            [src]="captura('resultado')"
+            width="1400"
+            height="984"
+            alt="El resultado de un test de diez preguntas, un 6,33, con el repaso de las falladas abierto"
+            loading="lazy"
+          />
+        </picture>
       </article>
       <article class="pantalla">
         <div class="pantalla-txt">
           <h3>Flashcards en grupo</h3>
           <p>Las escriben los alumnos y las revisa el profesor. Tienen votos y repaso espaciado.</p>
         </div>
-        <img
-          class="captura"
-          [src]="captura('flashcards')"
-          width="1400"
-          height="984"
-          alt="Las flashcards del grupo, cada una con su tema, si la ha verificado el profesor y sus votos"
-          loading="lazy"
-        />
+        <picture>
+          <source
+            media="(max-width: 600px)"
+            [srcset]="captura('flashcards', true)"
+            width="780"
+            height="1346"
+          />
+          <img
+            class="captura"
+            [src]="captura('flashcards')"
+            width="1400"
+            height="984"
+            alt="Las flashcards del grupo, cada una con su tema, si la ha verificado el profesor y sus votos"
+            loading="lazy"
+          />
+        </picture>
       </article>
       <article class="pantalla">
         <div class="pantalla-txt">
@@ -144,14 +176,22 @@
             la revisión de las flashcards.
           </p>
         </div>
-        <img
-          class="captura"
-          [src]="captura('panel')"
-          width="1400"
-          height="984"
-          alt="El panel del profesor, con el alta de alumnos y las dos cuentas de prueba"
-          loading="lazy"
-        />
+        <picture>
+          <source
+            media="(max-width: 600px)"
+            [srcset]="captura('panel', true)"
+            width="780"
+            height="730"
+          />
+          <img
+            class="captura"
+            [src]="captura('panel')"
+            width="1400"
+            height="984"
+            alt="El panel del profesor, con el alta de alumnos y las dos cuentas de prueba"
+            loading="lazy"
+          />
+        </picture>
       </article>
     </div>
     <p class="ademas">
