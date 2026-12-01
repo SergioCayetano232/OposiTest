@@ -70,9 +70,7 @@ export class Cabecera {
   }
 
   salir() {
-    // El progreso queda en el servidor; de este equipo lo borramos
-    this.sincronizar.alSalir();
-    this.auth.cerrarSesion();
+    this.sincronizar.salir();
     this.cerrarMenu();
     this.router.navigate(['/']);
   }

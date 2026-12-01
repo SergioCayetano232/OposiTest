@@ -1,4 +1,5 @@
 import { Injectable, inject } from '@angular/core';
+import { AuthService } from './auth.service';
 import { EstadisticasService } from './estadisticas.service';
 import { PreguntasService } from './preguntas.service';
 import { ProgresoService } from './progreso.service';
@@ -10,6 +11,7 @@ export class SincronizarService {
   private progreso = inject(ProgresoService);
   private estadisticas = inject(EstadisticasService);
   private preguntas = inject(PreguntasService);
+  private auth = inject(AuthService);
 
   // Al entrar: baja lo que el alumno tenga guardado y lo mezcla con lo de
   // este navegador. Si falla, se sigue con lo local y ya se subira luego.
@@ -26,5 +28,11 @@ export class SincronizarService {
   alSalir(): void {
     this.estadisticas.limpiar();
     this.preguntas.limpiarVistas();
+  }
+
+  // El boton de Salir, que esta en la cabecera y en el pie
+  salir(): void {
+    this.alSalir();
+    this.auth.cerrarSesion();
   }
 }

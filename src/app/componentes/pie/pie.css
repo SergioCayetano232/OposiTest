@@ -44,7 +44,13 @@
   color: var(--texto-tenue);
   margin-bottom: 12px;
 }
-.col a {
+.contenido.con-sesion {
+  grid-template-columns: 2fr 1fr 1fr;
+}
+
+/* Salir es un boton, pero en el pie va igual que los enlaces */
+.col a,
+.col button {
   display: block;
   width: fit-content;
   color: var(--texto-suave);
@@ -53,7 +59,15 @@
   margin-bottom: 8px;
   transition: color var(--transicion);
 }
-.col a:hover {
+.col button {
+  font-family: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.col a:hover,
+.col button:hover {
   color: var(--marca);
 }
 
@@ -74,6 +88,12 @@
   .contenido {
     grid-template-columns: 1fr;
     gap: 22px;
+  }
+  .contenido.con-sesion {
+    grid-template-columns: 1fr 1fr;
+  }
+  .con-sesion .marca-col {
+    grid-column: 1 / -1;
   }
   /* sitio para el boton de la nieve, que va fijo abajo a la izquierda */
   .pie.navidad .aviso {
