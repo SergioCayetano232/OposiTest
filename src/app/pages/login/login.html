@@ -11,11 +11,11 @@
   }
 
   @if (error) {
-    <p class="error">{{ error }}</p>
+    <p class="error" role="alert">{{ error }}</p>
   }
 
   @if (auth.despertando()) {
-    <p class="aviso">Conectando con el servidor...</p>
+    <p class="aviso" role="status">Conectando con el servidor...</p>
   }
 
   <!-- Cuentas de prueba: se entra sin escribir nada -->
