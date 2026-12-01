@@ -19,18 +19,18 @@
       @if (navidad) {
         <span class="festivo"><svg lucideGift class="regalo ico-s"></svg> Felices fiestas · La demo también se ha puesto el gorro</span>
       }
-      <span class="eyebrow entra e1">Demo · datos de ejemplo</span>
-      <h1 class="entra e2">Prepara la oposición <span class="subrayado">a&nbsp;base de tests</span>.</h1>
-      <p class="lead entra e3">
+      <span class="eyebrow">Demo · datos de ejemplo</span>
+      <h1>Prepara la oposición <span class="subrayado">a&nbsp;base de tests</span>.</h1>
+      <p class="lead">
         Esta es la demo de una plataforma que hice para una academia. Tiene más de 2.100
         preguntas, simulacros con reloj, apuntes, clases y flashcards. Entra con una cuenta de
         prueba y trastea.
       </p>
-      <div class="cta entra e4">
+      <div class="cta">
         @if (auth.haEntrado()) {
-          <a class="btn solido con-brillo" routerLink="/tests">Ir a los tests <svg lucideArrowRight class="ico-s en-linea"></svg></a>
+          <a class="btn solido" routerLink="/tests">Ir a los tests <svg lucideArrowRight class="ico-s en-linea"></svg></a>
         } @else {
-          <button class="btn solido con-brillo" (click)="entrarDemo('alumno')" [disabled]="entrando()">
+          <button class="btn solido" (click)="entrarDemo('alumno')" [disabled]="entrando()">
             @if (entrando() === 'alumno') {
               Entrando…
             } @else {
@@ -43,34 +43,26 @@
         }
       </div>
       @if (error()) {
-        <p class="error-demo entra" role="alert">{{ error() }}</p>
+        <p class="error-demo" role="alert">{{ error() }}</p>
       }
     </div>
 
-    <!-- Una hoja de examen ya corregida, con el logo arriba -->
-    <div class="sello entra-sello" aria-hidden="true">
-      <div class="hoja">
-        <div class="hoja-cab">
-          <span class="logo">
-            <img src="logo.svg" alt="" width="48" height="48" />
-            @if (navidad) {
-              <app-gorro class="gorro" />
-            }
-          </span>
-          <span class="renglon corto"></span>
-        </div>
-        @for (fila of filas; track fila.n) {
-          <div class="fila">
-            <span class="num">{{ fila.n }}</span>
-            @for (letra of ['A', 'B', 'C']; track letra; let i = $index) {
-              <span class="burbuja" [class.marcada]="i === fila.marcada">{{ letra }}</span>
-            }
-            <span class="renglon"></span>
-          </div>
-        }
-        <span class="nota">9,5</span>
-      </div>
-    </div>
+    <picture>
+      <source
+        media="(max-width: 600px)"
+        [srcset]="captura('tests', true)"
+        width="780"
+        height="1334"
+      />
+      <img
+        class="captura"
+        [src]="captura('tests')"
+        width="1400"
+        height="957"
+        alt="La pantalla de tests: cada tema con sus preguntas propias y oficiales y lo que lleva hecho el alumno"
+        fetchpriority="high"
+      />
+    </picture>
   </div>
 
   <!-- Navidad: nieve acumulada sobre la banda de abajo, con dos arbolitos -->
@@ -98,118 +90,137 @@
 
 <section class="bloque" id="incluye">
   <div class="env">
-    <div class="cab revela">
-      <span class="eyebrow">Qué incluye</span>
+    <div class="cab">
       <h2>Lo que hay dentro</h2>
-      <p>Seis apartados para el alumno y un panel para el profesor.</p>
     </div>
-    <div class="servicios">
-      <article class="ficha revela">
-        <div class="ic"><svg lucideListChecks class="ico-l"></svg></div>
-        <h3>Tests y simulacros</h3>
-        <ul>
-          <li>Tests por tema que no repiten preguntas</li>
-          <li>Simulacros con reloj y penalización</li>
-          <li>Repaso de las falladas con explicación</li>
-        </ul>
-      </article>
-      <article class="ficha revela">
-        <div class="ic"><svg lucideFileText class="ico-l"></svg></div>
-        <h3>Apuntes en PDF</h3>
-        <ul>
-          <li>Ordenados por tema</li>
-          <li>Se descargan con una <b>marca de agua</b> con el nombre de quien los baja</li>
-        </ul>
-      </article>
-      <article class="ficha revela">
-        <div class="ic"><svg lucideVideo class="ico-l"></svg></div>
-        <h3>Clases grabadas</h3>
-        <ul>
-          <li>Enlaces a YouTube, ordenados por clase y por partes</li>
-          <li>Con su fecha y su duración</li>
-        </ul>
-      </article>
-      <article class="ficha revela">
-        <div class="ic"><svg lucideMessagesSquare class="ico-l"></svg></div>
-        <h3>Dudas comunes</h3>
-        <ul>
-          <li>Las preguntas que más se repiten, con su respuesta</li>
-          <li>Filtradas por tema, para encontrar la tuya rápido</li>
-        </ul>
-      </article>
-      <article class="ficha revela">
-        <div class="ic"><svg lucideLayers class="ico-l"></svg></div>
-        <h3>Flashcards en grupo</h3>
-        <ul>
-          <li>Las escriben los alumnos y las revisa el profesor</li>
-          <li>Con votos y <b>repaso espaciado</b></li>
-        </ul>
-      </article>
-      <article class="ficha revela">
-        <div class="ic"><svg lucideWrench class="ico-l"></svg></div>
-        <h3>Panel de administración</h3>
-        <ul>
-          <li>Cuentas de alumnos</li>
-          <li>Clases, apuntes, dudas y revisión de flashcards</li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="bloque tests" id="tests">
-  <div class="env">
-    <div class="caja revela">
-      <div class="lado-txt">
-        <span class="eyebrow">Módulo de tests</span>
-        <h2>La nota sale como en el examen</h2>
-        <p>
-          Cada intento baraja las preguntas y las opciones. Y puntúa igual que el examen:
-          acierto +1, fallo −⅓, y en blanco ni suma ni resta.
-        </p>
-        <div class="stats">
-          <div><b class="cifra">+2.100</b><span>Preguntas</span></div>
-          <div><b>∞</b><span>Tests</span></div>
-          <div><b class="cifra">−⅓</b><span>Por fallo</span></div>
+    <div class="pantallas">
+      <article class="pantalla">
+        <div class="pantalla-txt">
+          <h3>Tests y simulacros</h3>
+          <p>
+            Los tests van por tema y no repiten preguntas. Cada intento baraja las preguntas y las
+            opciones, y los simulacros llevan reloj y puntúan como el examen: acierto +1, fallo −⅓
+            y en blanco ni suma ni resta.
+          </p>
         </div>
-        <a class="btn solido con-brillo" routerLink="/tests">Entrar a los tests <svg lucideArrowRight class="ico-s en-linea"></svg></a>
-      </div>
-      <div class="demo flota">
-        <div class="q">
-          <p>En un test con penalización, ¿cuánto suma una pregunta en blanco?</p>
-          <div class="op"><span class="k">A</span> −⅓ de punto</div>
-          <div class="op ok"><span class="k">B</span> Nada: ni suma ni resta</div>
-          <div class="op"><span class="k">C</span> Medio punto</div>
+        <picture>
+          <source
+            media="(max-width: 600px)"
+            [srcset]="captura('simulacro', true)"
+            width="780"
+            height="1168"
+          />
+          <img
+            class="captura"
+            [src]="captura('simulacro')"
+            width="1400"
+            height="753"
+            alt="Un simulacro a medias, en la pregunta 24 de 50, con el reloj en marcha"
+            loading="lazy"
+          />
+        </picture>
+      </article>
+      <article class="pantalla">
+        <div class="pantalla-txt">
+          <h3>Repaso de las falladas</h3>
+          <p>
+            Al terminar sale la nota y puedes repasar las que has fallado, cada una con su
+            explicación.
+          </p>
         </div>
-      </div>
+        <picture>
+          <source
+            media="(max-width: 600px)"
+            [srcset]="captura('resultado', true)"
+            width="780"
+            height="1440"
+          />
+          <img
+            class="captura"
+            [src]="captura('resultado')"
+            width="1400"
+            height="984"
+            alt="El resultado de un test de diez preguntas, un 6,33, con el repaso de las falladas abierto"
+            loading="lazy"
+          />
+        </picture>
+      </article>
+      <article class="pantalla">
+        <div class="pantalla-txt">
+          <h3>Flashcards en grupo</h3>
+          <p>Las escriben los alumnos y las revisa el profesor. Tienen votos y repaso espaciado.</p>
+        </div>
+        <picture>
+          <source
+            media="(max-width: 600px)"
+            [srcset]="captura('flashcards', true)"
+            width="780"
+            height="1346"
+          />
+          <img
+            class="captura"
+            [src]="captura('flashcards')"
+            width="1400"
+            height="984"
+            alt="Las flashcards del grupo, cada una con su tema, si la ha verificado el profesor y sus votos"
+            loading="lazy"
+          />
+        </picture>
+      </article>
+      <article class="pantalla">
+        <div class="pantalla-txt">
+          <h3>Panel del profesor</h3>
+          <p>
+            Desde aquí se llevan las cuentas de los alumnos, las clases, los apuntes, las dudas y
+            la revisión de las flashcards.
+          </p>
+        </div>
+        <picture>
+          <source
+            media="(max-width: 600px)"
+            [srcset]="captura('panel', true)"
+            width="780"
+            height="730"
+          />
+          <img
+            class="captura"
+            [src]="captura('panel')"
+            width="1400"
+            height="984"
+            alt="El panel del profesor, con el alta de alumnos y las dos cuentas de prueba"
+            loading="lazy"
+          />
+        </picture>
+      </article>
     </div>
+    <p class="ademas">
+      Además hay apuntes en PDF, que se descargan con una marca de agua con el nombre de quien los
+      baja, clases grabadas y dudas comunes.
+    </p>
   </div>
 </section>
 
 <section class="bloque" id="tecnica">
   <div class="env">
-    <div class="cab revela">
-      <span class="eyebrow">Por dentro</span>
+    <div class="cab">
       <h2>Cómo está hecha</h2>
     </div>
     <div class="recursos">
-      <article class="rec revela">
-        <div class="top-ic"><svg lucideMonitor class="em ico-xl"></svg><h3>La web</h3></div>
-        <span class="chip marca">Angular</span>
+      <div>
+        <h3>La web</h3>
         <p>
           Angular 20 con componentes standalone, signals y guards. El CSS es propio, sin
           librerías de componentes. Tiene modo oscuro y el progreso se guarda en el servidor.
         </p>
-      </article>
-      <article class="rec revela">
-        <div class="top-ic"><svg lucideServer class="em ico-xl"></svg><h3>La API</h3></div>
-        <span class="chip acento">Vercel + MongoDB</span>
+      </div>
+      <div>
+        <h3>La API</h3>
         <p>
           Funciones serverless en el mismo dominio que la web, MongoDB con Mongoose y sesión
           con JWT. Cada PDF se marca con el nombre de quien lo descarga, en el momento, con
           pdf-lib.
         </p>
-      </article>
+      </div>
     </div>
   </div>
 </section>
@@ -217,14 +228,13 @@
 <section class="contacto" id="codigo">
   <div class="env">
     <div>
-      <span class="eyebrow claro">El código</span>
       <h2>Está en GitHub</h2>
       <p>Puedes ver cómo está hecha por dentro. Lo publico como muestra de mi trabajo; no tiene licencia de uso.</p>
     </div>
-    <div class="vias revela">
+    <div class="vias">
       <a class="via" [href]="repositorio" target="_blank" rel="noopener">
         <svg lucideFolderGit2 class="em ico-l"></svg>
-        <span><b>Repositorio</b><span>SergioCayetano232/OposiTest</span></span>
+        <span><b>Repositorio</b><span translate="no">SergioCayetano232/OposiTest</span></span>
       </a>
       <a class="via" routerLink="/login">
         <svg lucideKeyRound class="em ico-l"></svg>
