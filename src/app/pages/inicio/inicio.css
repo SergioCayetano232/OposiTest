@@ -108,7 +108,7 @@
 .accesos .btn-problemas {
   background: var(--texto);
   color: var(--fondo);
-  box-shadow: 0 3px 0 color-mix(in srgb, var(--texto) 60%, #000);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--texto) 60%, var(--negro));
 }
 .accesos a[href]:hover {
   filter: brightness(1.06);
@@ -261,10 +261,10 @@
   width: 54px;
   height: 54px;
   color: inherit;
-  background: rgba(255, 255, 255, 0.14);
+  background: color-mix(in srgb, var(--sobre-marca) 14%, transparent);
 }
 .tarjeta-simulacro.examen .icono {
-  background: rgba(0, 0, 0, 0.08);
+  background: color-mix(in srgb, var(--negro) 8%, transparent);
 }
 
 /* el texto ocupa el hueco y empuja la nota y el boton a la derecha */
@@ -319,7 +319,7 @@
   box-shadow: none;
 }
 .tarjeta-simulacro > a[aria-disabled='true'] {
-  background: rgba(255, 255, 255, 0.2);
+  background: color-mix(in srgb, var(--sobre-marca) 20%, transparent);
   color: inherit;
   box-shadow: none;
 }

@@ -395,7 +395,7 @@ textarea:focus {
   justify-content: center;
   align-items: safe center;
   padding: 16px;
-  background: color-mix(in srgb, var(--marca-hondo) 82%, #000);
+  background: color-mix(in srgb, var(--marca-hondo) 82%, var(--negro));
   overflow-y: auto;
   /* al llegar al final del dialogo, la rueda no sigue moviendo la pagina de detras */
   overscroll-behavior: contain;
@@ -494,7 +494,7 @@ textarea:focus {
 .pista-estudio {
   margin-top: 16px;
   text-align: center;
-  color: rgba(255, 255, 255, 0.8);
+  color: color-mix(in srgb, var(--sobre-marca) 80%, transparent);
 }
 
 .resumen {

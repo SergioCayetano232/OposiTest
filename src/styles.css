@@ -19,6 +19,8 @@
 }
 
 :root {
+  color-scheme: light;
+
   /* tinta: el color de la marca. "-boton" es el que lleva texto blanco encima */
   --marca: #0b6e63;
   --marca-boton: #0b6e63;
@@ -42,6 +44,8 @@
   --texto-tenue: #788a84;
   --texto-inactivo: #56645f;
   --sobre-marca: #ffffff;
+  /* para oscurecer un color en una mezcla (color-mix) */
+  --negro: #000000;
 
   /* bordes */
   --borde: #dce5e1;
@@ -95,6 +99,8 @@
 }
 
 :root[data-tema='oscuro'] {
+  color-scheme: dark;
+
   /* la tinta se aclara para leerse sobre el fondo; la del boton sigue oscura
      para que el texto blanco de encima se lea */
   --marca: #43cdb8;
@@ -325,7 +331,7 @@ main.contenido > :not(router-outlet) {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.3) 50%, transparent 65%);
+  background: linear-gradient(110deg, transparent 35%, color-mix(in srgb, var(--sobre-marca) 30%, transparent) 50%, transparent 65%);
   translate: -100% 0;
   transition: translate 0.6s var(--curva);
   pointer-events: none;

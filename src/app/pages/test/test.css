@@ -448,12 +448,12 @@
 .filtro.ok.activo {
   background: var(--exito);
   border-color: var(--exito);
-  color: #fff;
+  color: var(--sobre-marca);
 }
 .filtro.ko.activo {
   background: var(--error);
   border-color: var(--error);
-  color: #fff;
+  color: var(--sobre-marca);
 }
 
 .tarjeta-repaso {
