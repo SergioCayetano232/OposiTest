@@ -134,6 +134,7 @@
 .accesos a[aria-disabled='true'] {
   background: var(--superficie-suave);
   color: var(--texto-tenue);
+  opacity: var(--opacidad-desactivado);
   box-shadow: none;
   cursor: not-allowed;
 }

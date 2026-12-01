@@ -83,6 +83,9 @@
   --fuente-titulo: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
   --fuente-texto: 'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
 
+  /* Con el tenue a 4,5 un boton desactivado ya no se distinguia por el color */
+  --opacidad-desactivado: 0.55;
+
   /* movimiento */
   --transicion: 0.18s ease;
   --curva: cubic-bezier(0.22, 0.61, 0.36, 1);
