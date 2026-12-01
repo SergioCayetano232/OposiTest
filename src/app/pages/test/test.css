@@ -448,7 +448,7 @@
 .filtro.ok.activo {
   background: var(--exito);
   border-color: var(--exito);
-  color: var(--sobre-marca);
+  color: var(--sobre-exito);
 }
 .filtro.ko.activo {
   background: var(--error);

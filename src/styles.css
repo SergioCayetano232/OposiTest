@@ -54,6 +54,7 @@
   /* estados */
   --exito: #1f7a4d;
   --exito-fondo: #e6f5ec;
+  --sobre-exito: #ffffff;
   --error: #b4233c;
   --error-fondo: #fcebee;
   --error-borde: #f3c4cc;
@@ -128,6 +129,8 @@
 
   --exito: #4cc485;
   --exito-fondo: #13281d;
+  /* el verde de oscuro es claro: el blanco encima no se leia */
+  --sobre-exito: #0b1311;
   --error: #f0788d;
   --error-fondo: #2c161b;
   --error-borde: #4a2630;
