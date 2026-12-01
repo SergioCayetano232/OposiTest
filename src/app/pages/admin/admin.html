@@ -4,45 +4,68 @@
     <p>Las cuentas de los alumnos, las clases, los apuntes y las dudas.</p>
   </header>
 
-  <div class="pestanas" role="tablist">
+  <!-- Con las flechas se pasa de una pestaña a otra; el tabulador entra en la elegida -->
+  <div
+    class="pestanas"
+    role="tablist"
+    aria-label="Secciones del panel"
+    (keydown)="moverPestana($event)"
+  >
     <button
+      type="button"
       class="pestana"
       role="tab"
+      id="pestana-alumnos"
+      aria-controls="panel-admin"
       [class.activa]="pestana() === 'alumnos'"
       [attr.aria-selected]="pestana() === 'alumnos'"
+      [tabIndex]="pestana() === 'alumnos' ? 0 : -1"
       (click)="cambiarPestana('alumnos')"
     >
       <svg lucideUsers class="ico-s en-linea"></svg> Alumnos
     </button>
     <button
+      type="button"
       class="pestana"
       role="tab"
+      id="pestana-clases"
+      aria-controls="panel-admin"
       [class.activa]="pestana() === 'clases'"
       [attr.aria-selected]="pestana() === 'clases'"
+      [tabIndex]="pestana() === 'clases' ? 0 : -1"
       (click)="cambiarPestana('clases')"
     >
       <svg lucideVideo class="ico-s en-linea"></svg> Clases
     </button>
     <button
+      type="button"
       class="pestana"
       role="tab"
+      id="pestana-apuntes"
+      aria-controls="panel-admin"
       [class.activa]="pestana() === 'apuntes'"
       [attr.aria-selected]="pestana() === 'apuntes'"
+      [tabIndex]="pestana() === 'apuntes' ? 0 : -1"
       (click)="cambiarPestana('apuntes')"
     >
       <svg lucideFileText class="ico-s en-linea"></svg> Apuntes
     </button>
     <button
+      type="button"
       class="pestana"
       role="tab"
+      id="pestana-dudas"
+      aria-controls="panel-admin"
       [class.activa]="pestana() === 'dudas'"
       [attr.aria-selected]="pestana() === 'dudas'"
+      [tabIndex]="pestana() === 'dudas' ? 0 : -1"
       (click)="cambiarPestana('dudas')"
     >
       <svg lucideMessagesSquare class="ico-s en-linea"></svg> Dudas
     </button>
   </div>
 
+  <div id="panel-admin" role="tabpanel" [attr.aria-labelledby]="'pestana-' + pestana()">
   @if (pestana() === 'clases') {
     <app-gestor-clases />
   } @else if (pestana() === 'apuntes') {
@@ -282,4 +305,5 @@
   </section>
 
   }
+  </div>
 </div>

@@ -49,6 +49,27 @@ export class Admin {
     this.pestana.set(pestana);
   }
 
+  // Izquierda y derecha pasan de pestaña (y dan la vuelta); Inicio y Fin van a los extremos
+  private readonly ordenPestanas: PestanaAdmin[] = ['alumnos', 'clases', 'apuntes', 'dudas'];
+
+  moverPestana(evento: KeyboardEvent) {
+    const actual = this.ordenPestanas.indexOf(this.pestana());
+    const total = this.ordenPestanas.length;
+    const destinos: Record<string, number> = {
+      ArrowRight: (actual + 1) % total,
+      ArrowLeft: (actual - 1 + total) % total,
+      Home: 0,
+      End: total - 1,
+    };
+    const destino = destinos[evento.key];
+    if (destino === undefined) return;
+
+    evento.preventDefault();
+    const pestana = this.ordenPestanas[destino];
+    this.cambiarPestana(pestana);
+    this.enfocar(`pestana-${pestana}`);
+  }
+
   alumnos = signal<Alumno[]>([]);
   cargando = signal(true);
   error = signal('');
