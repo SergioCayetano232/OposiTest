@@ -1,14 +1,10 @@
 import { Component } from '@angular/core';
 
-/**
- * Muñeco de nieve en formas planas que saluda con un brazo y parpadea. El
- * tamaño y la posicion los pone quien lo use.
- */
+// Sin tamaño propio: se lo da el CSS de donde se ponga.
 @Component({
   selector: 'app-muneco',
   template: `
     <svg viewBox="0 0 60 80" aria-hidden="true">
-      <!-- brazos -->
       <g class="brazos">
         <path d="M19 37 L7 31 M11 33 L7 36" />
         <path class="brazo" d="M41 37 L53 27 M49 30 L54 32" />
@@ -29,7 +25,6 @@ import { Component } from '@angular/core';
         <circle cx="30" cy="65" r="1.6" />
       </g>
 
-      <!-- bufanda, con su raya -->
       <rect class="bufanda" x="21" y="27" width="18" height="4.5" rx="2.2" />
       <rect class="bufanda" x="33" y="29" width="5" height="11" rx="1.2" />
       <rect class="raya" x="33" y="34" width="5" height="2" />

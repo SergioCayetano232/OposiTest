@@ -65,8 +65,6 @@ async function restaurarCuentas() {
   return ids;
 }
 
-// ---------- APUNTE DE EJEMPLO ----------
-
 // El texto del apunte: cada pagina es una lista de bloques
 const PAGINAS = [
   [
@@ -184,8 +182,6 @@ async function restaurarApuntes() {
 
 }
 
-// ---------- CLASES DE EJEMPLO ----------
-
 // Videos publicos de canales educativos, revisados uno a uno. La primera clase
 // va en dos partes para que se vea como se agrupan.
 const CLASES = [
@@ -216,8 +212,6 @@ async function restaurarClases() {
   await Clase.deleteMany({});
   await Clase.insertMany(CLASES.map((clase) => ({ ...clase, demo: true })));
 }
-
-// ---------- DUDAS DE EJEMPLO ----------
 
 // Linea en blanco = parrafo nuevo; linea que empieza por guion = punto de lista
 const DUDAS = [
@@ -268,8 +262,6 @@ async function restaurarDudas() {
   await Duda.deleteMany({});
   await Duda.insertMany(DUDAS.map((duda) => ({ ...duda, demo: true })));
 }
-
-// ---------- FLASHCARDS DE EJEMPLO ----------
 
 // Los votos de partida van con ids inventados que no son de ninguna cuenta.
 // "alumno" y "admin" se cambian por los ids de las cuentas de prueba.
@@ -370,8 +362,6 @@ async function restaurarFlashcards(ids) {
   );
 }
 
-// ---------- PROGRESO DE PARTIDA ----------
-
 // Tres tests ya hechos por el alumno de prueba, para que la lista de tests no
 // salga vacia. La nota es la del examen: (aciertos - fallos / 3) / preguntas * 10.
 const INTENTOS = [
@@ -410,8 +400,6 @@ async function restaurarProgreso(ids) {
     vistas: VISTAS,
   });
 }
-
-// ---------- TODO JUNTO ----------
 
 // Primero las cuentas, para que pase lo que pase despues se pueda entrar.
 // Devuelve cuanto ha dejado de cada cosa.

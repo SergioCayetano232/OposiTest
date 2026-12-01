@@ -14,7 +14,6 @@
   @if (cargando()) {
     <p class="vacio">Cargando los apuntes...</p>
   } @else if (agrupados().length) {
-    <!-- Un bloque por temario, con sus apuntes dentro -->
     @for (grupo of agrupados(); track grupo.tema) {
       <section class="grupo">
         <h2>

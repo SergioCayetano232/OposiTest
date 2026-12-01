@@ -69,7 +69,6 @@ export class Flashcards implements OnInit, OnDestroy {
   nuevoFrente = signal('');
   nuevoDorso = signal('');
 
-  // Filtros
   filtroTema = signal('todos');
   filtroEstado = signal<FiltroEstado>('todas');
 
@@ -100,8 +99,6 @@ export class Flashcards implements OnInit, OnDestroy {
       this.cargando.set(false);
     }
   }
-
-  // --- Tarjeta ampliada (carrusel) ------------------------------------------
 
   private dialogo = viewChild<ElementRef<HTMLElement>>('dialogo');
   private indiceAmpliada = signal<number | null>(null);
@@ -143,8 +140,6 @@ export class Flashcards implements OnInit, OnDestroy {
     });
     this.indiceAmpliada.set(destino);
   }
-
-  // --- Estudio: me la sé / no me la sé ---------------------------------------
 
   temaEstudio = signal('todos');
   modoEstudio = signal<'hoy' | 'repaso' | null>(null);

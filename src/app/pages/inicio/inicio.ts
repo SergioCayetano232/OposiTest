@@ -68,27 +68,22 @@ export class Inicio {
 
   temas = this.todosLosTemas.filter((t) => this.preguntasService.contarPorTema(t.id) > 0);
 
-  // cuántas preguntas de Plan de Igualdad hay (bloque aparte)
   numIgualdad(): number {
     return this.preguntasService.contarPorEtiqueta('igualdad');
   }
 
-  // cuántas preguntas hay del IV Plan de Igualdad (test independiente)
   numIgualdadIV(): number {
     return this.preguntasService.contarPorEtiqueta('iv-plan');
   }
 
-  // cuántas preguntas hay de un tema y origen (para el contador de cada botón)
   numPorFuente(temaId: string, fuente: Fuente): number {
     return this.preguntasService.contarPorTemaYFuente(temaId, fuente);
   }
 
-  // total de preguntas de examen (contador del simulacro real)
   numExamen(): number {
     return this.preguntasService.getTodas().filter((p) => p.fuente === 'examen').length;
   }
 
-  // preguntas ya vistas de un bloque (tema+fuente)
   vistasPorFuente(temaId: string, fuente: Fuente): number {
     this.version(); // dependemos de la versión para refrescar al reiniciar
     return (
@@ -97,13 +92,11 @@ export class Inicio {
     );
   }
 
-  // preguntas ya vistas del bloque de igualdad
   vistasIgualdad(): number {
     this.version();
     return this.numIgualdad() - this.preguntasService.sinVerPorEtiqueta('igualdad');
   }
 
-  // preguntas ya vistas del IV Plan de Igualdad
   vistasIgualdadIV(): number {
     this.version();
     return this.numIgualdadIV() - this.preguntasService.sinVerPorEtiqueta('iv-plan');
@@ -119,7 +112,6 @@ export class Inicio {
     return this.numProblemas() - this.preguntasService.sinVerProblemasMates();
   }
 
-  // Test mixto: contador del recuadro
   numMixto(): number {
     return this.preguntasService.contarTestMixto();
   }
@@ -129,7 +121,6 @@ export class Inicio {
     return this.numMixto() - this.preguntasService.sinVerTestMixto();
   }
 
-  // reinicia el progreso de un bloque y refresca la vista
   reiniciar(clave: string) {
     this.preguntasService.reiniciarVistas(clave);
     this.version.update((v) => v + 1);

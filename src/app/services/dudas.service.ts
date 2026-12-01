@@ -17,12 +17,7 @@ interface RespuestaDuda {
   duda: Duda;
 }
 
-/**
- * Habla con /api/dudas y /api/duda/:id.
- *
- * Leerlas lo puede hacer cualquier alumno con sesion; escribirlas, borrarlas
- * y editarlas solo el admin (eso lo comprueba el servidor, no aqui).
- */
+// Aqui no se comprueba quien escribe: si no es admin, la API lo rechaza.
 @Injectable({ providedIn: 'root' })
 export class DudasService {
   private http = inject(HttpClient);

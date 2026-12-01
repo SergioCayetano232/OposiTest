@@ -6,7 +6,6 @@
       <app-guirnalda />
     }
 
-    <!-- logo + nombre, lleva a la portada -->
     <a class="marca" routerLink="/" (click)="cerrarMenu()">
       <span class="logo">
         <img src="logo.svg" alt="" />
@@ -39,7 +38,6 @@
       </span>
     </span>
 
-    <!-- navegación principal -->
     <nav class="enlaces" [class.abierto]="menuAbierto()">
       <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }" (click)="cerrarMenu()">Inicio</a>
       <a routerLink="/tests" routerLinkActive="activo" (click)="cerrarMenu()">Tests</a>
@@ -73,12 +71,10 @@
         </div>
       }
 
-      <!-- Las dudas las ve cualquier alumno con sesion -->
       @if (auth.haEntrado()) {
         <a routerLink="/dudas" routerLinkActive="activo" (click)="cerrarMenu()">Dudas</a>
       }
 
-      <!-- el panel solo lo ve el admin -->
       @if (auth.esAdmin()) {
         <a routerLink="/admin" routerLinkActive="activo" (click)="cerrarMenu()">Panel admin</a>
       }
@@ -105,14 +101,12 @@
         }
       </button>
 
-      <!-- según haya sesión o no -->
       @if (auth.haEntrado()) {
         <button class="btn-acceder" (click)="salir()">Salir</button>
       } @else {
         <a class="btn-acceder" routerLink="/login">Acceder</a>
       }
 
-      <!-- abre el menú en móvil -->
       <button
         class="menu-btn"
         (click)="alternarMenu()"

@@ -3,14 +3,8 @@ import { EstadisticasService } from './estadisticas.service';
 import { PreguntasService } from './preguntas.service';
 import { ProgresoService } from './progreso.service';
 
-/**
- * Une el progreso del navegador con el del servidor.
- *
- * Vive aparte de AuthService a proposito: ProgresoService necesita el token,
- * asi que inyecta AuthService, y si AuthService inyectase de vuelta al de
- * progreso tendriamos una dependencia circular. Este servicio se sienta
- * encima de los tres y lo llama quien inicia sesion.
- */
+// Vive aparte de AuthService a proposito: ProgresoService ya inyecta AuthService,
+// y si AuthService inyectase el de progreso habria una dependencia circular.
 @Injectable({ providedIn: 'root' })
 export class SincronizarService {
   private progreso = inject(ProgresoService);

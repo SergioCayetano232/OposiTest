@@ -17,12 +17,8 @@ interface RespuestaApunte {
   apunte: Apunte;
 }
 
-/**
- * Habla con /api/apuntes y /api/apunte/:id.
- *
- * Listar y descargar lo puede hacer cualquier alumno con sesion; subir y
- * borrar solo el admin (eso lo comprueba el servidor, no aqui).
- */
+// Listar y descargar lo puede hacer cualquier alumno con sesion; subir y
+// borrar solo el admin (eso lo comprueba el servidor, no aqui).
 @Injectable({ providedIn: 'root' })
 export class ApuntesService {
   private http = inject(HttpClient);
@@ -76,12 +72,8 @@ export class ApuntesService {
     }
   }
 
-  /**
-   * Baja el PDF ya marcado y se lo guarda al alumno.
-   *
-   * Va como blob y no como un enlace normal porque la peticion necesita el
-   * token: un <a href> no lo lleva y el servidor contestaria un 401.
-   */
+  // Va como blob y no como un enlace normal porque la peticion necesita el
+  // token: un <a href> no lo lleva y el servidor contestaria un 401.
   async descargar(apunte: Apunte): Promise<void> {
     try {
       const pdf = await firstValueFrom(

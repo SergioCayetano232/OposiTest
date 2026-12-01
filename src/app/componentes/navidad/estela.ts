@@ -19,12 +19,7 @@ const MAXIMO = 36;
 const SEPARACION = 16; // px que debe moverse el raton entre chispa y chispa
 const DURACION = 750; // ms que vive cada chispa
 
-/**
- * Estela de confeti que sigue al raton: puntos y papelitos con los colores de
- * la web. No recoge clics. Solo funciona con raton, no sale con "reducir
- * movimiento" y tampoco mientras se hace un test, para no distraer. Solo
- * dibuja cuando hay confeti en pantalla.
- */
+// No sale mientras se hace un test, para no distraer.
 @Component({
   selector: 'app-estela',
   template: `<canvas #lienzo aria-hidden="true"></canvas>`,

@@ -210,8 +210,7 @@ svg.lucide.en-linea {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- EFECTOS ----------
-   Solo opacidad y desplazamientos, que no recolocan la pagina. Se usa 'translate'
+/* Efectos: solo opacidad y desplazamientos, que no recolocan la pagina. Se usa 'translate'
    y no 'transform' para no pisar los efectos al pasar el raton. Las animaciones
    acaban sin dejar rastro ('backwards'): asi las ventanas fijas siguen funcionando. */
 

@@ -27,7 +27,6 @@ h3 {
   color: var(--acento);
 }
 
-/* ---------- BOTONES ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -66,7 +65,6 @@ h3 {
   opacity: 0.7;
 }
 
-/* ---------- HERO ---------- */
 .hero {
   position: relative;
   overflow: hidden;
@@ -193,7 +191,6 @@ h3 {
   box-shadow: var(--sombra-tecla), var(--sombra);
 }
 
-/* ---------- BANDA DE AVISO ---------- */
 .alerta {
   position: relative;
   background: var(--marca-boton);
@@ -232,7 +229,6 @@ h3 {
   text-decoration: underline;
 }
 
-/* ---------- BLOQUES ---------- */
 .bloque {
   padding-block: 88px;
 }
@@ -309,7 +305,6 @@ h3 {
   }
 }
 
-/* ---------- TESTS ---------- */
 .tests {
   padding-top: 0;
 }
@@ -386,7 +381,6 @@ h3 {
   color: #fff;
 }
 
-/* ---------- CÓMO ESTÁ HECHA ---------- */
 .recursos {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -431,7 +425,6 @@ h3 {
   color: var(--texto-suave);
 }
 
-/* ---------- CÓDIGO ---------- */
 .contacto {
   margin: 0 16px;
   border-radius: var(--radio-l);
@@ -480,7 +473,7 @@ h3 {
   opacity: 0.75;
 }
 
-/* ---------- NAVIDAD (se quita en config/navidad.ts) ---------- */
+/* Navidad: se quita en config/navidad.ts */
 
 /* Estrellas fugaces: un trazo de subrayador que cruza y descansa */
 .fugaces {
@@ -662,7 +655,6 @@ h3 {
   z-index: 1;
 }
 
-/* ---------- RESPONSIVE ---------- */
 @media (max-width: 940px) {
   .servicios {
     grid-template-columns: repeat(2, 1fr);

@@ -18,7 +18,6 @@
   margin-top: 8px;
 }
 
-/* ---------- BLOQUES ---------- */
 .temas {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -216,7 +215,6 @@ button:disabled {
   font-size: 0.82rem;
 }
 
-/* ---------- SIMULACROS ---------- */
 .zona-simulacro {
   margin-top: 34px;
   display: flex;
@@ -309,7 +307,7 @@ button:disabled {
   box-shadow: none;
 }
 
-/* ---------- NAVIDAD (se quita en config/navidad.ts) ---------- */
+/* Navidad: se quita en config/navidad.ts */
 
 .cabecera .copo {
   vertical-align: 0.1em;
@@ -357,8 +355,6 @@ button:disabled {
     opacity: 0.35;
   }
 }
-
-/* ---------- EFECTOS ---------- */
 
 .tarjeta-tema,
 .tarjeta-simulacro {

@@ -40,7 +40,6 @@
   animation: temblar 0.4s var(--curva) both;
 }
 
-/* ---------- FILTROS ---------- */
 .filtros {
   display: flex;
   flex-wrap: wrap;
@@ -70,7 +69,6 @@
   color: var(--sobre-acento);
 }
 
-/* ---------- GRUPOS ---------- */
 .grupo {
   animation: subir 0.45s var(--curva) backwards;
 }
@@ -113,7 +111,6 @@
   gap: 10px;
 }
 
-/* ---------- CADA DUDA ---------- */
 .duda {
   background: var(--superficie);
   border: 1px solid var(--borde);

@@ -1,10 +1,6 @@
 import { Component } from '@angular/core';
 
-/**
- * Arbolito de Navidad en formas planas: tres pisos de ramas, una estrella y
- * bolitas que se encienden y se apagan. El tamaño y la posicion los pone
- * quien lo use.
- */
+// El tamaño y la posicion los pone quien lo use.
 @Component({
   selector: 'app-arbol',
   template: `
@@ -24,7 +20,6 @@ import { Component } from '@angular/core';
       <circle class="luz l2" cx="16" cy="63" r="2.2" />
       <circle class="luz l3" cx="29" cy="60" r="2" />
 
-      <!-- estrella -->
       <path
         class="estrella"
         d="M30 0.5 L32.4 5.6 L38 6.2 L33.8 10 L35 15.5 L30 12.7 L25 15.5 L26.2 10 L22 6.2 L27.6 5.6 Z"

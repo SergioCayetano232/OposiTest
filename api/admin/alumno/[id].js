@@ -18,7 +18,6 @@ const {
 module.exports = async (req, res) => {
   if (prepararCors(req, res)) return;
 
-  // Solo el admin pasa de aqui
   const admin = await exigirAdmin(req, res);
   if (!admin) return;
 

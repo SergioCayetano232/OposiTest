@@ -101,7 +101,6 @@
   <section class="pregunta">
     <h2>{{ preguntaActual.enunciado }}</h2>
 
-    <!-- Solo en las preguntas de comprensión lectora de la Constitución -->
     @if (esConstitucion) {
       <button class="ver-texto" (click)="verConstitucion = !verConstitucion">
         <svg lucideScrollText class="ico-s en-linea"></svg> {{ verConstitucion ? 'Ocultar' : 'Ver' }} texto de la Constitución
@@ -111,7 +110,6 @@
       }
     }
 
-    <!-- Preguntas de comprensión lectora con texto adjunto -->
     @if (esLectura) {
       <button class="ver-texto" (click)="verConstitucion = !verConstitucion">
         <svg lucideFileText class="ico-s en-linea"></svg> {{ verConstitucion ? 'Ocultar' : 'Ver' }} texto de lectura
@@ -176,7 +174,6 @@
   <section class="repaso">
     <h3>Repaso del test</h3>
 
-    <!-- Pestañas para ver solo un tipo de pregunta -->
     <div class="filtros" role="group" aria-label="Filtrar el repaso">
       <button
         class="filtro"

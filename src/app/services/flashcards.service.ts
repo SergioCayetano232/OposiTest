@@ -13,10 +13,7 @@ interface RespuestaTarjeta {
   flashcard: Flashcard;
 }
 
-/**
- * Habla con /api/flashcards. Crear, leer y votar lo puede hacer cualquier
- * alumno con sesion; verificar y borrar, solo el admin (lo comprueba el servidor).
- */
+// Verificar y borrar es cosa del profesor; el permiso lo decide la API.
 @Injectable({ providedIn: 'root' })
 export class FlashcardsService {
   private http = inject(HttpClient);

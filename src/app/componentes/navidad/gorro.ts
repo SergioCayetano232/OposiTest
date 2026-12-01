@@ -1,9 +1,6 @@
 import { Component } from '@angular/core';
 
-/**
- * Gorro de Papa Noel en formas planas, para ponerlo encima del logo. Quien lo
- * use le da el tamaño, la posicion y la inclinacion desde su propio CSS.
- */
+// Quien lo use le da el tamaño, la posicion y la inclinacion desde su propio CSS.
 @Component({
   selector: 'app-gorro',
   template: `
@@ -15,9 +12,7 @@ import { Component } from '@angular/core';
       />
       <!-- el pliegue, un tono mas oscuro -->
       <path class="pliegue" d="M85 41 C93 53 98 66 100 80 L92 80 C90 65 88 53 85 41 Z" />
-      <!-- borla -->
       <circle class="borla" cx="106" cy="55" r="11" />
-      <!-- el ribete -->
       <rect class="ribete" x="6" y="70" width="106" height="22" rx="11" />
     </svg>
   `,

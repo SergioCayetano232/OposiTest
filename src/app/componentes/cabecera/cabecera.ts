@@ -43,7 +43,6 @@ export class Cabecera {
   private router = inject(Router);
   navidad = NAVIDAD;
 
-  // menu desplegable en movil
   menuAbierto = signal(false);
 
   // El aviso de la chapa "demo". En 'auto' sale al pasar el raton o al llegar

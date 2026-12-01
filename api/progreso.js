@@ -63,7 +63,6 @@ async function guardar(req, res, usuario) {
       nota: intento.nota,
     });
 
-    // Si se pasa del tope, tiramos los mas antiguos
     if (progreso.intentos.length > MAX_INTENTOS) {
       progreso.intentos = progreso.intentos.slice(-MAX_INTENTOS);
     }

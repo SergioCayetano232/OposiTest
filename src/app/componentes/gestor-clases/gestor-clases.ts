@@ -5,12 +5,7 @@ import { ClasesService } from '../../services/clases.service';
 import { ErrorAuth } from '../../services/auth.service';
 import { Clase } from '../../models/clase';
 
-/**
- * Alta, edicion y borrado de las clases grabadas.
- *
- * Vive en el panel de admin, en su pestaña. La pantalla que ven los alumnos
- * (/clases) es otra: solo lista los videos, sin formulario.
- */
+// La pantalla que ven los alumnos (/clases) es otra: solo lista los videos.
 @Component({
   selector: 'app-gestor-clases',
   imports: [FormsModule, LucideClock, LucidePlay],
@@ -58,7 +53,6 @@ export class GestorClases {
     }
   }
 
-  // Primero por clase y, dentro de cada clase, por parte
   private porNumeroYParte(a: Clase, b: Clase): number {
     return a.numero - b.numero || a.parte - b.parte;
   }
@@ -77,13 +71,11 @@ export class GestorClases {
     return `${nombre} ${accion}`;
   }
 
-  // El siguiente numero de clase que toca (1 si no hay ninguna)
   private siguienteNumero(): number {
     const numeros = this.clases().map((c) => c.numero);
     return numeros.length ? Math.max(...numeros) + 1 : 1;
   }
 
-  // La siguiente parte libre de una clase. Si la clase es nueva, la 1
   private siguienteParte(numero: number | null): number {
     if (!numero) return 1;
     const partes = this.clases()
@@ -124,7 +116,6 @@ export class GestorClases {
     this.aviso.set('');
   }
 
-  // Carga una clase en el formulario para modificarla
   empezarEdicion(clase: Clase) {
     this.editando.set(clase._id);
     this.numero = clase.numero;
@@ -195,7 +186,6 @@ export class GestorClases {
     try {
       const mensaje = await this.clasesService.borrar(clase._id);
       this.clases.update((lista) => lista.filter((c) => c._id !== clase._id));
-      // Si estaba editandola justo, dejamos el formulario limpio
       if (this.editando() === clase._id) this.limpiarFormulario();
       this.aviso.set(mensaje);
     } catch (fallo) {

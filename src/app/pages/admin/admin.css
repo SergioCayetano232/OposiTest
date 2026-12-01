@@ -19,7 +19,6 @@
   color: var(--texto-suave);
 }
 
-/* ---------- PESTAÑAS ---------- */
 .pestanas {
   display: flex;
   justify-content: center;
@@ -55,7 +54,6 @@
   color: var(--sobre-marca);
 }
 
-/* ---------- ALTA ---------- */
 .con-boton {
   display: flex;
   gap: 8px;
@@ -79,7 +77,6 @@
   margin-top: 18px;
 }
 
-/* ---------- CUENTAS ---------- */
 .tabla {
   display: grid;
   gap: 10px;

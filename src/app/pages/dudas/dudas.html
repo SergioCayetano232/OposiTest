@@ -4,7 +4,6 @@
     <p>Las preguntas que más se repiten, respondidas por el profesor.</p>
   </header>
 
-  <!-- Recordatorio para el admin de donde se escriben -->
   @if (auth.esAdmin()) {
     <p class="solo-admin">
       <svg lucidePenLine class="ico-s en-linea"></svg> Las dudas se escriben desde el <b>Panel admin</b>, en la pestaña Dudas.
@@ -18,7 +17,6 @@
   @if (cargando()) {
     <p class="vacio">Cargando las dudas...</p>
   } @else if (dudas().length) {
-    <!-- Filtro por bloque, solo con los que tienen dudas -->
     @if (temasConDudas().length > 1) {
       <div class="filtros">
         <button

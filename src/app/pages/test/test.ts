@@ -82,7 +82,6 @@ export class Test implements OnDestroy {
 
   preguntas: Pregunta[] = this.esSimulacro ? this.cargarPreguntas() : [];
 
-  // reloj del simulacro
   segundos = this.minutosSimulacro * 60;
   private reloj: ReturnType<typeof setInterval> | null = null;
 
@@ -90,7 +89,6 @@ export class Test implements OnDestroy {
     if (this.esSimulacro) this.arrancarReloj();
   }
 
-  // Decide qué preguntas mostrar según la ruta
   private cargarPreguntas(): Pregunta[] {
     if (this.tema === 'examen') {
       const config = this.preguntasService.getSimulacroExamen();
@@ -124,8 +122,6 @@ export class Test implements OnDestroy {
     if (this.tema === 'igualdad-iv') return 'iv-plan';
     return null;
   }
-
-  // --- Pantalla de elegir cuántas preguntas --------------------------------
 
   get nombreBloque(): string {
     if (this.esProblemas) return 'Problemas de matemáticas';
@@ -215,7 +211,6 @@ export class Test implements OnDestroy {
   // panel del texto abierto/cerrado (vale para Constitución y textos de lectura)
   verConstitucion = false;
 
-  // ¿la pregunta actual necesita el texto de la Constitución?
   get esConstitucion(): boolean {
     return this.preguntaActual?.etiqueta === 'constitucion';
   }
@@ -226,7 +221,6 @@ export class Test implements OnDestroy {
     return this.preguntaActual?.etiqueta?.startsWith('lectura:') ?? false;
   }
 
-  // texto de lectura que corresponde a la pregunta actual (o vacío)
   get textoLectura(): string {
     const etiqueta = this.preguntaActual?.etiqueta ?? '';
     if (!etiqueta.startsWith('lectura:')) return '';
@@ -317,7 +311,6 @@ export class Test implements OnDestroy {
     return Math.max(0, Math.round(sobre10 * 100) / 100);
   }
 
-  // preguntas falladas junto a lo que se marcó
   get falladas(): { pregunta: Pregunta; marcada: number }[] {
     return this.preguntas
       .map((pregunta, i) => ({ pregunta, marcada: this.respuestas[i] }))
@@ -325,12 +318,10 @@ export class Test implements OnDestroy {
       .map((f) => ({ pregunta: f.pregunta, marcada: f.marcada as number }));
   }
 
-  // --- Repaso del final del test -------------------------------------------
   // Los alumnos pedían poder repasar tambien las que acertaron, no solo las
   // falladas: ver la explicacion de una que se acerto ayuda a fijarla, y en
   // las de en blanco es donde mas falta hace.
 
-  // Qué filtro está puesto en el repaso
   filtroRepaso: EstadoRespuesta | 'todas' = 'todas';
 
   // Las acertadas empiezan plegadas para que la lista no sea eterna; el alumno
@@ -347,7 +338,6 @@ export class Test implements OnDestroy {
     });
   }
 
-  // Lo que se pinta, ya filtrado por la pestaña elegida
   get repasoFiltrado(): RepasoPregunta[] {
     const todas = this.repaso;
     return this.filtroRepaso === 'todas'
@@ -397,7 +387,6 @@ export class Test implements OnDestroy {
     }
   }
 
-  // se ejecuta al salir de la pantalla
   ngOnDestroy() {
     this.pararReloj();
   }

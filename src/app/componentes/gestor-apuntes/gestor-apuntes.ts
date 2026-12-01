@@ -6,12 +6,8 @@ import { ErrorAuth } from '../../services/auth.service';
 import { Apunte } from '../../models/apunte';
 import { TEMAS_DUDA, buscarTema } from '../../models/duda';
 
-/**
- * Subida y borrado de los apuntes en PDF.
- *
- * Vive en el panel de admin, en su pestaña. El PDF se guarda limpio: la marca
- * con el nombre y el DNI se le pone a cada alumno al descargarlo.
- */
+// El PDF se guarda limpio: la marca con el nombre y el DNI se le pone a cada
+// alumno al descargarlo.
 @Component({
   selector: 'app-gestor-apuntes',
   imports: [FormsModule, LucideDynamicIcon, LucideLock],
@@ -53,7 +49,6 @@ export class GestorApuntes {
     }
   }
 
-  // El PDF que ha elegido en el selector de ficheros
   alElegirFichero(evento: Event) {
     const input = evento.target as HTMLInputElement;
     const elegido = input.files?.[0] ?? null;
@@ -149,7 +144,6 @@ export class GestorApuntes {
     }
   }
 
-  // Lo que ocupa el PDF, en megas con un decimal
   peso(bytes: number): string {
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
   }

@@ -5,7 +5,6 @@ import { ErrorAuth } from '../../services/auth.service';
 import { Apunte } from '../../models/apunte';
 import { TEMAS_DUDA, buscarTema } from '../../models/duda';
 
-// Los apuntes de un temario, para pintarlos juntos
 interface GrupoApuntes {
   tema: string;
   nombre: string;
@@ -13,12 +12,8 @@ interface GrupoApuntes {
   apuntes: Apunte[];
 }
 
-/**
- * Los apuntes en PDF tal y como los ve el alumno.
- *
- * Al descargar, el PDF sale marcado con su nombre y su DNI. De eso se encarga
- * el servidor: aqui solo se pide y se guarda.
- */
+// El PDF sale marcado con el nombre y el DNI del alumno. De eso se encarga el
+// servidor: aqui solo se pide y se guarda.
 @Component({
   selector: 'app-apuntes',
   imports: [LucideDynamicIcon, LucideLock, LucideDownload],

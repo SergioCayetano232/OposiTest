@@ -42,7 +42,6 @@
         }
       </div>
 
-      <!-- Progreso: cuántas preguntas del bloque llevas vistas -->
       <div class="progreso">
         @let vistasIa = vistasPorFuente(tema.id, 'ia');
         @let totalIa = numPorFuente(tema.id, 'ia');
@@ -139,7 +138,6 @@
     </article>
   }
 
-  <!-- Test mixto: repaso con casos de todos los bloques -->
   <article class="tarjeta-tema">
     <span class="icono"><svg lucideShuffle class="ico-l"></svg></span>
     <h2>Test mixto de ejemplo</h2>
@@ -169,7 +167,6 @@
 <p class="en-preparacion">En preparación: Código Ético de Conducta, Manual de Compliance y Psicotécnicos.</p>
 
 <section class="zona-simulacro" [class.navidad]="navidad">
-  <!-- Simulacro de práctica: mezcla de todos los temas -->
   <article class="tarjeta-simulacro">
     <span class="icono"><svg lucideClipboardList class="ico-xl"></svg></span>
     <div>
@@ -184,7 +181,6 @@
     <button routerLink="/test/simulacro">Empezar</button>
   </article>
 
-  <!-- Simulacro de examen real: solo preguntas de examen -->
   <article class="tarjeta-simulacro examen">
     <span class="icono"><svg lucideTarget class="ico-xl"></svg></span>
     <div>
@@ -200,7 +196,6 @@
     <button routerLink="/test/examen" [disabled]="numExamen() === 0">Empezar</button>
   </article>
 
-  <!-- Simulacro de ejemplo 1: modelo cerrado, en un orden fijo -->
   <article class="tarjeta-simulacro">
     <span class="icono"><svg lucideListOrdered class="ico-xl"></svg></span>
     <div>
@@ -215,7 +210,6 @@
     <button routerLink="/test/ejemplo-1">Empezar</button>
   </article>
 
-  <!-- Simulacro de ejemplo 2: modelo cerrado y rápido -->
   <article class="tarjeta-simulacro">
     <span class="icono"><svg lucideZap class="ico-xl"></svg></span>
     <div>

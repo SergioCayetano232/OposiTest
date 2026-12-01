@@ -14,7 +14,6 @@ if (!cache) {
 }
 
 module.exports = async function conectarMongo() {
-  // Ya conectados: no hay nada que hacer
   if (cache.conexion) return cache.conexion;
 
   // Si otra llamada ya esta conectando, esperamos a la suya en vez de abrir otra

@@ -11,7 +11,6 @@
     <p class="vacio">Cargando las clases...</p>
   } @else if (agrupadas().length) {
     <ul class="lista">
-      <!-- Una tarjeta por clase, con sus videos dentro -->
       @for (grupo of agrupadas(); track grupo.numero) {
         <li class="grupo">
           <div class="titular">

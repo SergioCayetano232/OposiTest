@@ -15,7 +15,6 @@ import { GestorClases } from '../../componentes/gestor-clases/gestor-clases';
 import { GestorDudas } from '../../componentes/gestor-dudas/gestor-dudas';
 import { GestorApuntes } from '../../componentes/gestor-apuntes/gestor-apuntes';
 
-// Las pestañas del panel
 export type PestanaAdmin = 'alumnos' | 'clases' | 'apuntes' | 'dudas';
 
 @Component({
@@ -180,7 +179,6 @@ export class Admin {
     }
   }
 
-  // fecha corta para la tabla
   fechaCorta(fecha: string): string {
     return new Date(fecha).toLocaleDateString('es-ES');
   }

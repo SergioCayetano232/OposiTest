@@ -4,10 +4,7 @@ import { ClasesService } from '../../services/clases.service';
 import { ErrorAuth } from '../../services/auth.service';
 import { Clase, agruparPorClase } from '../../models/clase';
 
-/**
- * Las clases grabadas tal y como las ve el alumno: solo la lista y el enlace
- * al video. Crearlas y editarlas es cosa del panel de admin.
- */
+// Crearlas y editarlas es cosa del panel de admin.
 @Component({
   selector: 'app-clases',
   imports: [LucideClock, LucidePlay],
