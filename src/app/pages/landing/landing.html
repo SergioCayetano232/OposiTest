@@ -20,12 +20,12 @@
       @if (navidad) {
         <span class="festivo"><svg lucideGift class="regalo ico-s"></svg> Felices fiestas · La demo también se ha puesto el gorro</span>
       }
-      <span class="eyebrow entra e1">Proyecto personal · Demo</span>
-      <h1 class="entra e2">Prepara tu oposición con <span class="subrayado">tests sin fin</span>.</h1>
+      <span class="eyebrow entra e1">Demo · datos de ejemplo</span>
+      <h1 class="entra e2">Prepara la oposición <span class="subrayado">a base de tests</span>.</h1>
       <p class="lead entra e3">
-        OposiTest reúne en un sitio tests por tema, simulacros con reloj, apuntes en PDF,
-        clases grabadas, dudas y flashcards. Esto es la demo: entra con una cuenta de prueba
-        y míralo por dentro.
+        Esta es la demo de una plataforma que hice para una academia. Tiene más de 2.100
+        preguntas, simulacros con reloj, apuntes, clases y flashcards. Entra con una cuenta de
+        prueba y trastea.
       </p>
       <div class="cta entra e4">
         @if (auth.haEntrado()) {
@@ -92,8 +92,8 @@
 <div class="alerta">
   <div class="env">
     <span class="punto"></span>
-    <b>Todo lo que ves son datos de ejemplo.</b>
-    <span class="txt">Puedes tocar lo que quieras: cada noche la demo vuelve a su estado inicial.</span>
+    <b>Los datos son de ejemplo.</b>
+    <span class="txt">Toca lo que quieras: cada noche se borra todo y vuelve a empezar.</span>
     <a href="#incluye">Ver qué incluye <svg lucideArrowRight class="ico-s en-linea"></svg></a>
   </div>
 </div>
@@ -103,8 +103,8 @@
   <div class="env">
     <div class="cab revela">
       <span class="eyebrow">Qué incluye</span>
-      <h2>Todo lo que hace falta para estudiar, en un solo sitio</h2>
-      <p>Seis secciones para el alumno y un panel para quien prepara el material.</p>
+      <h2>Lo que hay dentro</h2>
+      <p>Seis apartados para el alumno y un panel para el profesor.</p>
     </div>
     <div class="servicios">
       <article class="ficha revela">
@@ -137,7 +137,7 @@
         <h3>Dudas comunes</h3>
         <ul>
           <li>Las preguntas que más se repiten, con su respuesta</li>
-          <li>Filtradas por tema y plegadas, para encontrar la tuya de un vistazo</li>
+          <li>Filtradas por tema, para encontrar la tuya rápido</li>
         </ul>
       </article>
       <article class="ficha revela">
@@ -166,10 +166,10 @@
     <div class="caja revela">
       <div class="lado-txt">
         <span class="eyebrow">Módulo de tests</span>
-        <h2>Puntúa como el examen de verdad</h2>
+        <h2>La nota sale como en el examen</h2>
         <p>
-          Preguntas y opciones barajadas en cada intento, y la misma cuenta que en el examen:
-          acierto +1, fallo −⅓ y en blanco no resta.
+          Cada intento baraja las preguntas y las opciones. Y puntúa igual que el examen:
+          acierto +1, fallo −⅓, y en blanco ni suma ni resta.
         </p>
         <div class="stats">
           <div><b class="cifra">2.128</b><span>Preguntas</span></div>
@@ -202,8 +202,8 @@
         <div class="top-ic"><svg lucideMonitor class="em ico-xl"></svg><h3>La web</h3></div>
         <span class="chip marca">Angular</span>
         <p>
-          Componentes standalone, signals, rutas con guards y CSS propio, sin librerías.
-          Modo claro y oscuro, y el progreso de los tests sincronizado entre dispositivos.
+          Angular 20 con componentes standalone, signals y guards. El CSS es propio, sin
+          librerías de componentes. Tiene modo oscuro y el progreso se guarda en el servidor.
         </p>
       </article>
       <article class="rec revela">
@@ -211,7 +211,8 @@
         <span class="chip acento">Vercel + MongoDB</span>
         <p>
           Funciones serverless en el mismo dominio que la web, MongoDB con Mongoose y sesión
-          con JWT. La marca de agua de los PDF se pinta al vuelo con pdf-lib en cada descarga.
+          con JWT. Cada PDF se marca con el nombre de quien lo descarga, en el momento, con
+          pdf-lib.
         </p>
       </article>
     </div>
@@ -222,9 +223,9 @@
 <section class="contacto" id="codigo">
   <div class="env">
     <div>
-      <span class="eyebrow claro">Código abierto</span>
-      <h2>El código está en GitHub</h2>
-      <p>Puedes ver cómo está hecha, ejecutarla en tu ordenador o tomar ideas para la tuya.</p>
+      <span class="eyebrow claro">El código</span>
+      <h2>Está en GitHub</h2>
+      <p>Puedes ver cómo está hecha por dentro. Lo publico como muestra de mi trabajo; no tiene licencia de uso.</p>
     </div>
     <div class="vias revela">
       <a class="via" [href]="repositorio" target="_blank" rel="noopener">
