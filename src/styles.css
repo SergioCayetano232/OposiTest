@@ -173,6 +173,35 @@ h4 {
   outline-offset: 2px;
 }
 
+/* Texto que solo leen los lectores de pantalla */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* "Saltar al contenido": escondido hasta que llega el tabulador, que es lo primero que toca */
+.saltar {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 18px;
+  border-radius: var(--radio-pastilla);
+  background: var(--marca-boton);
+  color: var(--sobre-marca);
+  font-weight: 600;
+  text-decoration: none;
+  translate: 0 -200%;
+}
+.saltar:focus-visible {
+  translate: 0 0;
+}
+
 /* Trazo de subrayador por detras de una palabra */
 .subrayado {
   background: linear-gradient(
