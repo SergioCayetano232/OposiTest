@@ -25,7 +25,14 @@
 
       <div class="rapidas">
         @for (c of cantidadesRapidas; track c) {
-          <button type="button" [class.activa]="cantidad === c" (click)="cantidad = c">{{ c }}</button>
+          <button
+            type="button"
+            [class.activa]="cantidad === c"
+            [attr.aria-pressed]="cantidad === c"
+            (click)="cantidad = c"
+          >
+            {{ c }}
+          </button>
         }
       </div>
 
@@ -51,7 +58,12 @@
 
         <div class="rapidas">
           @for (t of tiemposPorProblema; track t) {
-            <button type="button" [class.activa]="minutosPorProblema === t" (click)="minutosPorProblema = t">
+            <button
+              type="button"
+              [class.activa]="minutosPorProblema === t"
+              [attr.aria-pressed]="minutosPorProblema === t"
+              (click)="minutosPorProblema = t"
+            >
               {{ t === 0 ? 'Sin límite' : t + ' min' }}
             </button>
           }
@@ -72,7 +84,12 @@
 
         <div class="rapidas">
           @for (t of tiemposRapidos; track t) {
-            <button type="button" [class.activa]="minutos === t" (click)="minutos = t">
+            <button
+              type="button"
+              [class.activa]="minutos === t"
+              [attr.aria-pressed]="minutos === t"
+              (click)="minutos = t"
+            >
               {{ t === 0 ? 'Sin límite' : t + ' min' }}
             </button>
           }
@@ -124,6 +141,7 @@
         <button
           class="opcion"
           [class.elegida]="respuestas[indice] === $index"
+          [attr.aria-pressed]="respuestas[indice] === $index"
           (click)="seleccionar($index)"
         >
           <span class="letra">{{ letra($index) }})</span> {{ opcion }}
@@ -179,6 +197,7 @@
       <button
         class="filtro"
         [class.activo]="filtroRepaso === 'todas'"
+        [attr.aria-pressed]="filtroRepaso === 'todas'"
         (click)="cambiarFiltro('todas')"
       >
         Todas ({{ preguntas.length }})
@@ -186,6 +205,7 @@
       <button
         class="filtro ok"
         [class.activo]="filtroRepaso === 'acierto'"
+        [attr.aria-pressed]="filtroRepaso === 'acierto'"
         (click)="cambiarFiltro('acierto')"
       >
         Acertadas ({{ aciertos }})
@@ -193,6 +213,7 @@
       <button
         class="filtro ko"
         [class.activo]="filtroRepaso === 'fallo'"
+        [attr.aria-pressed]="filtroRepaso === 'fallo'"
         (click)="cambiarFiltro('fallo')"
       >
         Falladas ({{ fallos }})
@@ -200,6 +221,7 @@
       <button
         class="filtro neutro"
         [class.activo]="filtroRepaso === 'blanco'"
+        [attr.aria-pressed]="filtroRepaso === 'blanco'"
         (click)="cambiarFiltro('blanco')"
       >
         En blanco ({{ enBlanco }})

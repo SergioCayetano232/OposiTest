@@ -118,9 +118,28 @@
     </label>
 
     <div class="estados" role="group" aria-label="Filtrar por estado">
-      <button type="button" [class.activo]="filtroEstado() === 'todas'" (click)="filtroEstado.set('todas')">Todas</button>
-      <button type="button" [class.activo]="filtroEstado() === 'verificada'" (click)="filtroEstado.set('verificada')">Verificadas</button>
-      <button type="button" [class.activo]="filtroEstado() === 'pendiente'" (click)="filtroEstado.set('pendiente')">
+      <button
+        type="button"
+        [class.activo]="filtroEstado() === 'todas'"
+        [attr.aria-pressed]="filtroEstado() === 'todas'"
+        (click)="filtroEstado.set('todas')"
+      >
+        Todas
+      </button>
+      <button
+        type="button"
+        [class.activo]="filtroEstado() === 'verificada'"
+        [attr.aria-pressed]="filtroEstado() === 'verificada'"
+        (click)="filtroEstado.set('verificada')"
+      >
+        Verificadas
+      </button>
+      <button
+        type="button"
+        [class.activo]="filtroEstado() === 'pendiente'"
+        [attr.aria-pressed]="filtroEstado() === 'pendiente'"
+        (click)="filtroEstado.set('pendiente')"
+      >
         Pendientes ({{ numPendientes() }})
       </button>
     </div>
