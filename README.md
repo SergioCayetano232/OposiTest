@@ -1,5 +1,7 @@
 # OposiTest
 
+[![Comprobaciones](https://github.com/SergioCayetano232/OposiTest/actions/workflows/comprobaciones.yml/badge.svg)](https://github.com/SergioCayetano232/OposiTest/actions/workflows/comprobaciones.yml)
+
 Versión de demostración de una plataforma de estudio que hice para una academia que prepara
 oposiciones (cliente real). Tiene las mismas pantallas y funciones, con otro diseño, datos de
 ejemplo y sin usuarios ni datos reales.
