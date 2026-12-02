@@ -1,0 +1,41 @@
+name: Comprobaciones
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: comprobaciones-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx ng lint
+
+      # En Ubuntu Chrome no siempre consigue el sandbox. Karma lo lanza desde CHROME_BIN,
+      # así que el --no-sandbox va solo aquí y en local sigue todo igual.
+      - name: Lanzador de Chrome sin sandbox
+        run: |
+          printf '#!/bin/sh\nexec %s --no-sandbox "$@"\n' "$(which google-chrome)" > "$RUNNER_TEMP/chrome"
+          chmod +x "$RUNNER_TEMP/chrome"
+          echo "CHROME_BIN=$RUNNER_TEMP/chrome" >> "$GITHUB_ENV"
+
+      - run: npx ng test --watch=false --browsers=ChromeHeadless
+
+      - run: npx ng build
